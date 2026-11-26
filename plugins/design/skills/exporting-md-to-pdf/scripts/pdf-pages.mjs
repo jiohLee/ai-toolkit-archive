@@ -39,9 +39,9 @@ async function main() {
   const pdfjsRoot = path.dirname(require.resolve('pdfjs-dist/package.json'));
   const doc = await pdfjs.getDocument({
     data: new Uint8Array(fs.readFileSync(pdfPath)),
-    cMapUrl: path.join(pdfjsRoot, 'cmaps') + path.sep,
+    cMapUrl: path.join(pdfjsRoot, 'cmaps') + '/',
     cMapPacked: true,
-    standardFontDataUrl: path.join(pdfjsRoot, 'standard_fonts') + path.sep,
+    standardFontDataUrl: path.join(pdfjsRoot, 'standard_fonts') + '/',
   }).promise;
   console.log('pages:', doc.numPages);
 
