@@ -21,27 +21,10 @@
 @radius: 5px;
 
 /* ---------- Font tokens ---------- */
-// Circled numbers (①, ❶) only: each OS's Korean system font at its own size.
-// Without this, the first font in the stack that has them differs by OS.
-@circled-range: U+2460-24FF, U+2776-2793;
-@font-face {
-  font-family: "Circled Win";
-  src: local("MalgunGothic"), local("Malgun Gothic"), local("맑은 고딕");
-  unicode-range: @circled-range;
-  size-adjust: 100%;                 // Malgun Gothic circle: 0.875em
-}
-@font-face {
-  font-family: "Circled Mac";
-  src: local("AppleSDGothicNeo-Regular"), local("Apple SD Gothic Neo Regular"), local("Apple SD Gothic Neo");
-  unicode-range: @circled-range;
-  size-adjust: 100%;
-}
-
-// SF Pro on Apple platforms; elsewhere Pretendard (Inter-based Latin + Hangul) or Inter
-@font-text: "Circled Win", "Circled Mac", -apple-system, BlinkMacSystemFont, "Pretendard", "Inter",
-            "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
-@font-mono: "SF Mono", ui-monospace, Menlo, "D2Coding", Consolas,
-            "Liberation Mono", monospace;
+// OS Korean system fonts only: Apple SD Gothic Neo on macOS, Malgun Gothic on Windows.
+// Latin and circled numbers (①) also come from these fonts, as in the figures.
+@font-text: "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+@font-mono: Menlo, Consolas, monospace;
 
 /* ===================================================================== */
 .markdown-preview.markdown-preview {
