@@ -34,8 +34,8 @@
 
 | 플러그인 | skill | 용도 |
 | :---: | :--- | :--- |
-| `writing` | `writing-docs-in-korean` | 읽기용 한국어 문서의 구성, 문장, 마크다운 형식, 그림 작업 |
-| `writing` | `formatting-md-as-doc` | 읽기용 문서의 마크다운 형식 |
+| `writing` | `writing-docs-in-korean` | 읽기용 한국어 문서의 작성 절차, 구성과 문장 |
+| `writing` | `formatting-md-as-doc` | 읽기용 마크다운 문서의 메타 정보, 목차, 제목, 표, 각주 형식 |
 | `writing` | `applying-doc-reviewer-comments` | 적용으로 결정한 검토 의견의 대상 문서 반영 |
 | `design` | `exporting-md-to-pdf` | MPE와 같은 스타일의 PDF 내보내기, 미리보기 환경 설정 |
 | `design` | `drawing-figures` | SVG 도식과 그래프의 작성, 수정 |
