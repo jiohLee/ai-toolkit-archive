@@ -3,67 +3,30 @@
 | 항목 | 내용 |
 | :---: | :--- |
 | **작성일** | 2026-10-31 |
-| **실행 환경** | Claude Code |
+| **수정일** | 2026-11-29 |
+| **실행 환경** | Claude Code, Node.js(2장) |
 
-> Claude Code에서 쓰는 skill과 작업 자료를 플러그인 마켓플레이스로 관리하는 저장소다.
+> Claude Code에서 사용하는 skill과 작업 자료를 플러그인 마켓플레이스로 관리하는 저장소이다.
 
 #### 목차
 
 - [1. 구성](#1-구성)
   - [1.1. skill 목록](#11-skill-목록)
-- [2. 등록과 활성화](#2-등록과-활성화)
-  - [2.1. 마켓플레이스 추가](#21-마켓플레이스-추가)
-  - [2.2. 플러그인 설치](#22-플러그인-설치)
-  - [2.3. 업데이트](#23-업데이트)
+  - [1.2. hook](#12-hook)
+  - [1.3. subagent](#13-subagent)
+- [2. 사전 요구 사항](#2-사전-요구-사항)
+- [3. 등록과 활성화](#3-등록과-활성화)
+  - [3.1. 마켓플레이스 추가](#31-마켓플레이스-추가)
+  - [3.2. 플러그인 설치](#32-플러그인-설치)
+  - [3.3. 업데이트](#33-업데이트)
+- [4. 사용 방법](#4-사용-방법)
+  - [4.1. skill 호출](#41-skill-호출)
+  - [4.2. 문서 검토와 반영](#42-문서-검토와-반영)
+- [5. 저장소 관리 규칙](#5-저장소-관리-규칙)
 
 ## 1. 구성
 
-- 플러그인 구분: 다루는 대상이 같은 skill끼리 하나의 플러그인으로 구성
-- skill 하나만 쓰는 자료: 그 skill 폴더의 `references/`에 저장, `${CLAUDE_SKILL_DIR}/references/<파일>`로 참조
-- 플러그인 안의 여러 skill이 함께 쓰는 지침: 그 플러그인의 `shared/`에 저장, `${CLAUDE_PLUGIN_ROOT}/shared/<파일>`로 참조
-- 다른 skill의 자료: 파일을 직접 읽지 않고 그 skill을 호출
-- skill 이름: 동명사형(동사+ing)
-
-```text
-ai-toolkit-archive/
-├── .claude-plugin/
-│   └── marketplace.json
-└── plugins/
-    ├── writing/                    # 한국어 작문, 마크다운 문서 형식, 문서 검토
-    │   ├── .claude-plugin/plugin.json
-    │   ├── agents/doc-reviewer.md  # 문서 검토 subagent
-    │   ├── hooks/hooks.json        # 세션 시작 시 작문 가이드 주입, comments.jsonl 저장 시 validate 실행
-    │   ├── scripts/
-    │   │   ├── inject-writing-guide.mjs  # SessionStart hook: korean-writing-guide.md 주입
-    │   │   └── review.mjs                # init, validate
-    │   ├── assets/review.html      # 검토 페이지
-    │   ├── shared/
-    │   │   ├── korean-writing-guide.md       # 문장 규칙, 글의 종류별 문체와 마침표
-    │   │   ├── korean-doc-structure-guide.md # 문서의 문단, 목록, 표, 그림 구성 규칙
-    │   │   ├── md-doc-format-guide.md        # 마크다운 문서의 메타 정보, 목차, 제목, 표, 각주 형식
-    │   │   ├── comments.schema.json
-    │   │   └── comments-guide.md
-    │   └── skills/
-    │       ├── writing-docs-in-korean/
-    │       │   └── SKILL.md
-    │       ├── formatting-md-as-doc/
-    │       │   └── SKILL.md
-    │       └── applying-doc-reviewer-comments/
-    │           └── SKILL.md
-    └── design/                     # 문서 렌더링 스타일, 도식 디자인
-        ├── .claude-plugin/plugin.json
-        └── skills/
-            ├── exporting-md-to-pdf/
-            │   ├── SKILL.md
-            │   ├── references/
-            │   │   └── style.less  # Markdown Preview Enhanced 기본 스타일
-            │   └── scripts/
-            │       ├── render.mjs        # crossnote로 md를 PDF로 내보냄
-            │       └── pdf-pages.mjs     # PDF 페이지를 PNG로 저장하여 검증
-            └── drawing-figures/
-                ├── SKILL.md
-                └── references/figure-style-guide.md
-```
+마켓플레이스는 `writing`과 `design` 두 플러그인으로 구성된다. `writing`은 한국어 작문, 마크다운 문서 형식, 문서 검토를 담당하고, `design`은 문서의 렌더링 스타일과 도식 디자인을 담당한다.
 
 ### 1.1. skill 목록
 
@@ -75,28 +38,64 @@ ai-toolkit-archive/
 | `writing` | `formatting-md-as-doc` | 읽기용 문서의 마크다운 형식 |
 | `writing` | `applying-doc-reviewer-comments` | 적용으로 결정한 검토 의견의 대상 문서 반영 |
 | `design` | `exporting-md-to-pdf` | MPE와 같은 스타일의 PDF 내보내기, 미리보기 환경 설정 |
-| `design` | `drawing-figures` | 문서에 넣을 도식과 그래프의 스타일 |
-
-</div>
+| `design` | `drawing-figures` | SVG 도식과 그래프의 작성, 수정 |
 
 *Table 1. 플러그인별 skill*
+</div>
 
-- 한국어 문장 규칙: skill이 아니라 `writing` 플러그인의 SessionStart hook이 적용
-  - 주입 시점: 세션 시작, 재개, `/clear`, compact
-  - 주입 내용: `korean-writing-guide.md` 원문
-  - 효과: 대화 답변을 포함한 모든 한국어 문장에 가이드 적용, compact 뒤에도 원문 유지
-- 문서 검토: skill이 아니라 `writing` 플러그인의 `doc-reviewer` subagent가 담당
-  - 호출 방법: "검토해줘" 같은 요청 또는 `@doc-reviewer`
-  - 기본 검토 기준: `korean-writing-guide.md`, `korean-doc-structure-guide.md`, 대상 문서가 마크다운이면 `md-doc-format-guide.md` 추가
-  - 산출물: 대상 문서 옆 검토 폴더(`.{문서 이름}.review/`)의 `comments.jsonl`, `review.html`
-  - `review.html`은 Chrome이나 Edge에서 열기
-- `exporting-md-to-pdf`의 `style.less`: 작업 환경에 스타일이 없을 때 복사해 쓰는 기본 스타일
-  - 원본: note-archive의 `99-settings/markdown-preview-enhanced/style.apple.less`
-  - 원본을 고치면 이 저장소에도 복사
+`writing-docs-in-korean`은 문서 작성 절차 안에서 마크다운 형식은 `formatting-md-as-doc`으로, 그림은 `drawing-figures`로 처리한다.
 
-## 2. 등록과 활성화
+### 1.2. hook
 
-### 2.1. 마켓플레이스 추가
+`writing` 플러그인은 아래 두 hook을 사용한다.
+
+<div align="center">
+
+| hook | 실행 시점 | 하는 일 |
+| :--- | :--- | :--- |
+| SessionStart | 세션 시작, 재개, `/clear`, compact | `korean-writing-guide.md` 원문 주입 |
+| PostToolUse | `comments.jsonl` 저장 | `review.mjs validate` 실행 |
+
+*Table 2. writing 플러그인의 hook*
+</div>
+
+- 한국어 문장 규칙: skill이 아니라 SessionStart hook이 적용
+  - 적용 범위: 대화 답변을 포함한 모든 한국어 문장
+  - compact 뒤에도 가이드 원문 유지
+- 검토 의견의 형식 검사
+  - Write, Edit로 `comments.jsonl`을 저장하면 항상 실행
+  - Bash, PowerShell 명령은 `comments.jsonl`의 경로가 명령에 있을 때만 실행
+
+### 1.3. subagent
+
+문서 검토는 skill이 아니라 `writing` 플러그인의 `doc-reviewer` subagent가 담당한다.
+
+- 호출 방법: "검토해줘" 같은 요청 또는 `@doc-reviewer`
+- 기본 검토 기준: `korean-writing-guide.md`, `korean-doc-structure-guide.md`, 대상 문서가 마크다운이면 `md-doc-format-guide.md` 추가
+- 산출물: 대상 문서 옆 검토 폴더(`.{문서 이름}.review/`)의 `comments.jsonl`, `review.html`
+- 대상 문서는 수정하지 않음, 반영 방법은 4.2절
+
+## 2. 사전 요구 사항
+
+<div align="center">
+
+| 요구 사항 | 플러그인 | 용도 |
+| :--- | :---: | :--- |
+| Node.js 22.13 이상 | `writing`, `design` | hook과 스크립트 실행 |
+| npm | `design` | `crossnote`, `pdfjs-dist` 설치 |
+| Chrome 또는 Edge | `writing`, `design` | `review.html` 실행, PDF 인쇄 |
+| VS Code의 Markdown Preview Enhanced(MPE) | `design` | 미리보기, crossnote 버전의 기준 |
+
+*Table 3. 플러그인별 사전 요구 사항*
+</div>
+
+- Node.js의 최소 버전: `design`이 사용하는 `pdfjs-dist` 6.5.438의 요구 버전
+- npm 패키지: `exporting-md-to-pdf`가 실행 중에 플러그인 데이터 폴더(`${CLAUDE_PLUGIN_DATA}`)에 설치
+- `review.html`: 검토 폴더를 읽고 쓰는 File System Access API 때문에 Chrome이나 Edge 필요
+
+## 3. 등록과 활성화
+
+### 3.1. 마켓플레이스 추가
 
 원격 저장소에서 마켓플레이스를 추가하려면 아래와 같이 한다.
 
@@ -111,7 +110,7 @@ git clone git@github.com:jiohLee/ai-toolkit-archive.git <클론 경로>
 claude plugin marketplace add <클론 경로>
 ```
 
-### 2.2. 플러그인 설치
+### 3.2. 플러그인 설치
 
 마켓플레이스를 추가한 뒤 플러그인을 설치하려면 아래와 같이 한다.
 
@@ -120,16 +119,59 @@ claude plugin install writing@ai-toolkit-archive
 claude plugin install design@ai-toolkit-archive
 ```
 
-### 2.3. 업데이트
+### 3.3. 업데이트
 
-원격 저장소에서 추가한 마켓플레이스를 업데이트하려면 아래와 같이 한다.
+Claude Code는 설치한 플러그인을 커밋별 캐시 복사본(`~/.claude/plugins/cache/`)으로 실행한다. 따라서 마켓플레이스만 업데이트하면 설치한 플러그인에는 변경 사항이 반영되지 않는다. 마켓플레이스를 업데이트한 뒤 플러그인도 함께 업데이트한다.
+
+원격 저장소에서 추가한 마켓플레이스는 아래와 같이 업데이트한다.
 
 ```bash
 claude plugin marketplace update ai-toolkit-archive
+claude plugin update writing@ai-toolkit-archive
+claude plugin update design@ai-toolkit-archive
 ```
 
-로컬 저장소에서 추가한 마켓플레이스를 업데이트하려면 아래와 같이 한다.
+로컬 저장소에서 추가한 마켓플레이스는 클론을 먼저 갱신한 뒤 같은 명령을 실행한다.
 
 ```bash
 git -C <클론 경로> pull
+claude plugin marketplace update ai-toolkit-archive
+claude plugin update writing@ai-toolkit-archive
+claude plugin update design@ai-toolkit-archive
 ```
+
+업데이트한 플러그인은 Claude Code를 다시 시작해야 적용된다.
+
+## 4. 사용 방법
+
+### 4.1. skill 호출
+
+Claude Code는 요청 내용에 맞는 skill을 description에 따라 자동으로 선택한다. skill을 직접 호출하려면 `/플러그인:skill` 형식으로 입력한다.
+
+```text
+/writing:writing-docs-in-korean 설계 문서 초안을 작성해줘
+/design:exporting-md-to-pdf docs/report.md
+```
+
+### 4.2. 문서 검토와 반영
+
+문서 검토는 아래 순서로 진행한다.
+
+1. "검토해줘" 같은 요청 또는 `@doc-reviewer`로 검토 요청
+2. `doc-reviewer`가 검토 폴더(`.{문서 이름}.review/`)에 `comments.jsonl`과 `review.html` 생성
+3. 사용자가 Chrome이나 Edge에서 `review.html`을 열고, 검토 폴더를 연결한 뒤 의견별로 "적용" 또는 "유지"를 선택하고 "결정 저장" 클릭
+4. "검토 의견 반영해줘" 같은 요청으로 `applying-doc-reviewer-comments` 실행
+5. 검토 페이지의 "다시 읽기"나 `git diff`로 반영 결과 확인
+
+- 적용으로 결정한 의견을 반영하지 않은 채 다시 검토를 요청하면 `doc-reviewer`는 검토하지 않고 반영하지 않은 결정의 건수만 보고
+
+## 5. 저장소 관리 규칙
+
+- 플러그인 구분: 다루는 대상이 같은 skill끼리 하나의 플러그인으로 구성
+- skill 하나만 사용하는 자료: 그 skill 폴더의 `references/`에 저장, `${CLAUDE_SKILL_DIR}/references/<파일>`로 참조
+- 플러그인 안의 여러 skill이 함께 사용하는 지침: 그 플러그인의 `shared/`에 저장, `${CLAUDE_PLUGIN_ROOT}/shared/<파일>`로 참조
+- 다른 skill의 자료: 파일을 직접 읽지 않고 그 skill을 호출
+- skill 이름: 동명사형(동사+ing)
+- `exporting-md-to-pdf`의 `style.less`: 작업 환경에 스타일이 없을 때 복사하여 사용하는 기본 스타일
+  - 원본: note-archive의 `99-settings/markdown-preview-enhanced/style.apple.less`
+  - 원본을 수정하면 이 저장소에도 복사
