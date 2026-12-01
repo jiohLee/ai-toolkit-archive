@@ -146,7 +146,8 @@
 
 ![Figure N](./figures/fNN-{name}.png)
 
-  *Figure N. {caption}*
+*Figure N. {caption}*
+
 </div>
 
 ```
@@ -164,6 +165,7 @@
 | 내용 1 | 내용 2 |
 
 *Table N. {caption}*
+
 </div>
 
 ```
