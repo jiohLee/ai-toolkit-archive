@@ -134,11 +134,17 @@
 ## 9. 이미지
 
 - 문서에 이미지를 삽입하거나 수정할 때는 아래 형식을 그대로 사용
+- 이미지는 마크다운 이미지 문법으로 PNG를 참조
+  - 대체 텍스트: `Figure N`
+  - 이유: Azure DevOps Repos 미리보기의 `<img>` 태그 상대 경로와 SVG 미표시
+- SVG는 PNG의 원본으로 같은 이름으로 함께 커밋
+- 크기와 정렬은 이미지 파일 안에서 처리(`design:drawing-figures` skill의 캔버스 규칙)
+- `<div>` 안의 이미지 위아래 빈 줄은 마크다운 해석에 필요하므로 유지
 
 ```markdown
 <div align="center">
 
-  <img src="./figures/fNN-{name}.svg" width=80%>
+![Figure N](./figures/fNN-{name}.png)
 
   *Figure N. {caption}*
 </div>
