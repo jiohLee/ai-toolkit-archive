@@ -21,7 +21,9 @@
     --tile: #272729;
     --on-dark: #ffffff;
     --minus-bg: #fdecec;
-    --plus-bg: #e9f6ee;
+    --plus-bg: #e7f5ee;
+    --minus-strong: #f4b8b8;
+    --plus-strong: #a9e0c3;
     --font: system-ui, -apple-system, "SF Pro Text", "Segoe UI", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
     --mono: ui-monospace, "SF Mono", Consolas, "D2Coding", monospace;
   }
@@ -184,9 +186,11 @@
   }
   pre.code code, .md pre.code code { font: inherit; background: none; padding: 0; border-radius: 0; color: inherit; }
   pre.code .line { display: block; padding: 2px 12px; }
-  pre.code .del { background: var(--minus-bg); color: #b31d28; }
-  pre.code .ins { background: var(--plus-bg); color: #22863a; }
+  pre.code .del { background: var(--minus-bg); }
+  pre.code .ins { background: var(--plus-bg); }
   pre.code .hunk { color: #6f42c1; }
+  pre.code .del .chg { background: var(--minus-strong); border-radius: 2px; }
+  pre.code .ins .chg { background: var(--plus-strong); border-radius: 2px; }
   .diff pre.code { padding: 0; background: none; border: 0; border-radius: 0; } /* 카드 안의 diff는 상자 없이 줄 배경만 둔다. */
   .md pre.code { background: rgba(255, 255, 255, 0.06); border-color: rgba(255, 255, 255, 0.12); color: var(--on-dark); }
   .quote { margin: 16px 0 0; padding: 4px 0 4px 16px; border-left: 3px solid var(--hairline); color: var(--ink-muted-80); }
@@ -593,17 +597,62 @@
       .replace(/`([^`]+)`/g, '<code>$1</code>')
       .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
   }
+  // 줄 안의 변경 부분. 두 줄을 글자 단위 LCS로 비교하고, 바뀐 글자 사이에 낀 두 글자 이하의 공통 부분은 바뀐 부분에 합친다.
+  function wordDiff(a, b) {
+    const A = Array.from(a), B = Array.from(b), n = A.length, m = B.length;
+    const dp = Array.from({ length: n + 1 }, () => new Int32Array(m + 1));
+    for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--)
+      dp[i][j] = A[i] === B[j] ? dp[i + 1][j + 1] + 1 : Math.max(dp[i + 1][j], dp[i][j + 1]);
+    const ka = new Array(n).fill(false), kb = new Array(m).fill(false); // true면 공통 글자
+    for (let i = 0, j = 0; i < n && j < m;) {
+      if (A[i] === B[j]) { ka[i] = kb[j] = true; i++; j++; }
+      else if (dp[i + 1][j] >= dp[i][j + 1]) i++; else j++;
+    }
+    // 공통 글자가 너무 적으면 줄 전체가 바뀐 것으로 보고 강조하지 않는다.
+    if (dp[0][0] < 0.3 * Math.max(n, m)) return null;
+    return [mark(A, ka), mark(B, kb)];
+  }
+  // 바뀐 글자를 .chg로 감싼다.
+  function mark(T, keep) {
+    const chg = T.map((t, i) => !keep[i]);
+    for (let i = 0; i < T.length;) { // 바뀐 글자 사이의 짧은 공통 부분을 합친다.
+      if (chg[i]) { i++; continue; }
+      let j = i; while (j < T.length && !chg[j]) j++;
+      if (i > 0 && j < T.length && j - i <= 2) for (let k = i; k < j; k++) chg[k] = true;
+      i = j;
+    }
+    for (let i = 0; i < T.length; i++) { // 바뀐 부분의 앞뒤 끝 공백은 강조하지 않는다.
+      if (!chg[i] || !/\s/.test(T[i])) continue;
+      let j = i; while (j < T.length && chg[j] && /\s/.test(T[j])) j++;
+      if (i === 0 || !chg[i - 1] || j === T.length || !chg[j]) for (let k = i; k < j; k++) chg[k] = false;
+      i = j - 1;
+    }
+    let out = '', open = false;
+    T.forEach((t, i) => {
+      if (chg[i] && !open) { out += '<span class="chg">'; open = true; }
+      if (!chg[i] && open) { out += '</span>'; open = false; }
+      out += escapeHtml(t);
+    });
+    return open ? out + '</span>' : out;
+  }
   // 코드 블록. 줄마다 span으로 감싸고, diff 블록은 줄의 첫 글자로 삭제(-), 추가(+), 위치(@@)를 표시한다.
+  // 연속한 삭제 줄 뒤에 추가 줄이 이어지면 같은 순서끼리 짝지어 줄 안의 바뀐 부분을 진하게 표시한다.
   function renderCode(lang, lines) {
-    const body = lines.map((l) => {
-      let cls = 'line';
-      if (lang === 'diff') {
-        if (l.startsWith('@@')) cls += ' hunk';
-        else if (l.startsWith('-')) cls += ' del';
-        else if (l.startsWith('+')) cls += ' ins';
+    const kind = lines.map((l) => lang !== 'diff' ? '' : l.startsWith('@@') ? 'hunk' : l.startsWith('-') ? 'del' : l.startsWith('+') ? 'ins' : '');
+    const html = lines.map((l) => escapeHtml(l));
+    if (lang === 'diff') {
+      for (let i = 0; i < lines.length;) {
+        if (kind[i] !== 'del') { i++; continue; }
+        let d = i; while (d < lines.length && kind[d] === 'del') d++;
+        let e = d; while (e < lines.length && kind[e] === 'ins') e++;
+        for (let k = 0; k < Math.min(d - i, e - d); k++) {
+          const a = i + k, b = d + k, r = wordDiff(lines[a].slice(1), lines[b].slice(1));
+          if (r) { html[a] = '-' + r[0]; html[b] = '+' + r[1]; }
+        }
+        i = e;
       }
-      return `<span class="${cls}">${escapeHtml(l) || ' '}</span>`;
-    }).join('');
+    }
+    const body = lines.map((l, i) => `<span class="${'line' + (kind[i] ? ' ' + kind[i] : '')}">${html[i] || ' '}</span>`).join('');
     const langAttr = lang ? ` class="language-${escapeHtml(lang)}"` : '';
     return `<pre class="code"><code${langAttr}>${body}</code></pre>`;
   }
