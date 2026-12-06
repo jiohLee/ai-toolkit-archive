@@ -4,8 +4,10 @@
 - 필드, 타입, 허용 값: `comments.schema.json`에서 규정
   - 이 문서에는 스키마로 표현할 수 없는 규칙만 기술
 - 형식 검사
-  - 저장할 때마다 hook이 `validate`로 검사하고, 오류가 나오면 해당 줄을 수정
-  - hook은 명령에서 경로를 찾지 못하면 검사를 건너뛸 수 있으므로, 작성을 마친 뒤 `review.mjs validate`를 직접 실행하여 `ok` 확인
+  - 저장할 때마다 hook이 `validate`로 검사하고, 오류가 나오면 해당 줄을 수정하여 다시 저장(오류가 없어질 때까지 반복)
+  - Write, Edit로 저장하면 hook이 항상 검사
+  - Bash, PowerShell 명령은 `comments.jsonl`의 경로가 명령에 있을 때만 hook이 검사하므로 경로를 명령에 직접 기재
+  - 작성이나 수정을 마치면 hook 결과와 관계없이 `node review.mjs validate "{comments.jsonl 경로}"`를 직접 실행하여 `ok` 확인
 
 ## 1. 파일 구조
 

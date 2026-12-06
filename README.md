@@ -2,7 +2,7 @@
 
 | 항목 | 내용 |
 | :---: | :--- |
-| **최종 수정일** | 2026-12-01 |
+| **최종 수정일** | 2026-12-06 |
 | **실행 환경** | Claude Code, Node.js(2장) |
 
 > Claude Code에서 사용하는 skill과 작업 자료를 플러그인 마켓플레이스로 관리하는 저장소이다.
@@ -44,6 +44,11 @@
 
 `writing-docs-in-korean`은 문서 작성 절차 안에서 마크다운 형식은 `formatting-md-as-doc`으로, 그림은 `drawing-figures`로 처리한다.
 
+두 `writing` skill은 문서를 다 쓴 뒤 아래 점검 스크립트를 실행한다. 스크립트는 문제 후보의 줄 번호를 출력하고, 문제가 있으면 종료 코드 1로 끝난다.
+
+- `scripts/check-writing.mjs`: 연속 문단 수, 용어 병기의 첫 등장 위치(`writing-docs-in-korean`)
+- `scripts/check-format.mjs`: 목차, 표와 그림 번호, 각주 번호, 이미지 경로(`formatting-md-as-doc`)
+
 ### 1.2. hook
 
 `writing` 플러그인은 아래 두 hook을 사용한다.
@@ -52,7 +57,7 @@
 
 | hook | 실행 시점 | 하는 일 |
 | :--- | :--- | :--- |
-| SessionStart | 세션 시작, 재개, `/clear`, compact | `korean-writing-guide.md` 원문 주입 |
+| SessionStart | 세션 시작, 재개, `/clear`, compact | `korean-writing-guide.md` 본문 주입(머리말, 목차 제외) |
 | PostToolUse | `comments.jsonl` 저장 | `review.mjs validate` 실행 |
 
 *Table 2. writing 플러그인의 hook*
@@ -60,7 +65,7 @@
 
 - 한국어 문장 규칙: skill이 아니라 SessionStart hook이 적용
   - 적용 범위: 대화 답변을 포함한 모든 한국어 문장
-  - compact 뒤에도 가이드 원문 유지
+  - compact 뒤에도 가이드 본문 유지
 - 검토 의견의 형식 검사
   - Write, Edit로 `comments.jsonl`을 저장하면 항상 실행
   - Bash, PowerShell 명령은 `comments.jsonl`의 경로가 명령에 있을 때만 실행
@@ -120,9 +125,9 @@ claude plugin install design@ai-toolkit-archive
 
 ### 3.3. 업데이트
 
-Claude Code는 설치한 플러그인을 커밋별 캐시 복사본(`~/.claude/plugins/cache/`)으로 실행한다. 따라서 마켓플레이스만 업데이트하면 설치한 플러그인에는 변경 사항이 반영되지 않는다. 마켓플레이스를 업데이트한 뒤 플러그인도 함께 업데이트한다.
+업데이트 방법은 마켓플레이스를 추가한 방식에 따라 다르다.
 
-원격 저장소에서 추가한 마켓플레이스는 아래와 같이 업데이트한다.
+원격 저장소에서 추가한 마켓플레이스는 설치한 플러그인을 커밋별 캐시 복사본(`~/.claude/plugins/cache/`)으로 실행한다. 따라서 마켓플레이스만 업데이트하면 설치한 플러그인에는 변경 사항이 반영되지 않는다. 마켓플레이스를 업데이트한 뒤 플러그인도 함께 업데이트한다.
 
 ```bash
 claude plugin marketplace update ai-toolkit-archive
@@ -130,16 +135,13 @@ claude plugin update writing@ai-toolkit-archive
 claude plugin update design@ai-toolkit-archive
 ```
 
-로컬 저장소에서 추가한 마켓플레이스는 클론을 먼저 갱신한 뒤 같은 명령을 실행한다.
+로컬 저장소에서 추가한 마켓플레이스는 클론의 원본 파일을 직접 실행한다. hook과 skill이 읽는 경로가 캐시가 아니라 클론 안의 `plugins/` 경로인 것으로 확인했다(2026-12-06). 따라서 클론을 수정하거나 갱신하면 별도의 업데이트 명령 없이 반영된다.
 
 ```bash
 git -C <클론 경로> pull
-claude plugin marketplace update ai-toolkit-archive
-claude plugin update writing@ai-toolkit-archive
-claude plugin update design@ai-toolkit-archive
 ```
 
-업데이트한 플러그인은 Claude Code를 다시 시작해야 적용된다.
+두 방식 모두 Claude Code를 다시 시작해야 변경 사항이 적용된다.
 
 ## 4. 사용 방법
 

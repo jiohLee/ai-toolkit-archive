@@ -18,7 +18,9 @@ description: 보고서, 노트, 명세, 제안서 같은 읽기용 한국어 문
 4. 그림과 표 앞뒤의 도입 문장, 요점과 전환 문장, 남은 목록과 문단을 `korean-writing-guide.md`에 따라 작성한다(`korean-doc-structure-guide.md` 6장).
 5. 마크다운 문서이면 `writing:formatting-md-as-doc` skill로 메타 정보, 목차, 표, 그림 형식을 맞춘다.
 6. 다 쓴 뒤 다음을 점검하고 고친다.
-   - 구성: `python "${CLAUDE_SKILL_DIR}/scripts/check-density.py" <문서>`로 그림, 표, 목록, 코드 블록 없이 문단이 세 개 이상 이어지는 절을 찾고, `korean-doc-structure-guide.md` 1.2절에 따라 줄인다.
+   - 구성과 용어: `node "${CLAUDE_PLUGIN_ROOT}/scripts/check-writing.mjs" <문서>`를 실행한다.
+     - 문단 밀도: 그림, 표, 목록, 코드 블록 없이 문단이 세 개 이상 이어지는 절을 `korean-doc-structure-guide.md` 1.2절에 따라 줄인다.
+     - 용어 첫 등장: 병기보다 앞에 용어가 먼저 나온 위치를 `korean-writing-guide.md` 1.2절에 따라 고친다. 스크립트는 후보만 찾으므로, 같은 글자가 다른 뜻으로 쓰인 경우는 고치지 않는다.
    - 중복: 그림이나 표의 내용을 본문에서 다시 설명하는 문장
    - 앞뒤 문장: 도입 문장이나 요점, 전환 문장이 빠진 그림과 표
    - 문장: `korean-writing-guide.md`의 규칙

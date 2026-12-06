@@ -54,7 +54,7 @@
   - 그림이나 표와 겹치는 문장: 삭제
   - 남은 문단: 도입 문장, 요점, 전환 문장으로 축소
 - 문단을 합쳐 개수만 줄이는 방식은 금지(읽을 글의 양이 그대로 유지됨)
-- 점검 스크립트: `${CLAUDE_PLUGIN_ROOT}/skills/writing-docs-in-korean/scripts/check-density.py`
+- 점검 스크립트: `${CLAUDE_PLUGIN_ROOT}/scripts/check-writing.mjs`
 
 ## 2. 그림
 

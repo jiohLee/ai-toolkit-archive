@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-// SessionStart hook 스크립트. 한국어 작문 가이드 원문과 적용 절차를 context에 주입한다.
-// startup, resume, clear, compact 모두에서 실행되므로 compact 뒤에도 가이드 원문이 유지된다.
+// SessionStart hook 스크립트. 한국어 작문 가이드 본문과 적용 절차를 context에 주입한다.
+// startup, resume, clear, compact 모두에서 실행되므로 compact 뒤에도 가이드 본문이 유지된다.
 
 import fs from 'node:fs';
 import path from 'node:path';
@@ -17,7 +17,7 @@ const header = `[writing 플러그인] 한국어 문장 작성 규칙
 2. 가이드의 「2. 문장 작성 원칙과 예시」를 지키며 문장을 쓴다.
 3. 다 쓴 뒤 가이드의 원칙에 비추어 다시 확인하고 고친다.
 
-가이드 원문(${GUIDE})은 다음과 같다.
+가이드(${GUIDE})의 본문은 다음과 같다.
 
 `;
 
@@ -29,4 +29,13 @@ try {
   process.exit(1);
 }
 
-process.stdout.write(header + guide);
+// 규칙 적용에 필요하지 않은 머리말 항목(적용 대상, 참고 문서 등)과 목차는 주입하지 않는다.
+// 문서 제목과 「1. 기본 원칙」 이후의 본문만 남긴다.
+const title = guide.split(/\r?\n/, 1)[0];
+const bodyStart = guide.search(/^## 1\. /m);
+if (bodyStart < 0) {
+  console.error('korean-writing-guide.md에서 「## 1.」 절을 찾지 못했다.');
+  process.exit(1);
+}
+
+process.stdout.write(`${header}${title}\n\n${guide.slice(bodyStart)}`);
