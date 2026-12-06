@@ -12,6 +12,10 @@
     {
       "name": "design",
       "source": "./plugins/design"
+    },
+    {
+      "name": "planning",
+      "source": "./plugins/planning"
     }
   ]
 }

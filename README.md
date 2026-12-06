@@ -2,7 +2,7 @@
 
 | 항목 | 내용 |
 | :---: | :--- |
-| **최종 수정일** | 2026-12-06 |
+| **최종 수정일** | 2026-12-07 |
 | **실행 환경** | Claude Code, Node.js(2장) |
 
 > Claude Code에서 사용하는 skill과 작업 자료를 플러그인 마켓플레이스로 관리하는 저장소이다.
@@ -25,7 +25,7 @@
 
 ## 1. 구성
 
-마켓플레이스는 `writing`과 `design` 두 플러그인으로 구성된다. `writing`은 한국어 작문, 마크다운 문서 형식, 문서 검토를 담당하고, `design`은 문서의 렌더링 스타일과 도식 디자인을 담당한다.
+마켓플레이스는 `writing`, `design`, `planning` 세 플러그인으로 구성된다. `writing`은 한국어 작문, 마크다운 문서 형식, 문서 검토를 담당하고, `design`은 문서의 렌더링 스타일과 도식 디자인을 담당한다. `planning`은 작업 계획과 의사결정 진행을 담당한다.
 
 ### 1.1. skill 목록
 
@@ -38,6 +38,7 @@
 | `writing` | `applying-doc-reviewer-comments` | 적용으로 결정한 검토 의견의 대상 문서 반영 |
 | `design` | `exporting-md-to-pdf` | MPE와 같은 스타일의 PDF 내보내기, 미리보기 환경 설정 |
 | `design` | `drawing-figures` | SVG 도식과 그래프의 작성, 수정 |
+| `planning` | `asking-decisions` | 사용자가 정할 결정 여러 개를 결정 트리 순서로 하나씩 질문, 결정 기록 작성 |
 
 *Table 1. 플러그인별 skill*
 </div>
@@ -121,6 +122,7 @@ claude plugin marketplace add <클론 경로>
 ```bash
 claude plugin install writing@ai-toolkit-archive
 claude plugin install design@ai-toolkit-archive
+claude plugin install planning@ai-toolkit-archive
 ```
 
 ### 3.3. 업데이트
@@ -133,6 +135,7 @@ claude plugin install design@ai-toolkit-archive
 claude plugin marketplace update ai-toolkit-archive
 claude plugin update writing@ai-toolkit-archive
 claude plugin update design@ai-toolkit-archive
+claude plugin update planning@ai-toolkit-archive
 ```
 
 로컬 저장소에서 추가한 마켓플레이스는 클론의 원본 파일을 직접 실행한다. hook과 skill이 읽는 경로가 캐시가 아니라 클론 안의 `plugins/` 경로인 것으로 확인했다(2026-12-06). 따라서 클론을 수정하거나 갱신하면 별도의 업데이트 명령 없이 반영된다.
