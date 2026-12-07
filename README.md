@@ -38,7 +38,7 @@
 | `writing` | `applying-doc-reviewer-comments` | 적용으로 결정한 검토 의견의 대상 문서 반영 |
 | `design` | `exporting-md-to-pdf` | MPE와 같은 스타일의 PDF 내보내기, 미리보기 환경 설정 |
 | `design` | `drawing-figures` | SVG 도식과 그래프의 작성, 수정 |
-| `planning` | `asking-decisions` | 사용자가 정할 결정 여러 개를 의존 관계 순서로 하나씩 질문, 결정 기록 작성 |
+| `planning` | `asking-decisions` | 사용자가 정할 결정 여러 개를 의존 관계 순서로 하나씩 질문 |
 
 *Table 1. 플러그인별 skill*
 </div>
