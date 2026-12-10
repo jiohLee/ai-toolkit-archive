@@ -4,7 +4,7 @@
 //
 // 점검 항목
 //   문단 밀도: 그림, 표, 목록, 코드 블록 없이 문단이 세 개 이상 이어지는 절(korean-doc-structure-guide.md 5.4절)
-//   용어 첫 등장: **국문 용어**(영문 용어, 약어) 병기보다 앞에 국문 용어나 약어가 먼저 나온 위치(korean-writing-guide.md 1.2절)
+//   용어 병기: 병기보다 앞에 용어가 먼저 나온 위치와, **약어**(원어) 또는 **국문 용어**(원어) 형식을 벗어난 병기(korean-writing-guide.md 1.2절)
 //     - 머리말은 검사 범위에 포함하고, 메타 정보 표, 제목, 목차, 코드는 제외한다.
 // 문제가 있으면 종료 코드 1로 끝난다.
 
@@ -54,7 +54,7 @@ function checkDensity(text) {
   return { rows, flagged };
 }
 
-/* ---------- 용어 첫 등장 ---------- */
+/* ---------- 용어 병기 ---------- */
 
 // 메타 정보 표, 제목, 목차, 코드 블록, 인라인 코드를 공백으로 가린 줄 배열을 돌려준다. 줄 번호와 열 위치는 유지한다.
 function maskedLines(text) {
@@ -90,6 +90,20 @@ function findBefore(lines, endLine, endCol, pattern) {
   return 0;
 }
 
+// 약어로 볼 마지막 항목: 공백 없는 짧은 토큰이고, 대문자를 포함하거나 원어 글자의 부분 수열인 것(예: CA, cwnd, fd)
+function isAbbr(token, origin) {
+  if (!/^[A-Za-z][A-Za-z0-9./-]{0,9}$/.test(token) || !/[A-Za-z]/.test(origin)) return false;
+  if (/[A-Z]/.test(token)) return true;
+  const hay = origin.toLowerCase().replace(/[^a-z0-9]/g, '');
+  let k = 0;
+  for (const ch of token.toLowerCase().replace(/[^a-z0-9]/g, '')) {
+    k = hay.indexOf(ch, k);
+    if (k < 0) return false;
+    k += 1;
+  }
+  return true;
+}
+
 function checkTerms(text) {
   const lines = maskedLines(text);
   const rows = [];
@@ -97,14 +111,25 @@ function checkTerms(text) {
   for (let i = 0; i < lines.length; i++) {
     for (const m of lines[i].matchAll(notation)) {
       const term = m[1].trim();
-      const parts = m[2].split(',').map((s) => s.trim());
-      const abbr = parts.length >= 2 ? parts[parts.length - 1] : '';
-      const termLine = findBefore(lines, i, m.index, new RegExp(escapeRe(term)));
-      if (termLine) rows.push(`! ${i + 1}행 ${term}: ${termLine}행에 국문 용어가 먼저 나옴`);
-      if (abbr) {
-        const abbrRe = new RegExp(`(?<![A-Za-z0-9])${escapeRe(abbr)}(?![A-Za-z0-9])`);
-        const abbrLine = findBefore(lines, i, m.index, abbrRe);
-        if (abbrLine) rows.push(`! ${i + 1}행 ${term}: ${abbrLine}행에 약어 ${abbr}가 먼저 나옴`);
+      const inner = m[2].trim();
+      const parts = inner.split(',').map((s) => s.trim());
+      // 영문 용어는 단어 경계로 찾는다(예: TCP 안의 TC를 잡지 않음).
+      const termRe = /^[\x00-\x7F]+$/.test(term)
+        ? new RegExp(`(?<![A-Za-z0-9])${escapeRe(term)}(?![A-Za-z0-9])`)
+        : new RegExp(escapeRe(term));
+      const termLine = findBefore(lines, i, m.index, termRe);
+      if (termLine) rows.push(`! ${i + 1}행 ${term}: ${termLine}행에 용어가 먼저 나옴`);
+      const last = parts[parts.length - 1];
+      if (parts.length === 1 && /^[\x00-\x7F]+$/.test(term) && /\s|[a-z]{4,}/.test(term) && isAbbr(inner, term) && inner.length < term.length && /[A-Za-z].*[A-Za-z]/.test(inner)) {
+        rows.push(`! ${i + 1}행 ${term}: 약어가 있으면 **${inner}**(${term}) 형식`);
+      } else if (parts.length >= 2 && isAbbr(last, parts[0])) {
+        rows.push(`! ${i + 1}행 ${term}: 약어가 있으면 **${last}**(${parts.slice(0, -1).join(', ')}) 형식`);
+      } else if (
+        // 영문 이름 뒤 괄호에 국문을 둔 역병기(식별자 QUA-01 같은 꼬리표는 제외)와, 괄호에 섞인 값
+        (/^[\x00-\x7F]+$/.test(term) && /[가-힣]/.test(inner) && !/^[A-Z]+-[0-9]+$/.test(term)) ||
+        (!/[가-힣]/.test(inner) && parts.some((p) => /^[0-9]+$/.test(p)))
+      ) {
+        rows.push(`! ${i + 1}행 ${term}: 괄호 안에는 원어만 기재`);
       }
     }
   }
@@ -127,7 +152,7 @@ for (const file of files) {
   console.log('-- 문단 밀도');
   for (const r of density.rows) console.log(r);
   const terms = checkTerms(text);
-  console.log('-- 용어 첫 등장');
+  console.log('-- 용어 병기');
   for (const r of terms.rows) console.log(r);
   console.log(`-- 점검 대상: 문단 밀도 ${density.flagged}개 절, 용어 ${terms.flagged}건`);
   problems += density.flagged + terms.flagged;
