@@ -82,6 +82,8 @@
     - 예: **하네스**(harness), **경쟁 상태**(race condition)
   - 괄호 안에는 원어만 기재(국문 번역, 값, 설명 금지)
   - 병기한 뒤에는 굵게 표시한 이름으로만 지칭(2.10절)
+  - 같은 약어가 한 문서나 함께 읽는 문서 묶음 안에서 두 가지 뜻으로 쓰이면, 더 널리 쓰이는 뜻에만 약어를 사용하고 다른 뜻은 `**국문 용어**(원어)`로 병기
+    - 예: 지속적 통합은 **CI**(Continuous Integration), configuration item은 **형상 항목**(configuration item)
 
 ```diff
 - **직접 메모리 접근**(Direct Memory Access, DMA)
