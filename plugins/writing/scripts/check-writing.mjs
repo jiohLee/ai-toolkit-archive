@@ -122,7 +122,7 @@ function checkTerms(text) {
       const last = parts[parts.length - 1];
       if (parts.length === 1 && /^[\x00-\x7F]+$/.test(term) && /\s|[a-z]{4,}/.test(term) && isAbbr(inner, term) && inner.length < term.length && /[A-Za-z].*[A-Za-z]/.test(inner)) {
         rows.push(`! ${i + 1}행 ${term}: 약어가 있으면 **${inner}**(${term}) 형식`);
-      } else if (parts.length >= 2 && isAbbr(last, parts[0])) {
+      } else if (parts.length >= 2 && !isAbbr(term, inner) && isAbbr(last, parts[0])) {
         rows.push(`! ${i + 1}행 ${term}: 약어가 있으면 **${last}**(${parts.slice(0, -1).join(', ')}) 형식`);
       } else if (
         // 영문 이름 뒤 괄호에 국문을 둔 역병기(식별자 QUA-01 같은 꼬리표는 제외)와, 괄호에 섞인 값
