@@ -2,7 +2,7 @@
 
 | 항목 | 내용 |
 | :---: | :--- |
-| **최종 수정일** | 2026-12-07 |
+| **최종 수정일** | 2026-12-17 |
 | **실행 환경** | Claude Code, Node.js(2장) |
 
 > Claude Code에서 사용하는 skill과 작업 자료를 플러그인 마켓플레이스로 관리하는 저장소이다.
@@ -25,7 +25,7 @@
 
 ## 1. 구성
 
-마켓플레이스는 `writing`, `design`, `planning` 세 플러그인으로 구성된다. `writing`은 한국어 작문, 마크다운 문서 형식, 문서 검토를 담당하고, `design`은 문서의 렌더링 스타일과 도식 디자인을 담당한다. `planning`은 작업 계획과 의사결정 진행을 담당한다.
+마켓플레이스는 `writing`, `design`, `planning` 세 플러그인으로 구성된다. `writing`은 한국어 작문, 마크다운 문서 형식, 문서 검토를 담당하고, `design`은 문서의 렌더링 스타일과 도식 디자인을 담당한다. `planning`은 작업 계획과 의사결정 진행을 담당한다. 개인 PC에서 사용하는 도구의 설정은 플러그인에 포함하지 않고 [settings](./settings/README.md)에 둔다.
 
 ### 1.1. skill 목록
 
@@ -176,6 +176,4 @@ Claude Code는 요청 내용에 맞는 skill을 description에 따라 자동으�
 - 플러그인 안의 여러 skill이 함께 사용하는 지침: 그 플러그인의 `shared/`에 저장, `${CLAUDE_PLUGIN_ROOT}/shared/<파일>`로 참조
 - 다른 skill의 자료: 파일을 직접 읽지 않고 그 skill을 호출
 - skill 이름: 동명사형(동사+ing)
-- `exporting-md-to-pdf`의 `style.less`: 작업 환경에 스타일이 없을 때 복사하여 사용하는 기본 스타일
-  - 원본: note-archive의 `99-settings/markdown-preview-enhanced/style.apple.less`
-  - 원본을 수정하면 이 저장소에도 복사
+- `exporting-md-to-pdf`의 `style.less`: 작업 환경에 스타일이 없을 때 복사하여 사용하는 기본 스타일. 구성과 수정 방법, 디자인 명세, 렌더링 확인용 문서는 `plugins/design/styles/`에 저장

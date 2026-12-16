@@ -1,0 +1,78 @@
+/* Please visit the URL below for more information: */
+/*   https://shd101wyy.github.io/markdown-preview-enhanced/#/customize-css */
+
+/* =====================================================================
+ * Functions shared by every design. Each {design}/style.less ends with a
+ * copy of this block, so keep the two in sync.
+ * Base  : previewTheme "github-light.css", codeBlockTheme "github.css"
+ * ===================================================================== */
+.markdown-preview.markdown-preview {
+  word-break: keep-all;              // Korean breaks between words, not syllables
+  > :first-child { margin-top: 0; }  // no gap above the document title
+
+  h1, h2, h3, h4 {                   // heading underline
+    border-bottom: 1px solid #ccc;
+    padding-bottom: 0.3em;
+  }
+  a:hover { text-decoration: underline; }   // github-light keeps links plain on hover
+
+  // footnotes: the separator above them becomes a "각주" heading styled like h2
+  hr.footnotes-sep {
+    height: auto;
+    margin: 24px 0 16px;
+    padding: 0 0 0.3em;
+    border: 0;
+    border-bottom: 1px solid #ccc;
+    color: inherit;                  // hr carries a gray text color
+    background: none;
+    overflow: visible;
+    &::before {
+      content: "각주";
+      display: block;
+      font-size: 1.5em;
+      font-weight: 600;
+      line-height: 1.25;
+    }
+  }
+
+  pre, pre code {                    // code blocks wrap instead of scrolling
+    white-space: pre-wrap;           // 줄바꿈은 살리고, 넘치면 접음
+    overflow-wrap: anywhere;         // 공백 없는 긴 URL도 중간에서 끊음
+    word-break: break-word;
+  }
+
+  // note-format tables: <div align="center"> wrapper centers the table itself
+  div[align="center"] table {
+    display: table;
+    width: auto;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* ---------- Print / Chrome PDF ---------- */
+  @media print {
+    font-size: 12px;                 // print text at 12px; em-based sizes follow
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;       // keep background colors in the PDF
+
+    h2 {
+      break-before: page;            // each chapter starts a new page
+      page-break-before: always;
+      margin-top: 0;                 // Chrome keeps the margin after a forced break
+    }
+    hr.footnotes-sep {
+      break-before: page;            // footnotes start a new page under their heading
+      page-break-before: always;
+      break-after: avoid;
+      margin-top: 0;
+    }
+    blockquote, .callout, img, tr { break-inside: avoid; page-break-inside: avoid; }
+    // wide tables and long inline code wrap inside the page instead of overflowing;
+    // any overflow makes Chrome shrink every page of the PDF to fit
+    th, td, code { overflow-wrap: anywhere; }
+    // in tables `anywhere` lets a column shrink to one character (STO -> ST/O);
+    // break-word sizes columns by whole words and still breaks an overlong word
+    th, td, th code, td code { overflow-wrap: break-word; }
+    code { white-space: pre-wrap; }   // inline code defaults to `pre`, which blocks wrapping
+  }
+}
