@@ -176,7 +176,7 @@ async function exportPdf(targetArg, output, forceToc) {
   if (!pages.length) fail(`사이트에 포함된 문서가 없다: ${target}`);
   const downloads = path.join(os.homedir(), 'Downloads');
   const out = output ? path.resolve(cwd, output) : path.join(fs.existsSync(downloads) ? downloads : cwd, `${path.basename(target, '.md')}.pdf`);
-  const info = [git(folder, 'config', 'user.name'), new Date().toLocaleDateString('sv-SE'), git(folder, 'describe', '--always', '--dirty', '--exclude', '*')];
+  const info = [git(folder, 'config', 'user.name'), new Date().toLocaleDateString('sv-SE')];
   const withToc = forceToc || pages.length > 1;
   const notes = await renderNotes(config, pages);
 
