@@ -48,10 +48,16 @@
 
 `writing-docs-in-korean`은 문서 작성 절차 안에서 마크다운 형식은 `formatting-md-as-doc`으로, 그림은 `drawing-figures`로 처리한다.
 
-두 `writing` skill은 문서를 다 쓴 뒤 아래 점검 스크립트를 실행한다. 스크립트는 문제 후보의 줄 번호를 출력하고, 문제가 있으면 종료 코드 1로 끝난다.
+두 `writing` skill은 문서를 다 쓴 뒤 검사 스크립트 `plugins/writing/scripts/check-docs.mjs`를 실행한다. 스크립트는 문서 1편이나 폴더 전체를 검사하고, 결과를 다음 두 등급으로 구분한다.
 
-- `scripts/check-writing.mjs`: 연속 문단 수, 용어 병기의 첫 등장 위치(`writing-docs-in-korean`)
-- `scripts/check-format.mjs`: 상단 구성, 표와 그림 번호, 각주 번호, 이미지 경로(`formatting-md-as-doc`)
+- 오류: 상단 구성, 메타 정보, 표와 그림 번호, 캡션, 각주, 이미지, 링크의 위반. 모두 수정하며, 하나라도 있으면 종료 코드 1로 종료
+- 후보: 연속된 문단의 수, 용어 병기. 수정 여부를 판단하며, 종료 코드에 영향 없음
+
+스크립트를 수정하면 규칙별 예문이 있는 시험 파일을 실행한다.
+
+```bash
+node --test plugins/writing/scripts/check-docs.test.mjs
+```
 
 ### 1.2. hook
 

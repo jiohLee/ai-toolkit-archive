@@ -13,6 +13,6 @@ description: 읽기용 문서(document)를 마크다운(.md)으로 쓰거나 고
 
 1. 문서를 쓰기 전에 작업 자료의 형식을 확인한다.
 2. 작업 자료의 형식에 맞춰 문서를 쓴다.
-3. 다 쓴 뒤 `node "${CLAUDE_PLUGIN_ROOT}/scripts/check-format.mjs" <문서>`로 상단 구성, 표와 그림 번호, 각주 번호, 이미지 경로를 점검하고, 보고된 항목을 작업 자료에 따라 고친다.
+3. 다 쓴 뒤 `node "${CLAUDE_PLUGIN_ROOT}/scripts/check-docs.mjs" <문서 또는 폴더>`를 실행한다. 오류는 작업 자료에 따라 모두 고치고, 후보는 문맥을 확인하여 수정할지 판단한다.
 
 - 문서 사이트는 `publishing:serving-md-docs` skill이, PDF 내보내기는 `publishing:exporting-md-to-pdf` skill이 담당한다.
