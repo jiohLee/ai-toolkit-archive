@@ -1,0 +1,28 @@
+{
+  "name": "md-docs",
+  "private": true,
+  "scripts": {
+    "dev": "vitepress dev",
+    "build": "vitepress build",
+    "preview": "vitepress preview",
+    "pdf": "node .vitepress/pdf.mjs"
+  },
+  "devDependencies": {
+    "github-slugger": "^2.0.0",
+    "markdown-it-footnote": "^4.0.0",
+    "markdown-it-mathjax3": "^4.3.2",
+    "medium-zoom": "^1.1.2",
+    "pdfjs-dist": "^6.5.438",
+    "puppeteer-core": "^26.3.0",
+    "vitepress": "^1.6.4",
+    "vitepress-sidebar": "^1.41.0"
+  },
+  "overrides": {
+    "vite": "^6.4.6",
+    "glob": "^14.0.9",
+    "css-what": "^8.1.0"
+  },
+  "engines": {
+    "node": ">=22.13"
+  }
+}

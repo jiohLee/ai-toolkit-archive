@@ -10,7 +10,7 @@ import { createRequire } from 'node:module';
 import { pathToFileURL } from 'node:url';
 
 function parseArgs(argv) {
-  const opts = { modules: process.env.CLAUDE_PLUGIN_DATA, rest: [] };
+  const opts = { modules: undefined, rest: [] };
   for (let i = 0; i < argv.length; i++) {
     if (argv[i] === '--modules') opts.modules = argv[++i];
     else opts.rest.push(argv[i]);
@@ -25,14 +25,14 @@ async function main() {
     console.error('사용법: node pdf-pages.mjs --modules <설치 폴더> <pdf 파일> <출력 폴더> [1,4,12]');
     process.exit(2);
   }
-  const require = createRequire(path.join(modules, 'package.json'));
+  const require = createRequire(path.resolve(modules, 'package.json'));
   let pdfjsEntry;
   let canvasModule;
   try {
     pdfjsEntry = require.resolve('pdfjs-dist/legacy/build/pdf.mjs');
     canvasModule = require('@napi-rs/canvas');
   } catch {
-    console.error(`pdf-pages: ${modules} 에 pdfjs-dist나 @napi-rs/canvas가 없다. npm install --prefix "${modules}" pdfjs-dist@6.5.438`);
+    console.error(`pdf-pages: ${modules} 에 pdfjs-dist나 @napi-rs/canvas가 없다. npm ci --prefix "${modules}"`);
     process.exit(2);
   }
   const pdfjs = await import(pathToFileURL(pdfjsEntry).href);

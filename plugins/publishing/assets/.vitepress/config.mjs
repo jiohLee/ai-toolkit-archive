@@ -1,0 +1,117 @@
+import { createHash } from 'node:crypto';
+import fs from 'node:fs';
+import path from 'node:path';
+import { slug } from 'github-slugger';
+import footnote from 'markdown-it-footnote';
+import { defineConfig } from 'vitepress';
+import { withSidebar } from 'vitepress-sidebar';
+
+// 명령에 같은 옵션이 여러 번 있으면 마지막 값을 사용한다. package.json의 포트를 명령에서 바꿀 수 있다.
+function option(name) {
+  const argv = process.argv;
+  const index = argv.findLastIndex((arg) => arg === `--${name}` || arg.startsWith(`--${name}=`));
+  if (index < 0) return undefined;
+  return argv[index].includes('=') ? argv[index].slice(argv[index].indexOf('=') + 1) : argv[index + 1];
+}
+
+// 문서 폴더. --docs로 지정하지 않으면 .vitepress가 있는 폴더이다. 상대 경로의 기준은 npm을 실행한 폴더이다.
+const root = path.dirname(import.meta.dirname);
+const docs = fs.realpathSync.native(option('docs') ? path.resolve(process.env.INIT_CWD ?? '.', option('docs')) : root);
+const external = docs !== fs.realpathSync.native(root);
+const id = external ? `${path.basename(docs)}-${createHash('sha256').update(docs).digest('hex').slice(0, 8)}` : '';
+const port = option('port');
+
+const exclude = ['**/CLAUDE.md', '**/references/**'];
+
+const config = defineConfig({
+  lang: 'ko-KR',
+  title: path.basename(docs),
+  appearance: false,
+  srcDir: docs,
+  srcExclude: exclude,
+  cacheDir: path.join(import.meta.dirname, 'cache', id),
+  outDir: path.join(import.meta.dirname, 'dist', id),
+  rewrites: fs.existsSync(path.join(docs, 'index.md')) ? {} : { 'README.md': 'index.md' },
+  markdown: {
+    math: true,
+    anchor: { slugify: slug }, // 문서의 절 링크가 GitHub의 앵커 규칙을 따름
+    config: (md) => {
+      md.use(footnote);
+      // 문서의 `{{ }}`를 Vue가 표현식으로 실행하지 않게 문자 참조로 바꾼다.
+      for (const rule of ['text', 'code_inline']) {
+        const render = md.renderer.rules[rule];
+        md.renderer.rules[rule] = (...args) => render(...args).replaceAll('{{', '&#123;&#123;');
+      }
+    },
+  },
+  vite: { plugins: [setPort(), ...(external ? [resolveVue()] : [])] },
+  themeConfig: {
+    outline: { level: [2, 4], label: '목차' },
+    docFooter: { prev: '이전 노트', next: '다음 노트' },
+    sidebarMenuLabel: '노트 목록',
+    returnToTopLabel: '맨 위로',
+    search: {
+      provider: 'local',
+      options: {
+        translations: {
+          button: { buttonText: '검색', buttonAriaLabel: '검색' },
+          modal: {
+            displayDetails: '본문 표시',
+            resetButtonTitle: '검색어 지우기',
+            backButtonTitle: '닫기',
+            noResultsText: '검색 결과 없음:',
+            footer: { selectText: '열기', navigateText: '이동', closeText: '닫기' },
+          },
+        },
+      },
+    },
+  },
+});
+
+// 포트를 지정하지 않으면 8100부터 비어 있는 포트를 사용하고, 지정한 포트는 사용 중이어도 바꾸지 않는다.
+// --port가 두 번 있으면 VitePress가 두 값을 배열로 넘기므로 설정을 모두 합친 뒤에 값을 정한다.
+function setPort() {
+  return {
+    name: 'docs-port',
+    configResolved({ server }) {
+      server.port = Number(port ?? 8100);
+      server.strictPort = port !== undefined;
+    },
+  };
+}
+
+// 밖에 있는 문서 폴더에는 node_modules가 없으므로, 문서가 사용하는 Vue를 이 폴더에서 찾는다.
+function resolveVue() {
+  return {
+    name: 'docs-vue',
+    enforce: 'pre',
+    configResolved({ optimizeDeps }) {
+      // Vite가 문서 폴더에서 찾지 못하는 항목을 빼서 시작할 때의 경고를 막는다. 미리 묶지 않아도 동작에는 문제가 없다.
+      optimizeDeps.include = optimizeDeps.include.filter((name) => !name.startsWith('vitepress > '));
+    },
+    resolveId(source, importer, options) {
+      if (/^vue(\/|$)/.test(source) && importer?.startsWith(docs.replaceAll('\\', '/'))) {
+        return this.resolve(source, import.meta.filename, { ...options, skipSelf: true });
+      }
+    },
+  };
+}
+
+// 폴더 구조로 사이드바를 만들고, 문서를 추가하거나 옮기면 다시 만든다.
+function addSidebar() {
+  const cwd = process.cwd();
+  process.chdir(docs); // vitepress-sidebar가 현재 폴더를 기준으로 문서를 찾음
+  try {
+    return withSidebar(config, {
+      documentRootPath: '.', // '/'로 지정하면 플러그인이 파일 변경을 감지하지 못함
+      useTitleFromFileHeading: true,
+      useFolderLinkFromSameNameSubFile: true,
+      collapsed: true,
+      excludeByGlobPattern: ['README.md', ...exclude],
+    });
+  } finally {
+    process.chdir(cwd);
+  }
+}
+
+export default addSidebar();

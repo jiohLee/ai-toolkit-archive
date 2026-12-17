@@ -1,0 +1,7 @@
+{
+  "name": "publishing",
+  "description": "마크다운 문서의 VitePress 사이트와 PDF 배포 툴킷",
+  "author": {
+    "name": "jiohLee"
+  }
+}

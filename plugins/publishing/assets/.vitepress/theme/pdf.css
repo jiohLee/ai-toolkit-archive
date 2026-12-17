@@ -1,0 +1,19 @@
+/* 사이트 테마에 없는 PDF 전용 규칙만 둔다. */
+@page { size: A4; margin: 18mm 16mm; @bottom-center { content: counter(page); font-size: 9pt; } }
+@page cover { @bottom-center { content: none; } }
+
+/* 쪽 나눔 */
+.note + .note, .toc, .toc + .note { break-before: page; }
+h1, h2, h3, h4 { break-after: avoid; }
+tr, img, pre { break-inside: avoid; }
+
+/* 표지와 목차 */
+.cover { page: cover; height: 240mm; display: flex; flex-direction: column; justify-content: center; }
+.toc div { display: flex; }
+.toc div.sub { padding-left: 18px; }
+.toc div.sub2 { padding-left: 36px; }
+.toc .dots { flex: 1; border-bottom: 1px dotted #999; margin: 0 6px 6px; }
+.toc a { text-decoration: none !important; color: inherit !important; }
+
+/* 종이의 폭을 넘는 코드 줄 */
+.vp-doc pre * { white-space: pre-wrap !important; overflow-wrap: anywhere !important; }

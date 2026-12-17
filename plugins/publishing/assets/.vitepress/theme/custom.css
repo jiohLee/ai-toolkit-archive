@@ -1,0 +1,13 @@
+/* 기본 테마를 그대로 사용하고, 문서의 표와 그림 확대에 필요한 규칙만 둔다. 사이트와 PDF에 함께 적용한다. */
+.vp-doc div[align='center'] > table {
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: auto;
+}
+
+.vp-doc table { word-break: keep-all; } /* 좁은 칸의 한글을 단어 단위로 줄바꿈 */
+
+.medium-zoom-overlay,
+.medium-zoom-image--opened {
+  z-index: 100;
+}
