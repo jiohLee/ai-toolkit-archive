@@ -18,15 +18,19 @@ function chunkKinds(body) {
   body = body
     .replace(/<div align="center">[\s\S]*?<\/div>/g, '\n\n[BLOCK]\n\n')
     .replace(/```[\s\S]*?```/g, '\n\n[CODE]\n\n')
-    .replace(/\$\$[\s\S]*?\$\$/g, '\n\n[CODE]\n\n');
+    .replace(/^[ \t]*\$\$[\s\S]*?\$\$/gm, '\n\n[CODE]\n\n');
   const kinds = [];
+  let prev = '';
   for (let c of body.split(/\n\s*\n/)) {
     c = c.trim();
     if (!c || c.startsWith('#')) continue;
-    if (c === '[BLOCK]') kinds.push('block');
+    const isCaption = /^\*(Table|Figure) \d+\. /.test(c);
+    if (isCaption && (prev.startsWith('|') || kinds.at(-1) === 'block')) kinds[kinds.length - 1] = 'block'; // 캡션은 앞의 표나 그림에 포함
+    else if (c === '[BLOCK]' || /^(!\[[^\]]*\]\([^)]*\)|<img [^>]*>)$/.test(c)) kinds.push('block');
     else if (c === '[CODE]' || c.startsWith('|')) kinds.push('sep');
     else if (/^(- |\d+\. )/.test(c)) kinds.push('list');
     else kinds.push('para');
+    prev = c;
   }
   return kinds;
 }
