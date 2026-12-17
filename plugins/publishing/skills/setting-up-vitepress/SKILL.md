@@ -43,7 +43,7 @@ argument-hint: "[저장소 경로] [--port 8100]"
    npm run dev                          # 개발 서버. 옵션은 -- --port 8200 --host example.com
    npm run build                        # 배포용 HTML 생성
    npm run preview                      # 빌드한 결과를 보여 주는 서버
-   npm run pdf -- <문서나 폴더> [출력.pdf]   # PDF 내보내기
+   npm run pdf -- <문서나 폴더> [출력.pdf] --title "<제목>" --author "<작성자>"   # PDF 내보내기
    ```
 
 커밋은 사용자가 요청할 때만 한다.
