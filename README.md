@@ -12,8 +12,7 @@
 - [1. 구성](#1-구성)
   - [1.1. skill 목록](#11-skill-목록)
   - [1.2. hook](#12-hook)
-  - [1.3. subagent](#13-subagent)
-  - [1.4. publishing의 실행 파일](#14-publishing의-실행-파일)
+  - [1.3. publishing의 실행 파일](#13-publishing의-실행-파일)
 - [2. 사전 요구 사항](#2-사전-요구-사항)
 - [3. 등록과 활성화](#3-등록과-활성화)
   - [3.1. 마켓플레이스 추가](#31-마켓플레이스-추가)
@@ -21,7 +20,7 @@
   - [3.3. 업데이트](#33-업데이트)
 - [4. 사용 방법](#4-사용-방법)
   - [4.1. skill 호출](#41-skill-호출)
-  - [4.2. 문서 검토와 반영](#42-문서-검토와-반영)
+  - [4.2. 문서 검토](#42-문서-검토)
 - [5. 저장소 관리 규칙](#5-저장소-관리-규칙)
 
 ## 1. 구성
@@ -36,7 +35,7 @@
 | :---: | :--- | :--- |
 | `writing` | `writing-docs-in-korean` | 읽기용 한국어 문서의 작성 절차, 구성과 문장 |
 | `writing` | `formatting-md-as-doc` | 읽기용 마크다운 문서의 머리말, 메타 정보, 제목, 표, 각주 형식 |
-| `writing` | `applying-doc-reviewer-comments` | 적용으로 결정한 검토 의견의 대상 문서 반영 |
+| `writing` | `reviewing-docs-in-korean` | 이미 작성한 한국어 문서나 시리즈의 검토와 수정 |
 | `design` | `drawing-figures` | SVG 도식과 그래프의 작성, 수정 |
 | `publishing` | `serving-md-docs` | 문서 폴더의 VitePress 서버 실행과 종료, 빌드, 미리보기 |
 | `publishing` | `exporting-md-to-pdf` | 문서 1편이나 폴더 전체의 PDF 내보내기 |
@@ -48,7 +47,7 @@
 
 `writing-docs-in-korean`은 문서 작성 절차 안에서 마크다운 형식은 `formatting-md-as-doc`으로, 그림은 `drawing-figures`로 처리한다.
 
-두 `writing` skill은 문서를 다 쓴 뒤 검사 스크립트 `plugins/writing/scripts/check-docs.mjs`를 실행한다. 스크립트는 문서 1편이나 폴더 전체를 검사하고, 결과를 다음 두 등급으로 구분한다.
+세 `writing` skill은 검사 스크립트 `plugins/writing/scripts/check-docs.mjs`를 실행한다. 작성에 사용하는 두 skill은 문서를 다 쓴 뒤에, `reviewing-docs-in-korean`은 검토를 시작할 때와 마칠 때 실행한다. 스크립트는 문서 1편이나 폴더 전체를 검사하고, 결과를 다음 두 등급으로 구분한다.
 
 - 오류: 상단 구성, 메타 정보, 표와 그림 번호, 캡션, 각주, 이미지, 링크의 위반. 모두 수정하며, 하나라도 있으면 종료 코드 1로 종료
 - 후보: 연속된 문단의 수, 용어 병기. 수정 여부를 판단하며, 종료 코드에 영향 없음
@@ -61,14 +60,13 @@ node --test plugins/writing/scripts/check-docs.test.mjs
 
 ### 1.2. hook
 
-`writing` 플러그인은 아래 두 hook을 사용한다.
+`writing` 플러그인은 아래 hook을 사용한다.
 
 <div align="center">
 
 | hook | 실행 시점 | 하는 일 |
 | :--- | :--- | :--- |
 | SessionStart | 세션 시작, 재개, `/clear`, compact | `korean-writing-guide.md` 본문 주입(머리말, 목차 제외) |
-| PostToolUse | `comments.jsonl` 저장 | `review.mjs validate` 실행 |
 
 *Table 2. writing 플러그인의 hook*
 </div>
@@ -76,20 +74,8 @@ node --test plugins/writing/scripts/check-docs.test.mjs
 - 한국어 문장 규칙: skill이 아니라 SessionStart hook이 적용
   - 적용 범위: 대화 답변을 포함한 모든 한국어 문장
   - compact 뒤에도 가이드 본문 유지
-- 검토 의견의 형식 검사
-  - Write, Edit로 `comments.jsonl`을 저장하면 항상 실행
-  - Bash, PowerShell 명령은 `comments.jsonl`의 경로가 명령에 있을 때만 실행
 
-### 1.3. subagent
-
-문서 검토는 skill이 아니라 `writing` 플러그인의 `doc-reviewer` subagent가 담당한다.
-
-- 호출 방법: "검토해줘" 같은 요청 또는 `@doc-reviewer`
-- 기본 검토 기준: `korean-writing-guide.md`, `korean-doc-structure-guide.md`, 대상 문서가 마크다운이면 `md-doc-format-guide.md` 추가
-- 산출물: 대상 문서 옆 검토 폴더(`.{문서 이름}.review/`)의 `comments.jsonl`, `review.html`
-- 대상 문서는 수정하지 않음, 반영 방법은 4.2절
-
-### 1.4. publishing의 실행 파일
+### 1.3. publishing의 실행 파일
 
 `publishing`의 세 skill은 `plugins/publishing/assets/`의 npm 명령을 사용한다.
 
@@ -114,14 +100,13 @@ plugins/publishing/assets/
 | :--- | :---: | :--- |
 | Node.js 22.13 이상 | `writing`, `design`, `publishing` | hook과 스크립트 실행 |
 | npm | `design`, `publishing` | `sharp`, VitePress 설치 |
-| Chrome 또는 Edge 131 이상 | `writing`, `publishing` | `review.html` 실행, PDF 생성 |
+| Chrome 또는 Edge 131 이상 | `publishing` | PDF 생성 |
 
 *Table 3. 플러그인별 사전 요구 사항*
 </div>
 
 - Node.js의 최소 버전: `publishing`이 사용하는 `pdfjs-dist` 6.5.438의 요구 버전
-- npm 패키지: `sharp`는 `drawing-figures`가 플러그인 데이터 폴더(`${CLAUDE_PLUGIN_DATA}`)에 설치, VitePress는 1.4절 참고
-- `review.html`: 검토 폴더를 읽고 쓰는 File System Access API 때문에 Chrome이나 Edge 필요
+- npm 패키지: `sharp`는 `drawing-figures`가 플러그인 데이터 폴더(`${CLAUDE_PLUGIN_DATA}`)에 설치, VitePress는 1.3절 참고
 
 ## 3. 등록과 활성화
 
@@ -185,17 +170,24 @@ Claude Code는 요청 내용에 맞는 skill을 description에 따라 자동으�
 /publishing:exporting-md-to-pdf docs/report.md
 ```
 
-### 4.2. 문서 검토와 반영
+### 4.2. 문서 검토
 
-문서 검토는 아래 순서로 진행한다.
+문서 검토는 `reviewing-docs-in-korean` skill이 담당한다. 작성한 맥락이 남아 있는 세션은 문서에서 빠진 설명을 발견하기 어려우므로, 문서를 작성한 세션과 다른 세션에서 호출한다. 검토 대상에는 문서나 폴더를 지정하고, 필요하면 검토 관점을 덧붙인다.
 
-1. "검토해줘" 같은 요청 또는 `@doc-reviewer`로 검토 요청
-2. `doc-reviewer`가 검토 폴더(`.{문서 이름}.review/`)에 `comments.jsonl`과 `review.html` 생성
-3. 사용자가 Chrome이나 Edge에서 `review.html`을 열고, 검토 폴더를 연결한 뒤 의견별로 "적용" 또는 "유지"를 선택하고 "결정 저장" 클릭
-4. "검토 의견 반영해줘" 같은 요청으로 `applying-doc-reviewer-comments` 실행
-5. 검토 페이지의 "다시 읽기"나 `git diff`로 반영 결과 확인
+```text
+/writing:reviewing-docs-in-korean docs/report.md
+/writing:reviewing-docs-in-korean docs/series 노트 사이의 중복을 중심으로 검토해줘
+```
 
-- 적용으로 결정한 의견을 반영하지 않은 채 다시 검토를 요청하면 `doc-reviewer`는 검토하지 않고 반영하지 않은 결정의 건수만 보고
+검토는 아래 순서로 진행하며, 사용자는 판단이 필요한 내용에만 답한다.
+
+1. 대상 문서와 검토 기준을 읽고 검사 스크립트 실행
+2. 위반을 모두 찾은 뒤, 답이 하나로 정해지고 의미가 그대로인 위반은 바로 수정
+3. 수정 방법이 둘 이상이거나 의미가 달라지는 위반과 근거를 찾을 수 없는 사실은 `asking-decisions`로 질문하고, 답변대로 수정
+4. 검사 스크립트를 다시 실행하고 수정한 내용, 확정한 결정, 남은 문제를 보고
+
+- 수정한 내용은 `git diff`로 확인하며, 커밋은 사용자가 요청할 때만 실행
+- 문서를 수정하지 말라고 요청하면 위반의 위치, 근거, 수정안만 보고
 
 ## 5. 저장소 관리 규칙
 
