@@ -93,7 +93,12 @@ const config = defineConfig({
       }
     },
   },
-  vite: { plugins: [setServer(), serveFiles(), ...(external ? [resolveVue()] : [])] },
+  vite: {
+    // Vite는 문서 폴더에서 찾은 패키지를 SSR 번들 밖에 두지만, 번들은 이 폴더의 node_modules에서 패키지를 읽는다.
+    // 문서 폴더의 상위에 다른 node_modules가 있으면 버전이 달라 실패하므로, 밖에 있는 문서 폴더는 모두 번들에 넣는다.
+    ...(external && { ssr: { noExternal: true } }),
+    plugins: [setServer(), serveFiles(), ...(external ? [resolveVue()] : [])],
+  },
   // build는 .md만 페이지로 만들므로, 문서가 링크한 파일을 같은 경로로 복사한다.
   buildEnd(site) {
     for (const file of linkedFiles) {
