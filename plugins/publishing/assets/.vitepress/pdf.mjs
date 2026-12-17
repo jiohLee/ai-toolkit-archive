@@ -1,9 +1,9 @@
 // VitePress 사이트의 문서 1편이나 폴더 전체를 PDF로 내보낸다. 사이트의 빌드와 개발 서버는 필요하지 않다.
-// 사용법: npm run pdf -- <문서.md 또는 폴더> [출력.pdf]
+// 사용법: npm run pdf -- <문서.md 또는 폴더> [출력.pdf] --title "<제목>" --author "<작성자>"
 // - 상대 경로의 기준은 npm을 실행한 폴더이다. 출력 파일을 생략하면 다운로드 폴더에 문서나 폴더의 이름으로 저장한다.
 // - 표지와 목차를 넣는다. 목차에는 여러 문서이면 H2까지, 문서 1편이면 H3까지의 제목을 넣는다.
+// - --title은 표지와 PDF 속성의 제목, --author는 표지의 작성자이다. 둘 다 필수이며, 날짜는 생성한 날이다.
 
-import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import { createRequire } from 'node:module';
 import os from 'node:os';
@@ -46,14 +46,6 @@ function selectPages(pages, target) {
   return pages
     .filter((page) => target === '' || page === target || page.startsWith(`${target}/`))
     .sort((a, b) => compare(key(a), key(b)));
-}
-
-function git(cwd, ...args) {
-  try {
-    return execFileSync('git', args, { cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
-  } catch {
-    return '';
-  }
 }
 
 const escapeHtml = (text) => text.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]);
@@ -147,7 +139,7 @@ function frontMatter(title, info, headings, pageOf) {
     const indent = ['', 'sub', 'sub2'][level - 1];
     return `<div class="${indent}"><a href="#${id}">${label}</a><span class="dots"></span><span>${pageOf.get(id) ?? '00'}</span></div>`;
   });
-  return `<div class="cover"><h1>${escapeHtml(title)}</h1>${info.filter(Boolean).map((line) => `<p>${escapeHtml(line)}</p>`).join('')}</div>
+  return `<div class="cover"><h1>${escapeHtml(title)}</h1>${info.map((line) => `<p>${escapeHtml(line)}</p>`).join('')}</div>
 <div class="toc"><h2>목차</h2>${rows.join('')}</div>`;
 }
 
@@ -161,7 +153,7 @@ async function readPages(file) {
   return { pageOf, count: doc.numPages };
 }
 
-async function exportPdf(targetArg, output) {
+async function exportPdf(targetArg, output, title, author) {
   const cwd = process.env.INIT_CWD ?? process.cwd();
   const given = path.resolve(cwd, targetArg);
   if (!fs.existsSync(given)) fail(`문서나 폴더가 없다: ${given}`);
@@ -176,7 +168,7 @@ async function exportPdf(targetArg, output) {
   if (!pages.length) fail(`사이트에 포함된 문서가 없다: ${target}`);
   const downloads = path.join(os.homedir(), 'Downloads');
   const out = output ? path.resolve(cwd, output) : path.join(fs.existsSync(downloads) ? downloads : cwd, `${path.basename(target, '.md')}.pdf`);
-  const info = [git(folder, 'config', 'user.name'), new Date().toLocaleDateString('sv-SE')];
+  const info = [author, new Date().toLocaleDateString('sv-SE')];
   const notes = await renderNotes(config, pages);
 
   const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'md-docs-pdf-'));
@@ -196,7 +188,6 @@ async function exportPdf(targetArg, output) {
       rootUrl: directory(config.srcDir),
       publicUrl: directory(path.join(config.srcDir, 'public')),
     });
-    const title = pages.length > 1 ? headings[0].text.replace(/ 개요$/, '') : headings[0].text;
     await tab.evaluate((text) => { document.title = text; }, title);
     const broken = await tab.evaluate(async () => {
       const images = [...document.images];
@@ -231,12 +222,13 @@ async function exportPdf(targetArg, output) {
   }
 }
 
-const USAGE = '사용법: npm run pdf -- <문서.md 또는 폴더> [출력.pdf]';
+const USAGE = '사용법: npm run pdf -- <문서.md 또는 폴더> [출력.pdf] --title "<제목>" --author "<작성자>"';
 try {
-  const { positionals } = parseArgs({ allowPositionals: true });
+  const { values, positionals } = parseArgs({ allowPositionals: true, options: { title: { type: 'string' }, author: { type: 'string' } } });
   const [target, output, ...rest] = positionals;
-  if (!target || rest.length) fail(USAGE);
-  await exportPdf(target, output);
+  const [title, author] = [values.title?.trim(), values.author?.trim()];
+  if (!target || rest.length || !title || !author) fail(USAGE);
+  await exportPdf(target, output, title, author);
 } catch (error) {
   console.error(`pdf: ${error.code?.startsWith?.('ERR_PARSE_ARGS') ? `${error.message}\n${USAGE}` : error.message}`);
   process.exitCode = 1;
