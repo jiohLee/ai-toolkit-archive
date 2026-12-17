@@ -1,7 +1,7 @@
 // VitePress 사이트의 문서 1편이나 폴더 전체를 PDF로 내보낸다. 사이트의 빌드와 개발 서버는 필요하지 않다.
-// 사용법: npm run pdf -- <문서.md 또는 폴더> [출력.pdf] [--toc]
+// 사용법: npm run pdf -- <문서.md 또는 폴더> [출력.pdf]
 // - 상대 경로의 기준은 npm을 실행한 폴더이다. 출력 파일을 생략하면 다운로드 폴더에 문서나 폴더의 이름으로 저장한다.
-// - 문서가 2편 이상이면 표지와 목차를 넣는다. 문서 1편에 넣으려면 --toc를 지정한다.
+// - 표지와 목차를 넣는다. 목차에는 여러 문서이면 H2까지, 문서 1편이면 H3까지의 제목을 넣는다.
 
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
@@ -161,7 +161,7 @@ async function readPages(file) {
   return { pageOf, count: doc.numPages };
 }
 
-async function exportPdf(targetArg, output, forceToc) {
+async function exportPdf(targetArg, output) {
   const cwd = process.env.INIT_CWD ?? process.cwd();
   const given = path.resolve(cwd, targetArg);
   if (!fs.existsSync(given)) fail(`문서나 폴더가 없다: ${given}`);
@@ -177,7 +177,6 @@ async function exportPdf(targetArg, output, forceToc) {
   const downloads = path.join(os.homedir(), 'Downloads');
   const out = output ? path.resolve(cwd, output) : path.join(fs.existsSync(downloads) ? downloads : cwd, `${path.basename(target, '.md')}.pdf`);
   const info = [git(folder, 'config', 'user.name'), new Date().toLocaleDateString('sv-SE')];
-  const withToc = forceToc || pages.length > 1;
   const notes = await renderNotes(config, pages);
 
   const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'md-docs-pdf-'));
@@ -197,7 +196,7 @@ async function exportPdf(targetArg, output, forceToc) {
       rootUrl: directory(config.srcDir),
       publicUrl: directory(path.join(config.srcDir, 'public')),
     });
-    const title = withToc && pages.length > 1 ? headings[0].text.replace(/ 개요$/, '') : headings[0].text;
+    const title = pages.length > 1 ? headings[0].text.replace(/ 개요$/, '') : headings[0].text;
     await tab.evaluate((text) => { document.title = text; }, title);
     const broken = await tab.evaluate(async () => {
       const images = [...document.images];
@@ -208,19 +207,17 @@ async function exportPdf(targetArg, output, forceToc) {
 
     // ③ PDF를 생성하고 제목별 쪽 번호를 읽는다.
     const save = async (pageOf) => {
-      if (withToc) {
-        await tab.evaluate((front) => {
-          document.querySelectorAll('.cover, .toc').forEach((e) => e.remove());
-          document.querySelector('main').insertAdjacentHTML('afterbegin', front);
-        }, frontMatter(title, info, headings, pageOf));
-      }
+      await tab.evaluate((front) => {
+        document.querySelectorAll('.cover, .toc').forEach((e) => e.remove());
+        document.querySelector('main').insertAdjacentHTML('afterbegin', front);
+      }, frontMatter(title, info, headings, pageOf));
       await tab.pdf({ path: out, preferCSSPageSize: true, printBackground: true, outline: true, tagged: true, timeout: 600_000 });
       return readPages(out);
     };
     let result = await save(new Map());
 
     // ④ 목차에 쪽 번호를 넣고 다시 생성한다. 쪽 번호의 자릿수 때문에 목차의 줄 수가 바뀌면 반복한다.
-    for (let stable = !withToc, n = 0; !stable; n++) {
+    for (let stable = false, n = 0; !stable; n++) {
       if (n === 3) fail('목차와 본문의 쪽 번호가 일치하지 않는다.');
       const next = await save(result.pageOf);
       stable = headings.every(({ id }) => next.pageOf.has(id) && next.pageOf.get(id) === result.pageOf.get(id));
@@ -234,12 +231,12 @@ async function exportPdf(targetArg, output, forceToc) {
   }
 }
 
-const USAGE = '사용법: npm run pdf -- <문서.md 또는 폴더> [출력.pdf] [--toc]';
+const USAGE = '사용법: npm run pdf -- <문서.md 또는 폴더> [출력.pdf]';
 try {
-  const { values, positionals } = parseArgs({ allowPositionals: true, options: { toc: { type: 'boolean', default: false } } });
+  const { positionals } = parseArgs({ allowPositionals: true });
   const [target, output, ...rest] = positionals;
   if (!target || rest.length) fail(USAGE);
-  await exportPdf(target, output, values.toc);
+  await exportPdf(target, output);
 } catch (error) {
   console.error(`pdf: ${error.code?.startsWith?.('ERR_PARSE_ARGS') ? `${error.message}\n${USAGE}` : error.message}`);
   process.exitCode = 1;
