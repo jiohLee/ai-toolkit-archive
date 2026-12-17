@@ -4,7 +4,7 @@ description: 마크다운 문서(.md) 1편이나 폴더 전체를 PDF로 내보�
 argument-hint: "<문서.md 또는 폴더> [출력.pdf] [--toc]"
 ---
 
-# 입력
+# 인자
 
 | 인자 | 기본값 | 설명 |
 | :--- | :--- | :--- |
@@ -14,11 +14,18 @@ argument-hint: "<문서.md 또는 폴더> [출력.pdf] [--toc]"
 
 # 절차
 
-1. 실행 폴더를 정한다. 문서가 있는 저장소의 루트에 `.vitepress/pdf.mjs`가 있으면 그 저장소의 루트이고, 없으면 `${CLAUDE_PLUGIN_ROOT}/assets`이다. 실행 폴더에 `node_modules`가 없으면 `npm ci --prefix "<실행 폴더>"`를 먼저 실행한다.
+항상 `${CLAUDE_PLUGIN_ROOT}/assets`의 npm 명령과 `node_modules`를 사용한다. 문서 저장소에 `.vitepress/`나 `node_modules/`가 있어도 사용하지 않는다.
+
+1. `assets`에 `node_modules`가 없으면 설치한다.
+
+   ```bash
+   npm ci --prefix "${CLAUDE_PLUGIN_ROOT}/assets"
+   ```
+
 2. PDF로 내보낸다. 사이트의 빌드와 개발 서버는 필요하지 않다.
 
    ```bash
-   npm run pdf --prefix "<실행 폴더>" -- "<문서나 폴더의 절대 경로>" ["<출력.pdf>"] [--toc]
+   npm run pdf --prefix "${CLAUDE_PLUGIN_ROOT}/assets" -- "<문서나 폴더의 절대 경로>" ["<출력.pdf>"] [--toc]
    ```
 
    - Chrome이나 Edge를 찾지 못하면 환경 변수 `CHROME_PATH`에 실행 파일의 경로를 지정한다.
@@ -27,7 +34,7 @@ argument-hint: "<문서.md 또는 폴더> [출력.pdf] [--toc]"
 3. 첫 쪽, 목차, 표와 그림이 있는 쪽을 PNG로 저장하여 「검증 항목」을 확인한다. 출력 폴더는 세션의 임시 폴더를 사용한다.
 
    ```bash
-   node "${CLAUDE_SKILL_DIR}/scripts/pdf-pages.mjs" --modules "<실행 폴더>" "<PDF 파일>" "<출력 폴더>" 1,2,<표나 그림이 있는 쪽>
+   node "${CLAUDE_SKILL_DIR}/scripts/pdf-pages.mjs" --modules "${CLAUDE_PLUGIN_ROOT}/assets" "<PDF 파일>" "<출력 폴더>" 1,2,<표나 그림이 있는 쪽>
    ```
 
 4. 저장한 경로, 문서 수, 쪽수를 사용자에게 알린다.
