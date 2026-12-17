@@ -3,7 +3,7 @@
 //   node check-format.mjs <문서.md> [...]
 //
 // 점검 항목(md-doc-format-guide.md)
-//   목차: 본문 제목(H2~H4)과 목차 항목의 텍스트, 앵커, 순서의 일치(3장)
+//   상단 구성: 머리말과 메타 정보 표의 순서, 본문 목차의 유무(1장)
 //   번호: 표, 그림 캡션 번호의 순서, 이미지 대체 텍스트와 캡션 번호의 일치, 본문이 참조하는 번호의 존재(9, 10장)
 //   각주: 처음 참조한 순서대로의 번호, 참조와 정의의 짝(11장)
 //   이미지: 상대 경로 파일의 존재, PNG 참조, 같은 이름의 SVG 원본(9장)
@@ -24,52 +24,17 @@ function codeFreeLines(text) {
   });
 }
 
-function slug(text) {
-  return text.trim().toLowerCase()
-    .replace(/[^\p{L}\p{N}\s_-]/gu, '')
-    .replace(/ /g, '-');
-}
+/* ---------- 상단 구성 ---------- */
 
-/* ---------- 목차 ---------- */
-
-function checkToc(lines) {
+function checkHead(lines) {
   const out = [];
-  const headings = [];
-  const toc = [];
-  const seen = new Map();
-  let inToc = false;
-  lines.forEach((line, i) => {
-    if (/^#### 목차\s*$/.test(line)) {
-      inToc = true;
-      return;
-    }
-    const h = line.match(/^(#{2,4}) (.+?)\s*$/);
-    if (h) {
-      inToc = false;
-      const base = slug(h[2]);
-      const n = seen.get(base) ?? 0;
-      seen.set(base, n + 1);
-      headings.push({ text: h[2], anchor: n ? `${base}-${n}` : base, line: i + 1 });
-      return;
-    }
-    const t = inToc && line.match(/^\s*- \[(.+)\]\(#([^)]+)\)\s*$/);
-    if (t) toc.push({ text: t[1], anchor: t[2], line: i + 1 });
-  });
-  if (toc.length === 0) {
-    if (headings.length) out.push('! 목차 없음');
-    return out;
-  }
-  const n = Math.max(headings.length, toc.length);
-  for (let k = 0; k < n; k++) {
-    const h = headings[k];
-    const t = toc[k];
-    if (!h) out.push(`! ${t.line}행 목차 항목에 해당하는 제목 없음: ${t.text}`);
-    else if (!t) out.push(`! ${h.line}행 제목이 목차에 없음: ${h.text}`);
-    else {
-      if (h.text !== t.text) out.push(`! ${t.line}행 목차 텍스트 불일치: "${t.text}" / 제목 "${h.text}"`);
-      if (h.anchor !== t.anchor) out.push(`! ${t.line}행 앵커 불일치: #${t.anchor} / 기대값 #${h.anchor}`);
-    }
-  }
+  const toc = lines.findIndex((l) => /^#{2,6} 목차\s*$/.test(l));
+  if (toc >= 0) out.push(`! ${toc + 1}행 본문 목차: 작성하지 않음`);
+  const chapter = lines.findIndex((l) => /^## /.test(l));
+  const head = chapter < 0 ? lines : lines.slice(0, chapter);
+  const meta = head.findIndex((l) => /^\| *항목 *\| *내용 *\|/.test(l));
+  const lead = head.findIndex((l) => /^>/.test(l));
+  if (meta >= 0 && lead > meta) out.push(`! ${lead + 1}행 머리말이 메타 정보 표보다 뒤에 있음`);
   return out;
 }
 
@@ -167,7 +132,7 @@ for (const file of files) {
   const lines = codeFreeLines(text);
   console.log(`== ${file}`);
   const sections = [
-    ['목차', checkToc(lines)],
+    ['상단 구성', checkHead(lines)],
     ['표, 그림 번호', checkNumbering(lines)],
     ['각주', checkFootnotes(lines)],
     ['이미지', checkImages(lines, path.dirname(path.resolve(file)))],

@@ -61,9 +61,9 @@ function maskedLines(text) {
   const lines = text.split(/\r?\n/);
   let inCode = false;
   let inToc = false;
-  let inMeta = true; // 머리말이나 첫 장이 시작되기 전의 표는 메타 정보 표로 본다.
+  let inMeta = true; // 첫 장이 시작되기 전의 표는 메타 정보 표로 본다.
   return lines.map((line) => {
-    if (inMeta && (/^>/.test(line) || /^#{2,4} /.test(line))) inMeta = false;
+    if (inMeta && /^#{2,4} /.test(line)) inMeta = false;
     if (inMeta && /^\|/.test(line)) return '';
     if (/^\s*```/.test(line)) {
       inCode = !inCode;

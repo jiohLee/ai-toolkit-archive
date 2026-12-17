@@ -34,7 +34,7 @@ description: 보고서, 노트, 명세, 제안서 같은 읽기용 한국어 문
 
 ## 4. 형식
 
-마크다운 문서이면 `writing:formatting-md-as-doc` skill로 메타 정보, 목차, 표, 그림 형식을 맞춘다.
+마크다운 문서이면 `writing:formatting-md-as-doc` skill로 머리말, 메타 정보, 표, 그림 형식을 맞춘다.
 
 ## 5. 점검
 

@@ -34,7 +34,7 @@
 | 플러그인 | skill | 용도 |
 | :---: | :--- | :--- |
 | `writing` | `writing-docs-in-korean` | 읽기용 한국어 문서의 작성 절차, 구성과 문장 |
-| `writing` | `formatting-md-as-doc` | 읽기용 마크다운 문서의 메타 정보, 목차, 제목, 표, 각주 형식 |
+| `writing` | `formatting-md-as-doc` | 읽기용 마크다운 문서의 머리말, 메타 정보, 제목, 표, 각주 형식 |
 | `writing` | `applying-doc-reviewer-comments` | 적용으로 결정한 검토 의견의 대상 문서 반영 |
 | `design` | `exporting-md-to-pdf` | MPE와 같은 스타일의 PDF 내보내기, 미리보기 환경 설정 |
 | `design` | `drawing-figures` | SVG 도식과 그래프의 작성, 수정 |
@@ -48,7 +48,7 @@
 두 `writing` skill은 문서를 다 쓴 뒤 아래 점검 스크립트를 실행한다. 스크립트는 문제 후보의 줄 번호를 출력하고, 문제가 있으면 종료 코드 1로 끝난다.
 
 - `scripts/check-writing.mjs`: 연속 문단 수, 용어 병기의 첫 등장 위치(`writing-docs-in-korean`)
-- `scripts/check-format.mjs`: 목차, 표와 그림 번호, 각주 번호, 이미지 경로(`formatting-md-as-doc`)
+- `scripts/check-format.mjs`: 상단 구성, 표와 그림 번호, 각주 번호, 이미지 경로(`formatting-md-as-doc`)
 
 ### 1.2. hook
 
