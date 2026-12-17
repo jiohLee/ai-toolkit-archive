@@ -39,6 +39,16 @@ function readmeToIndex(page) {
   return fs.existsSync(path.join(docs, index)) ? undefined : index;
 }
 
+// 문서가 링크한 html, pdf, docx 같은 파일은 페이지가 아니므로 원본 그대로 열거나 내려받게 한다.
+const fileLink = /\.(html|pdf|docx|xlsx|pptx|zip)$/i;
+const openInTab = /\.(html|pdf)$/i;
+const linkedFiles = new Set(); // build가 출력 폴더에 복사할 파일
+// 같은 이름의 .md가 있는 html은 VitePress 페이지이므로 파일로 다루지 않는다.
+function isRawFile(file) {
+  if (!fileLink.test(file) || !fs.existsSync(file)) return false;
+  return !(/\.html$/i.test(file) && fs.existsSync(file.replace(/\.html$/i, '.md')));
+}
+
 const config = defineConfig({
   lang: 'ko-KR',
   title: path.basename(docs),
@@ -64,6 +74,18 @@ const config = defineConfig({
           token.attrSet('href', `/${path.posix.dirname(page)}/`.replace('/./', '/') + rest);
         }
       });
+      // 파일 링크에 target이나 download를 붙이면 VitePress가 페이지 주소로 바꾸지 않고, 깨진 링크 검사와 사이트 라우터도 건너뛴다.
+      md.core.ruler.push('file_links', (state) => {
+        if (!state.env.path) return;
+        for (const token of state.tokens.flatMap((block) => block.children ?? [])) {
+          const file = token.type === 'link_open' && token.attrGet('href')?.replace(/[?#].*$/, '');
+          if (!file || /^([a-z]+:|\/)/i.test(file)) continue;
+          const source = path.resolve(path.dirname(state.env.path), decodeURI(file));
+          if (!source.startsWith(docs + path.sep) || !isRawFile(source)) continue;
+          linkedFiles.add(source);
+          token.attrSet(...(openInTab.test(file) ? ['target', '_blank'] : ['download', '']));
+        }
+      });
       // 문서의 `{{ }}`를 Vue가 표현식으로 실행하지 않게 문자 참조로 바꾼다.
       for (const rule of ['text', 'code_inline']) {
         const render = md.renderer.rules[rule];
@@ -71,7 +93,15 @@ const config = defineConfig({
       }
     },
   },
-  vite: { plugins: [setServer(), ...(external ? [resolveVue()] : [])] },
+  vite: { plugins: [setServer(), serveFiles(), ...(external ? [resolveVue()] : [])] },
+  // build는 .md만 페이지로 만들므로, 문서가 링크한 파일을 같은 경로로 복사한다.
+  buildEnd(site) {
+    for (const file of linkedFiles) {
+      const out = path.join(site.outDir, path.relative(docs, file));
+      fs.mkdirSync(path.dirname(out), { recursive: true });
+      fs.copyFileSync(file, out);
+    }
+  },
   themeConfig: {
     outline: { level: [2, 4], label: '목차' },
     docFooter: { prev: '이전 노트', next: '다음 노트' },
@@ -110,6 +140,27 @@ function setServer() {
         if (server.strictPort) throw new Error(`Port ${server.port} is already in use`);
         server.port++;
       }
+    },
+  };
+}
+
+// 개발 서버는 html 요청에 VitePress 페이지를 돌려주므로, 문서가 링크한 파일은 원본을 보낸다.
+const types = { html: 'text/html; charset=utf-8', pdf: 'application/pdf' };
+function serveFiles() {
+  return {
+    name: 'docs-files',
+    configureServer(server) {
+      server.middlewares.use((req, res, next) => {
+        let file;
+        try {
+          file = path.join(docs, decodeURIComponent((req.url ?? '').split('?')[0]));
+        } catch {
+          return next(); // 잘못 인코딩한 주소는 Vite가 처리
+        }
+        if (!file.startsWith(docs + path.sep) || !isRawFile(file)) return next();
+        res.setHeader('Content-Type', types[path.extname(file).slice(1).toLowerCase()] ?? 'application/octet-stream');
+        fs.createReadStream(file).pipe(res);
+      });
     },
   };
 }
