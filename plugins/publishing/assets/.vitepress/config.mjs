@@ -32,6 +32,13 @@ if (process.argv.includes('--host')) {
 
 const exclude = ['**/CLAUDE.md', '**/references/**'];
 
+// 폴더의 README.md를 그 폴더의 첫 화면(index.md)으로 사용한다. 같은 폴더에 index.md가 있으면 바꾸지 않는다.
+function readmeToIndex(page) {
+  if (!/(^|\/)README\.md$/.test(page)) return undefined;
+  const index = page.replace(/README\.md$/, 'index.md');
+  return fs.existsSync(path.join(docs, index)) ? undefined : index;
+}
+
 const config = defineConfig({
   lang: 'ko-KR',
   title: path.basename(docs),
@@ -40,12 +47,23 @@ const config = defineConfig({
   srcExclude: exclude,
   cacheDir: path.join(import.meta.dirname, 'cache', id),
   outDir: path.join(import.meta.dirname, 'dist', id),
-  rewrites: fs.existsSync(path.join(docs, 'index.md')) ? {} : { 'README.md': 'index.md' },
+  rewrites: (page) => readmeToIndex(page) ?? page,
   markdown: {
     math: true,
     anchor: { slugify: slug }, // 문서의 절 링크가 GitHub의 앵커 규칙을 따름
     config: (md) => {
       md.use(footnote);
+      // VitePress는 주소를 바꾼 문서로 가는 링크를 고치지 않으므로, README.md 링크를 폴더 주소로 바꾼다.
+      md.core.ruler.push('readme_links', (state) => {
+        if (!state.env.path) return;
+        for (const token of state.tokens.flatMap((block) => block.children ?? [])) {
+          const [, file, rest] = (token.type === 'link_open' && token.attrGet('href')?.match(/^([^?#]*README\.md)(.*)$/)) || [];
+          if (!file || /^([a-z]+:|\/)/i.test(file)) continue;
+          const page = path.relative(docs, path.resolve(path.dirname(state.env.path), decodeURI(file))).split(path.sep).join('/');
+          if (page.startsWith('../') || !readmeToIndex(page)) continue;
+          token.attrSet('href', `/${path.posix.dirname(page)}/`.replace('/./', '/') + rest);
+        }
+      });
       // 문서의 `{{ }}`를 Vue가 표현식으로 실행하지 않게 문자 참조로 바꾼다.
       for (const rule of ['text', 'code_inline']) {
         const render = md.renderer.rules[rule];
@@ -129,16 +147,29 @@ function addSidebar() {
   const cwd = process.cwd();
   process.chdir(docs); // vitepress-sidebar가 현재 폴더를 기준으로 문서를 찾음
   try {
-    return withSidebar(config, {
+    const site = withSidebar(config, {
       documentRootPath: '.', // '/'로 지정하면 플러그인이 파일 변경을 감지하지 못함
       useTitleFromFileHeading: true,
       useFolderLinkFromSameNameSubFile: true,
       collapsed: true,
-      excludeByGlobPattern: ['README.md', ...exclude],
+      excludeByGlobPattern: exclude, // 패턴이 폴더마다 적용되므로 README.md를 넣으면 하위 폴더의 README도 빠짐
     });
+    if (Array.isArray(site.themeConfig.sidebar)) site.themeConfig.sidebar = readmeLinks(site.themeConfig.sidebar);
+    return site;
   } finally {
     process.chdir(cwd);
   }
+}
+
+// 첫 화면이 된 루트 README는 사이드바에서 빼고, 하위 폴더의 README는 폴더 주소로 연결한다.
+function readmeLinks(items) {
+  return items
+    .filter((item) => !(item.link === '/README' && readmeToIndex('README.md')))
+    .map((item) => {
+      const page = item.link && `${item.link.slice(1)}.md`;
+      const link = page && readmeToIndex(page) ? item.link.slice(0, -'README'.length) : item.link;
+      return { ...item, ...(link && { link }), ...(item.items && { items: readmeLinks(item.items) }) };
+    });
 }
 
 export default addSidebar();
