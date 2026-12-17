@@ -40,7 +40,7 @@ argument-hint: "[저장소 경로] [--port 8100]"
 7. 추가하거나 변경한 파일과 아래 명령을 사용자에게 알린다.
 
    ```bash
-   npm run dev                          # 개발 서버. 포트를 바꾸려면 -- --port 8200
+   npm run dev                          # 개발 서버. 옵션은 -- --port 8200 --host example.com
    npm run build                        # 배포용 HTML 생성
    npm run preview                      # 빌드한 결과를 보여 주는 서버
    npm run pdf -- <문서나 폴더> [출력.pdf]   # PDF 내보내기

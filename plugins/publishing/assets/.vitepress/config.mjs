@@ -1,5 +1,6 @@
 import { createHash } from 'node:crypto';
 import fs from 'node:fs';
+import net from 'node:net';
 import path from 'node:path';
 import { slug } from 'github-slugger';
 import footnote from 'markdown-it-footnote';
@@ -20,6 +21,14 @@ const docs = fs.realpathSync.native(option('docs') ? path.resolve(process.env.IN
 const external = docs !== fs.realpathSync.native(root);
 const id = external ? `${path.basename(docs)}-${createHash('sha256').update(docs).digest('hex').slice(0, 8)}` : '';
 const port = option('port');
+
+// 접속을 허용할 호스트. --host 뒤의 값을 모두 추가한다. 예: --host example.com docs.example.com
+const hosts = ['localhost'];
+if (process.argv.includes('--host')) {
+  const values = process.argv.slice(process.argv.lastIndexOf('--host') + 1);
+  const end = values.findIndex((arg) => arg.startsWith('--'));
+  hosts.push(...(end < 0 ? values : values.slice(0, end)));
+}
 
 const exclude = ['**/CLAUDE.md', '**/references/**'];
 
@@ -44,7 +53,7 @@ const config = defineConfig({
       }
     },
   },
-  vite: { plugins: [setPort(), ...(external ? [resolveVue()] : [])] },
+  vite: { plugins: [setServer(), ...(external ? [resolveVue()] : [])] },
   themeConfig: {
     outline: { level: [2, 4], label: '목차' },
     docFooter: { prev: '이전 노트', next: '다음 노트' },
@@ -69,15 +78,33 @@ const config = defineConfig({
 });
 
 // 포트를 지정하지 않으면 8100부터 비어 있는 포트를 사용하고, 지정한 포트는 사용 중이어도 바꾸지 않는다.
-// --port가 두 번 있으면 VitePress가 두 값을 배열로 넘기므로 설정을 모두 합친 뒤에 값을 정한다.
-function setPort() {
+// VitePress가 명령의 --port와 --host를 Vite에 그대로 넘기므로, 설정을 모두 합친 뒤에 값을 정한다.
+function setServer() {
   return {
-    name: 'docs-port',
-    configResolved({ server }) {
+    name: 'docs-server',
+    async configResolved({ command, server }) {
       server.port = Number(port ?? 8100);
       server.strictPort = port !== undefined;
+      server.host = process.argv.some((arg) => /^--host(=|$)/.test(arg)) || 'localhost'; // --host가 없으면 이 PC에서만 접속
+      server.allowedHosts = hosts;
+      // 다른 프로그램이 같은 포트를 다른 주소로 사용하면 Vite가 비어 있다고 판단하므로 직접 확인한다.
+      while (command === 'serve' && (await isUsed(server.port))) {
+        if (server.strictPort) throw new Error(`Port ${server.port} is already in use`);
+        server.port++;
+      }
     },
   };
+}
+
+function isUsed(port) {
+  return new Promise((resolve) => {
+    const socket = net.connect(port, 'localhost');
+    socket.once('connect', () => {
+      socket.destroy();
+      resolve(true);
+    });
+    socket.once('error', () => resolve(false));
+  });
 }
 
 // 밖에 있는 문서 폴더에는 node_modules가 없으므로, 문서가 사용하는 Vue를 이 폴더에서 찾는다.

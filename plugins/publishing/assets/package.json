@@ -2,7 +2,7 @@
   "name": "md-docs",
   "private": true,
   "scripts": {
-    "dev": "vitepress dev",
+    "dev": "vitepress dev .",
     "build": "vitepress build",
     "preview": "vitepress preview",
     "pdf": "node .vitepress/pdf.mjs"
