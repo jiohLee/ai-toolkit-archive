@@ -1,199 +1,115 @@
 # ai-toolkit-archive
 
+> 한국어 문서를 일정한 품질로 작성하고, 검토한 문서를 사이트와 PDF로 배포하는 Claude Code 플러그인 모음이다.
+
 | 항목 | 내용 |
 | :---: | :--- |
-| **최종 수정일** | 2026-12-18 |
-| **실행 환경** | Claude Code, Node.js(2장) |
+| **최종 수정일** | 2026-12-19 |
 
-> Claude Code에서 사용하는 skill과 작업 자료를 플러그인 마켓플레이스로 관리하는 저장소이다.
+## 1. 플러그인의 역할
 
-#### 목차
+플러그인은 네 개이며, 문서 작업의 단계별로 역할을 나눈다. 플러그인별 역할은 Table 1과 같다.
 
-- [1. 구성](#1-구성)
-  - [1.1. skill 목록](#11-skill-목록)
-  - [1.2. hook](#12-hook)
-  - [1.3. publishing의 실행 파일](#13-publishing의-실행-파일)
-- [2. 사전 요구 사항](#2-사전-요구-사항)
-- [3. 등록과 활성화](#3-등록과-활성화)
-  - [3.1. 마켓플레이스 추가](#31-마켓플레이스-추가)
-  - [3.2. 플러그인 설치](#32-플러그인-설치)
-  - [3.3. 업데이트](#33-업데이트)
-- [4. 사용 방법](#4-사용-방법)
-  - [4.1. skill 호출](#41-skill-호출)
-  - [4.2. 문서 검토](#42-문서-검토)
-- [5. 저장소 관리 규칙](#5-저장소-관리-규칙)
-
-## 1. 구성
-
-마켓플레이스는 `writing`, `design`, `publishing`, `planning` 네 플러그인으로 구성된다. `writing`은 한국어 작문, 마크다운 문서 형식, 문서 검토를 담당하고, `design`은 도식 디자인을 담당한다. `publishing`은 문서 사이트와 PDF를, `planning`은 작업 계획과 의사결정 진행을 담당한다. 개인 PC에서 사용하는 도구의 설정은 플러그인에 포함하지 않고 [settings](./settings/README.md)에 둔다.
-
-### 1.1. skill 목록
-
-<div align="center">
-
-| 플러그인 | skill | 용도 |
+| 플러그인 | 역할 | 해결하는 문제 |
 | :---: | :--- | :--- |
-| `writing` | `writing-docs-in-korean` | 읽기용 한국어 문서의 작성 절차, 구성과 문장 |
-| `writing` | `formatting-md-as-doc` | 읽기용 마크다운 문서의 머리말, 메타 정보, 제목, 표, 각주 형식 |
-| `writing` | `reviewing-docs-in-korean` | 이미 작성한 한국어 문서나 시리즈의 검토와 수정 |
-| `design` | `drawing-figures` | SVG 도식과 그래프의 작성, 수정 |
-| `publishing` | `serving-md-docs` | 문서 폴더의 VitePress 서버 실행과 종료, 빌드, 미리보기 |
-| `publishing` | `exporting-md-to-pdf` | 문서 1편이나 폴더 전체의 PDF 내보내기 |
-| `publishing` | `setting-up-vitepress` | 문서 저장소에 VitePress 설정과 npm 명령 설치 |
-| `planning` | `asking-decisions` | 사용자가 정할 결정 여러 개를 의존 관계 순서로 하나씩 질문 |
+| `writing` | 한국어 문장, 문서 구조, 마크다운 형식의 작성과 검토 | 번역체 문장, 문서마다 다른 구성과 형식 |
+| `design` | 문서에 넣을 도식과 그래프의 작성 | 문서마다 다른 그림 스타일 |
+| `publishing` | 마크다운 문서의 사이트 실행과 PDF 내보내기 | 여러 문서를 번갈아 읽고 공유하는 부담 |
+| `planning` | 사용자가 정할 결정을 순서대로 질문 | Claude가 임의로 정하거나 한꺼번에 묻는 결정 |
 
-*Table 1. 플러그인별 skill*
-</div>
+*Table 1. 플러그인별 역할*
 
-`writing-docs-in-korean`은 문서 작성 절차 안에서 마크다운 형식은 `formatting-md-as-doc`으로, 그림은 `drawing-figures`로 처리한다.
+### 1.1. writing
 
-세 `writing` skill은 검사 스크립트 `plugins/writing/scripts/check-docs.mjs`를 실행한다. 작성에 사용하는 두 skill은 문서를 다 쓴 뒤에, `reviewing-docs-in-korean`은 검토를 시작할 때와 마칠 때 실행한다. 스크립트는 문서 1편이나 폴더 전체를 검사하고, 결과를 다음 두 등급으로 구분한다.
+세션을 시작하면 hook이 한국어 작문 가이드를 Claude에게 전달하므로, 문서뿐 아니라 대화 답변에도 같은 문장 규칙이 적용된다. 문서 작업에는 Table 2의 skill을 사용한다.
 
-- 오류: 상단 구성, 메타 정보, 표와 그림 번호, 캡션, 각주, 이미지, 링크의 위반. 모두 수정하며, 하나라도 있으면 종료 코드 1로 종료
-- 후보: 연속된 문단의 수, 용어 병기. 수정 여부를 판단하며, 종료 코드에 영향 없음
+| skill | 용도 |
+| :--- | :--- |
+| `writing-docs-in-korean` | 보고서, 노트, 명세 같은 한국어 문서의 구성과 작성 |
+| `formatting-md-as-doc` | 머리말, 표, 그림, 각주 같은 마크다운 문서의 형식 |
+| `reviewing-docs-in-korean` | 작성한 문서나 시리즈의 검토와 수정 |
 
-스크립트를 수정하면 규칙별 예문이 있는 시험 파일을 실행한다.
+*Table 2. writing의 skill*
 
-```bash
-node --test plugins/writing/scripts/check-docs.test.mjs
-```
+세 skill은 번호, 캡션, 각주, 링크 같은 형식을 검사 스크립트로 확인한다. 내용의 정확성과 문장의 자연스러움은 스크립트가 검사하지 않는다.
 
-### 1.2. hook
+### 1.2. design
 
-`writing` 플러그인은 아래 hook을 사용한다.
+`drawing-figures`는 도식과 그래프를 SVG로 그리고, 문서에 넣을 PNG로 변환하여 겹침과 잘림을 확인한다. `writing-docs-in-korean`으로 문서를 작성하면 필요한 그림도 이 skill로 그린다.
 
-<div align="center">
+### 1.3. publishing
 
-| hook | 실행 시점 | 하는 일 |
-| :--- | :--- | :--- |
-| SessionStart | 세션 시작, 재개, `/clear`, compact | `korean-writing-guide.md` 본문 주입(머리말, 목차 제외) |
+마크다운 원문 하나로 사이트와 PDF를 만들며, 두 결과물은 같은 테마를 사용한다. 목적별 skill은 Table 3과 같다.
 
-*Table 2. writing 플러그인의 hook*
-</div>
+| skill | 용도 |
+| :--- | :--- |
+| `serving-md-docs` | 문서 폴더를 VitePress 사이트로 실행, 빌드, 종료 |
+| `exporting-md-to-pdf` | 문서 1편이나 폴더 전체를 표지와 목차가 있는 PDF로 내보내기 |
+| `setting-up-vitepress` | Claude 없이 사이트를 실행하도록 문서 저장소에 설정 설치 |
 
-- 한국어 문장 규칙: skill이 아니라 SessionStart hook이 적용
-  - 적용 범위: 대화 답변을 포함한 모든 한국어 문장
-  - compact 뒤에도 가이드 본문 유지
+*Table 3. publishing의 skill*
 
-### 1.3. publishing의 실행 파일
+앞의 두 skill은 문서 저장소에 설정 파일이 없어도 동작한다.
 
-`publishing`의 세 skill은 `plugins/publishing/assets/`의 npm 명령을 사용한다.
+### 1.4. planning
 
-```text
-plugins/publishing/assets/
-  package.json        npm 명령(dev, build, preview, pdf), 의존성
-  .vitepress/
-    config.mjs        사이드바, 검색, 각주, 수식, 문서 폴더 지정(--docs)
-    pdf.mjs           PDF 내보내기
-    theme/            사이트 테마, PDF용 CSS
-```
+`asking-decisions`는 작업에 필요한 결정을 모두 모은 뒤 의존 관계 순서로 질문한다. 질문마다 배경, 선택지, 추천안과 근거를 제시하고, 모두 정해지면 결정 기록을 남긴다.
 
-- `serving-md-docs`, `exporting-md-to-pdf`: `assets/`에서 명령을 실행하고 `--docs`로 문서 폴더 지정, 문서 저장소에 파일을 추가하지 않음
-- `setting-up-vitepress`: `assets/`의 파일을 문서 저장소에 복사, 복사한 저장소에서는 Claude 없이 `npm run dev` 같은 명령 사용
-- `node_modules`: 없으면 skill이 `assets/`에 설치, 원격 마켓플레이스로 설치한 플러그인은 업데이트할 때마다 다시 설치
+## 2. 설치
 
-## 2. 사전 요구 사항
+### 2.1. 사전 요구 사항
 
-<div align="center">
+필요한 프로그램은 Table 4와 같다. `planning`에는 추가로 필요한 프로그램이 없다.
 
-| 요구 사항 | 플러그인 | 용도 |
-| :--- | :---: | :--- |
-| Node.js 22.13 이상 | `writing`, `design`, `publishing` | hook과 스크립트 실행 |
-| npm | `design`, `publishing` | `sharp`, VitePress 설치 |
-| Chrome 또는 Edge 131 이상 | `publishing` | PDF 생성 |
+| 프로그램 | 필요한 플러그인 |
+| :--- | :--- |
+| Node.js 22.13 이상 | `writing`, `design`, `publishing` |
+| npm | `design`, `publishing` |
+| Chrome 또는 Edge 131 이상 | `publishing`(PDF 내보내기) |
 
-*Table 3. 플러그인별 사전 요구 사항*
-</div>
+*Table 4. 사전 요구 사항*
 
-- Node.js의 최소 버전: `publishing`이 사용하는 `pdfjs-dist` 6.5.438의 요구 버전
-- npm 패키지: `sharp`는 `drawing-figures`가 플러그인 데이터 폴더(`${CLAUDE_PLUGIN_DATA}`)에 설치, VitePress는 1.3절 참고
+### 2.2. 플러그인 설치
 
-## 3. 등록과 활성화
-
-### 3.1. 마켓플레이스 추가
-
-원격 저장소에서 마켓플레이스를 추가하려면 아래와 같이 한다.
+마켓플레이스를 추가한 뒤 필요한 플러그인을 설치한다.
 
 ```bash
 claude plugin marketplace add jiohLee/ai-toolkit-archive
-```
-
-로컬 저장소에서 추가하려면 아래와 같이 한다.
-
-```bash
-git clone git@github.com:jiohLee/ai-toolkit-archive.git <클론 경로>
-claude plugin marketplace add <클론 경로>
-```
-
-### 3.2. 플러그인 설치
-
-마켓플레이스를 추가한 뒤 플러그인을 설치하려면 아래와 같이 한다.
-
-```bash
 claude plugin install writing@ai-toolkit-archive
 claude plugin install design@ai-toolkit-archive
 claude plugin install publishing@ai-toolkit-archive
 claude plugin install planning@ai-toolkit-archive
 ```
 
-### 3.3. 업데이트
+### 2.3. 업데이트
 
-업데이트 방법은 마켓플레이스를 추가한 방식에 따라 다르다.
-
-원격 저장소에서 추가한 마켓플레이스는 설치한 플러그인을 커밋별 캐시 복사본(`~/.claude/plugins/cache/`)으로 실행한다. 따라서 마켓플레이스만 업데이트하면 설치한 플러그인에는 변경 사항이 반영되지 않는다. 마켓플레이스를 업데이트한 뒤 플러그인도 함께 업데이트한다.
+마켓플레이스를 먼저 업데이트하고, 설치한 플러그인마다 업데이트한다.
 
 ```bash
 claude plugin marketplace update ai-toolkit-archive
 claude plugin update writing@ai-toolkit-archive
-claude plugin update design@ai-toolkit-archive
-claude plugin update publishing@ai-toolkit-archive
-claude plugin update planning@ai-toolkit-archive
 ```
 
-로컬 저장소에서 추가한 마켓플레이스는 클론의 원본 파일을 직접 실행한다. hook과 skill이 읽는 경로가 캐시가 아니라 클론 안의 `plugins/` 경로인 것으로 확인했다(2026-12-06). 따라서 클론을 수정하거나 갱신하면 별도의 업데이트 명령 없이 반영된다.
+업데이트한 뒤 Claude Code를 다시 시작하면 변경 사항이 적용된다.
 
-```bash
-git -C <클론 경로> pull
-```
+## 3. 사용 방법
 
-두 방식 모두 Claude Code를 다시 시작해야 변경 사항이 적용된다.
+Claude Code는 요청 내용에 맞는 skill을 자동으로 선택한다. 요청의 예는 Table 5와 같다.
 
-## 4. 사용 방법
+| 요청 | 실행하는 skill |
+| :--- | :--- |
+| "조사한 내용을 보고서로 저장해줘" | `writing-docs-in-korean` |
+| "이 시리즈 검토해줘" | `reviewing-docs-in-korean` |
+| "이 폴더 8200 포트로 띄워줘" | `serving-md-docs` |
+| "이 폴더를 PDF 하나로 내보내줘" | `exporting-md-to-pdf` |
+| "결정할 것 있으면 물어봐" | `asking-decisions` |
 
-### 4.1. skill 호출
+*Table 5. 요청과 skill의 예*
 
-Claude Code는 요청 내용에 맞는 skill을 description에 따라 자동으로 선택한다. skill을 직접 호출하려면 `/플러그인:skill` 형식으로 입력한다.
-
-```text
-/writing:writing-docs-in-korean 설계 문서 초안을 작성해줘
-/publishing:serving-md-docs docs --port 8200
-/publishing:exporting-md-to-pdf docs/report.md
-```
-
-### 4.2. 문서 검토
-
-문서 검토는 `reviewing-docs-in-korean` skill이 담당한다. 작성한 맥락이 남아 있는 세션은 문서에서 빠진 설명을 발견하기 어려우므로, 문서를 작성한 세션과 다른 세션에서 호출한다. 검토 대상에는 문서나 폴더를 지정하고, 필요하면 검토 관점을 덧붙인다.
+skill을 직접 지정하려면 `/플러그인:skill` 형식으로 입력한다.
 
 ```text
 /writing:reviewing-docs-in-korean docs/report.md
-/writing:reviewing-docs-in-korean docs/series 노트 사이의 중복을 중심으로 검토해줘
 ```
 
-검토는 아래 순서로 진행하며, 사용자는 판단이 필요한 내용에만 답한다.
-
-1. 대상 문서와 검토 기준을 읽고 검사 스크립트 실행
-2. 위반을 모두 찾은 뒤, 답이 하나로 정해지고 의미가 그대로인 위반은 바로 수정
-3. 수정 방법이 둘 이상이거나 의미가 달라지는 위반과 근거를 찾을 수 없는 사실은 `asking-decisions`로 질문하고, 답변대로 수정
-4. 검사 스크립트를 다시 실행하고 수정한 내용, 확정한 결정, 남은 문제를 보고
-
-- 수정한 내용은 `git diff`로 확인하며, 커밋은 사용자가 요청할 때만 실행
-- 문서를 수정하지 말라고 요청하면 위반의 위치, 근거, 수정안만 보고
-
-## 5. 저장소 관리 규칙
-
-- 플러그인 구분: 다루는 대상이 같은 skill끼리 하나의 플러그인으로 구성
-- skill 하나만 사용하는 자료: 그 skill 폴더의 `references/`에 저장, `${CLAUDE_SKILL_DIR}/references/<파일>`로 참조
-- 플러그인 안의 여러 skill이 함께 사용하는 지침: 그 플러그인의 `shared/`에 저장, `${CLAUDE_PLUGIN_ROOT}/shared/<파일>`로 참조
-- 다른 skill의 자료: 파일을 직접 읽지 않고 그 skill을 호출
-- skill 이름: 동명사형(동사+ing)
-- 문서 저장소에 복사하거나 직접 실행하는 파일: 그 플러그인의 `assets/`에 저장, `${CLAUDE_PLUGIN_ROOT}/assets/<파일>`로 참조
+플러그인에 포함하지 않은 터미널과 statusline 설정은 [작업 도구 설정](./settings/README.md)에서 설명한다.
