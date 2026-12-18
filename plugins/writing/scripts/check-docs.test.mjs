@@ -1,6 +1,6 @@
-// check-docs.mjs의 규칙마다 위반한 예문과 올바른 예문을 확인한다.
+// check-docs.mjs의 규칙별 위반 예문과 올바른 예문의 시험
 //   node --test check-docs.test.mjs
-// 문제가 없는 문장을 발견하면 그 예문을 VALID에 추가하고 규칙을 고친다.
+// 문제가 없는 문장을 문제로 보고하면 그 예문을 VALID에 추가하고 규칙 수정
 
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
@@ -55,20 +55,26 @@ END $$;
 <a id="직접-지정"></a>
 `;
 
-// 예문을 새 폴더의 doc.md에 저장하고 검사한다. 예문이 참조하는 문서와 이미지도 함께 저장한다.
+// 예문(doc.md)과 예문이 참조하는 문서, 이미지의 새 폴더 저장. 반환값은 그 폴더
 let count = 0;
-function run(text, targets = ['doc.md']) {
+function writeFixture(text) {
   const cwd = path.join(root, String(count++));
   const files = { 'doc.md': text, 'other.md': OTHER, 'CLAUDE.md': '# 지침\n', 'figures/f01.png': '', 'figures/f01.svg': '', 'figures/f02.png': '', 'references/r.md': '# 자료\n' };
   for (const [name, content] of Object.entries(files)) {
     fs.mkdirSync(path.dirname(path.join(cwd, name)), { recursive: true });
     fs.writeFileSync(path.join(cwd, name), content);
   }
+  return cwd;
+}
+
+// 예문의 검사 결과: 종료 코드, 오류 출력, 출력의 줄
+function run(text, targets = ['doc.md']) {
+  const cwd = writeFixture(text);
   const { status, stdout, stderr } = spawnSync(process.execPath, [SCRIPT, ...targets], { cwd, encoding: 'utf8' });
   return { status, stderr, lines: stdout.trim().split('\n') };
 }
 
-// [시험 이름, 예문, 예상 결과]. 예문은 HEAD 뒤에 붙인다. 예상 결과에 없는 문제를 발견해도 실패한다.
+// [시험 이름, 예문, 예상 결과]. 예문은 HEAD 뒤에 연결. 예상 결과에 없는 문제의 발견도 실패
 const INVALID = [
   // 번호와 캡션
   ['표 번호의 순서', `${TABLE}\n*Table 2. 값*`, ['오류 1  표, 그림 번호의 순서 오류(15행 Table 2 → 1)']],
@@ -129,6 +135,7 @@ const VALID = [
   ['단어에 포함된 약어와 식별자', 'TCP를 사용한다. **TC**(Traffic Control)와 **QUA-01**(품질 요구 사항)을 확인한다.'],
 ];
 
+// 출력에서 오류와 후보의 줄만 추출
 const problems = (lines) => lines.filter((line) => /^  (오류|후보) /.test(line)).map((line) => line.trim());
 
 for (const [name, body, expected] of INVALID) {
@@ -147,7 +154,7 @@ for (const [name, body] of VALID) {
   });
 }
 
-// 상단 구성과 메타 정보는 문서 전체를 예문으로 사용한다.
+// 상단 구성과 메타 정보의 시험. 문서 전체가 예문
 const HEAD_CASES = [
   ['본문 목차', HEAD.replace('## 1.', '#### 목차\n\n- 장\n\n## 1.'), ['오류 1  본문 목차 작성(9행)']],
   ['메타 정보 표 뒤의 머리말', HEAD.replace('> 머리말이다.\n\n', '').replace('## 1.', '> 머리말이다.\n\n## 1.'), ['오류 1  머리말이 메타 정보 표보다 뒤에 있음(7행)']],

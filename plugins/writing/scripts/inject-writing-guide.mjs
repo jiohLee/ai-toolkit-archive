@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-// SessionStart hook 스크립트. 한국어 작문 가이드 본문과 적용 절차를 context에 주입한다.
-// startup, resume, clear, compact 모두에서 실행되므로 compact 뒤에도 가이드 본문이 유지된다.
+// SessionStart hook 스크립트. 한국어 작문 가이드 본문과 적용 절차의 context 주입
+// startup, resume, clear, compact 모두에서 실행. compact 뒤에도 가이드 본문 유지
 
 import fs from 'node:fs';
 import path from 'node:path';
@@ -21,21 +21,25 @@ Claude가 출력하는 모든 한국어 문장에 아래 「한국어 작문 가
 
 `;
 
-let guide;
-try {
-  guide = fs.readFileSync(GUIDE, 'utf8');
-} catch (err) {
-  console.error(`korean-writing-guide.md를 읽지 못했다: ${err.message}`);
+function fail(message) {
+  console.error(message);
   process.exit(1);
 }
 
-// 규칙 적용에 필요하지 않은 머리말 항목(적용 대상, 참고 문서 등)과 목차는 주입하지 않는다.
-// 문서 제목과 1장 이후의 본문만 남긴다.
-const title = guide.split(/\r?\n/, 1)[0];
-const bodyStart = guide.search(/^## 1\. /m);
-if (bodyStart < 0) {
-  console.error('korean-writing-guide.md에서 「## 1.」 절을 찾지 못했다.');
-  process.exit(1);
+function readGuide() {
+  try {
+    return fs.readFileSync(GUIDE, 'utf8');
+  } catch (err) {
+    fail(`korean-writing-guide.md를 읽지 못했다: ${err.message}`);
+  }
 }
 
-process.stdout.write(`${header}${title}\n\n${guide.slice(bodyStart)}`);
+// 문서 제목과 1장 이후의 본문. 규칙 적용에 필요 없는 머리말 항목(적용 대상, 참고 문서 등)과 목차는 제외
+function extractBody(guide) {
+  const title = guide.split(/\r?\n/, 1)[0];
+  const bodyStart = guide.search(/^## 1\. /m);
+  if (bodyStart < 0) fail('korean-writing-guide.md에서 「## 1.」 절을 찾지 못했다.');
+  return `${title}\n\n${guide.slice(bodyStart)}`;
+}
+
+process.stdout.write(header + extractBody(readGuide()));
