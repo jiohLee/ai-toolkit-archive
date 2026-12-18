@@ -2,7 +2,7 @@
 
 | 항목 | 내용 |
 | :---: | :--- |
-| **최종 수정일** | 2026-12-17 |
+| **최종 수정일** | 2026-12-18 |
 | **범위** | WezTerm, Claude Code statusline |
 
 > 개인 PC에서 사용하는 도구의 설정 파일과 설정 항목별 동작을 정리한다. 마켓플레이스가 배포하는 플러그인에는 포함하지 않는다.
@@ -36,7 +36,6 @@
 
 | 항목 | 설정 값 | 동작 |
 | :---: | :--- | :--- |
-| 시작 폴더 | `config.default_cwd = 'D:\\projects\\vscode-pjts'` | 새 창과 탭을 이 폴더에서 시작한다. PC마다 경로를 바꾼다. |
 | 글꼴(Font) | `config.font = wezterm.font('JetBrains Mono')` | 터미널 글꼴로 JetBrains Mono를 사용한다. |
 | 글꼴 크기 | `config.font_size = 12.0` | 글꼴 크기를 12포인트로 지정한다. |
 | 색상 테마(Color Scheme) | `config.color_scheme = 'OneDark (base16)'` | OneDark의 base16 색상 테마를 적용한다. |
