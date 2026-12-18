@@ -27,7 +27,7 @@
 | :--- | :--- |
 | `writing-docs-in-korean` | 보고서, 노트, 명세 같은 한국어 문서의 작성, 검토 결과에 따른 수정 |
 | `formatting-md-as-doc` | 머리말, 표, 그림, 각주 같은 마크다운 문서의 형식 |
-| `reviewing-docs-in-korean` | 작성한 문서나 시리즈를 검토하여 위반의 위치, 심각도, 근거, 수정안 전달 |
+| `reviewing-docs-in-korean` | 작성한 문서를 검토하여 위반의 위치, 등급(필수, 권장, 선택), 근거, 수정안 전달 |
 
 *Table 2. writing의 skill*
 
@@ -99,7 +99,7 @@ Claude Code는 요청 내용에 맞는 skill을 자동으로 선택한다. 요�
 | 요청 | 실행하는 skill |
 | :--- | :--- |
 | "조사한 내용을 보고서로 저장해줘" | `writing-docs-in-korean` |
-| "이 시리즈 검토해줘" | `reviewing-docs-in-korean` |
+| "이 문서 검토해줘" | `reviewing-docs-in-korean` |
 | "검토 결과대로 고쳐줘" | `writing-docs-in-korean` |
 | "이 폴더 8200 포트로 띄워줘" | `serving-md-docs` |
 | "이 폴더를 PDF 하나로 내보내줘" | `exporting-md-to-pdf` |
