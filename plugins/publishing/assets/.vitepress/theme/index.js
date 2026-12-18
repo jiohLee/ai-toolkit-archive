@@ -4,16 +4,23 @@ import DefaultTheme from 'vitepress/theme';
 import { nextTick, onMounted, watch } from 'vue';
 import './custom.css';
 
+// 본문 그림의 클릭 확대. 페이지를 옮기면 새 페이지의 그림에 다시 연결
+function useImageZoom() {
+  const route = useRoute();
+  let zoom;
+  const attach = () => {
+    zoom?.detach();
+    zoom = mediumZoom('.vp-doc img', { background: '#fff', margin: 24 });
+  };
+
+  onMounted(attach);
+  watch(() => route.path, () => nextTick(attach));
+}
+
+// 기본 테마에 그림 확대를 더한 사이트 테마
 export default {
   extends: DefaultTheme,
   setup() {
-    const route = useRoute();
-    let zoom;
-    const attach = () => {
-      zoom?.detach();
-      zoom = mediumZoom('.vp-doc img', { background: '#fff', margin: 24 });
-    };
-    onMounted(attach);
-    watch(() => route.path, () => nextTick(attach));
+    useImageZoom();
   },
 };

@@ -1,8 +1,8 @@
-// VitePress 사이트의 문서 1편이나 폴더 전체를 PDF로 내보낸다. 사이트의 빌드와 개발 서버는 필요하지 않다.
+// VitePress 사이트의 문서 1편이나 폴더 전체의 PDF 내보내기. 사이트의 빌드와 개발 서버는 불필요
 // 사용법: npm run pdf -- <문서.md 또는 폴더> [출력.pdf] --title "<제목>" --author "<작성자>"
-// - 상대 경로의 기준은 npm을 실행한 폴더이다. 출력 파일을 생략하면 다운로드 폴더에 문서나 폴더의 이름으로 저장한다.
-// - 표지와 목차를 넣는다. 목차에는 여러 문서이면 H2까지, 문서 1편이면 H3까지의 제목을 넣는다.
-// - --title은 표지와 PDF 속성의 제목, --author는 표지의 작성자이다. 둘 다 필수이며, 날짜는 생성한 날이다.
+// - 상대 경로의 기준: npm을 실행한 폴더. 출력 파일을 생략하면 다운로드 폴더에 문서나 폴더의 이름으로 저장
+// - 표지와 목차 포함. 목차의 제목 수준은 여러 문서이면 H2까지, 문서 1편이면 H3까지
+// - --title: 표지와 PDF 속성의 제목, --author: 표지의 작성자. 둘 다 필수이며, 날짜는 생성한 날
 
 import fs from 'node:fs';
 import { createRequire } from 'node:module';
@@ -16,10 +16,184 @@ import { createMarkdownRenderer, resolveConfig } from 'vitepress';
 
 const MIN_BROWSER = 131; // 쪽 번호를 넣는 @page의 여백 영역을 지원하는 첫 Chrome 버전
 const PRINT_WIDTH = 673; // pdf.css의 A4 폭에서 좌우 여백을 뺀 178mm의 px 값
+const USAGE = '사용법: npm run pdf -- <문서.md 또는 폴더> [출력.pdf] --title "<제목>" --author "<작성자>"';
 
 function fail(message) {
   throw new Error(message);
 }
+
+const escapeHtml = (text) => text.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]);
+
+/* ---------- 대상 문서 ---------- */
+
+// 실제 경로로 바꾼 대상 문서나 폴더
+function resolveTarget(targetArg, cwd) {
+  const given = path.resolve(cwd, targetArg);
+  if (!fs.existsSync(given)) fail(`문서나 폴더가 없다: ${given}`);
+  return fs.realpathSync.native(given);
+}
+
+// 사이트의 밖에 있는 대상 폴더의 문서 폴더 지정. config.mjs가 --docs로 문서 폴더를 결정
+function useDocsFolder(target, root) {
+  const folder = fs.statSync(target).isDirectory() ? target : path.dirname(target);
+  const relative = path.relative(root, folder);
+  if (relative.startsWith('..') || path.isAbsolute(relative)) process.argv.push('--docs', folder);
+}
+
+// 사이트에 포함된 문서 중 대상 아래의 문서. 폴더 번호 순서이며, 폴더와 이름이 같은 본문이 부록보다 앞
+function selectPages(pages, target) {
+  const key = (page) => page.replace(/\.md$/, '').split('/');
+  const compare = (a, b) => {
+    const i = a.findIndex((name, n) => name !== b[n]);
+    return i < 0 || b[i] === undefined ? a.length - b.length : a[i] < b[i] ? -1 : 1;
+  };
+
+  return pages
+    .filter((page) => target === '' || page === target || page.startsWith(`${target}/`))
+    .sort((a, b) => compare(key(a), key(b)));
+}
+
+function outputPath(output, target, cwd) {
+  if (output) return path.resolve(cwd, output);
+  const downloads = path.join(os.homedir(), 'Downloads');
+  return path.join(fs.existsSync(downloads) ? downloads : cwd, `${path.basename(target, '.md')}.pdf`);
+}
+
+/* ---------- HTML ---------- */
+
+// ① 사이트와 같은 마크다운 설정의 문서 변환
+async function renderNotes(config, pages) {
+  const md = await createMarkdownRenderer(config.srcDir, config.markdown, '/', config.logger);
+  const notes = [];
+  for (const page of pages) {
+    const file = path.join(config.srcDir, page);
+    const env = { path: file, relativePath: page, cleanUrls: false };
+    const source = fs.readFileSync(file, 'utf8');
+    const html = await (md.renderAsync ? md.renderAsync(source, env) : md.render(source, env));
+    notes.push({ url: pathToFileURL(file).href.replace(/\.md$/, '.html'), html });
+  }
+  return notes;
+}
+
+// 사이트 테마와 PDF용 CSS 파일의 목록
+function styleSheets() {
+  const vitepress = path.dirname(createRequire(import.meta.url).resolve('vitepress/package.json'));
+  const styles = path.join(vitepress, 'dist/client/theme-default/styles');
+  const css = [
+    ...['fonts', 'vars', 'base', 'utils'].map((name) => path.join(styles, `${name}.css`)),
+    ...['custom-block', 'vp-code', 'vp-code-group', 'vp-doc'].map((name) => path.join(styles, 'components', `${name}.css`)),
+    path.join(import.meta.dirname, 'theme/custom.css'),
+    path.join(import.meta.dirname, 'theme/pdf.css'),
+  ];
+
+  const missing = css.filter((file) => !fs.existsSync(file));
+  if (missing.length) fail(`VitePress의 테마 파일이 없다: ${missing.join(', ')}`);
+  return css;
+}
+
+// ② 사이트 테마와 PDF용 CSS를 적용한 HTML 하나로의 문서 통합
+function buildHtml(notes) {
+  const links = styleSheets().map((file) => `<link rel="stylesheet" href="${pathToFileURL(file)}">`).join('\n');
+  const body = notes.map((note) => `<section class="note">${note.html}</section>`).join('\n');
+  return `<!doctype html><html lang="ko-KR"><head><meta charset="utf-8">\n${links}\n</head><body><main class="vp-doc">${body}</main></body></html>`;
+}
+
+// 표지와 목차의 HTML. pageOf에 없는 제목의 쪽 번호는 00
+function frontMatter(title, info, headings, pageOf) {
+  const rows = headings.map(({ id, text, level }) => {
+    const label = level === 1 ? `<b>${escapeHtml(text)}</b>` : escapeHtml(text);
+    const indent = ['', 'sub', 'sub2'][level - 1];
+    return `<div class="${indent}"><a href="#${id}">${label}</a><span class="dots"></span><span>${pageOf.get(id) ?? '00'}</span></div>`;
+  });
+
+  return `<div class="cover"><h1>${escapeHtml(title)}</h1>${info.map((line) => `<p>${escapeHtml(line)}</p>`).join('')}</div>
+<div class="toc"><h2>목차</h2>${rows.join('')}</div>`;
+}
+
+/* ---------- 브라우저 안에서 실행하는 함수: 모듈의 다른 함수 참조 불가 ---------- */
+
+// 웹 전용 요소의 제거, 이미지와 링크 주소의 PDF용 변환. 반환값은 목차에 넣을 제목 목록
+function preparePage({ urls, rootUrl, publicUrl }) {
+  const decode = (text) => {
+    try {
+      return decodeURIComponent(text);
+    } catch {
+      return text;
+    }
+  };
+  const resolve = (ref, base, root) => (/^\/(?!\/)/.test(ref) ? new URL(`.${ref}`, root) : new URL(ref, base));
+  const text = (element) => element.textContent.replace(/​/g, '').trim();
+
+  // 모든 id의 번호 변환. 문서마다 같은 id가 있고, 한글 id는 PDF의 위치 이름으로 쓰기 어려움
+  const renumberIds = (sections) => sections.map((section, n) => {
+    const map = new Map();
+    section.id = `n${n}`;
+    section.querySelectorAll('[id]').forEach((e, i) => {
+      map.set(e.id, `n${n}-${i}`);
+      e.id = `n${n}-${i}`;
+    });
+    return map;
+  });
+
+  // 링크의 PDF 안 위치 변환. PDF에 없는 문서로 가는 링크는 글자만 유지
+  const relinkAnchors = (section, n, ids, numbers) => {
+    section.querySelectorAll('a[href]').forEach((a) => {
+      const url = resolve(a.getAttribute('href'), urls[n], rootUrl);
+      if (url.protocol !== 'file:') return;
+      const target = numbers.get(decode(url.href.split('#')[0]));
+      if (target === undefined) a.replaceWith(...a.childNodes);
+      else a.setAttribute('href', `#${ids[target].get(decode(url.hash.slice(1))) ?? `n${target}`}`);
+    });
+  };
+
+  const resolveImages = (section, n) => {
+    section.querySelectorAll('img[src]').forEach((img) => {
+      img.src = resolve(img.getAttribute('src'), urls[n], publicUrl).href;
+    });
+  };
+
+  const listHeadings = (sections) => {
+    const depth = sections.length > 1 ? 'h2' : 'h2, h3';
+    return sections.flatMap((section, n) => [
+      { id: `n${n}`, text: text(section.querySelector('h1') ?? section), level: 1 },
+      ...[...section.querySelectorAll(depth)].filter((h) => h.id).map((h) => ({ id: h.id, text: text(h), level: Number(h.tagName[1]) })),
+    ]);
+  };
+
+  document.querySelectorAll('.header-anchor, button.copy, span.lang').forEach((e) => e.remove());
+  const sections = [...document.querySelectorAll('.note')];
+  const ids = renumberIds(sections);
+  const numbers = new Map(urls.map((url, n) => [decode(url), n]));
+  sections.forEach((section, n) => {
+    resolveImages(section, n);
+    relinkAnchors(section, n, ids, numbers);
+  });
+
+  return listHeadings(sections);
+}
+
+// 표시하지 못한 그림의 주소 목록
+async function findBrokenImages() {
+  const images = [...document.images];
+  await Promise.all(images.map((img) => img.decode().catch(() => {})));
+  return images.filter((img) => !img.naturalWidth).map((img) => decodeURI(img.src));
+}
+
+// 종이의 폭을 넘는 표의 축소
+async function shrinkTables() {
+  await document.fonts.ready;
+  for (const table of document.querySelectorAll('.note table')) {
+    if (table.scrollWidth > table.clientWidth + 1) table.style.zoom = Math.floor((table.clientWidth / table.scrollWidth) * 100) / 100;
+  }
+}
+
+// 기존 표지와 목차의 교체
+function replaceFrontMatter(front) {
+  document.querySelectorAll('.cover, .toc').forEach((e) => e.remove());
+  document.querySelector('main').insertAdjacentHTML('afterbegin', front);
+}
+
+/* ---------- 브라우저와 PDF ---------- */
 
 function findBrowser() {
   const windows = [process.env.PROGRAMFILES, process.env['PROGRAMFILES(X86)'], process.env.LOCALAPPDATA].filter(Boolean);
@@ -36,113 +210,36 @@ function findBrowser() {
   return found ?? fail('Chrome이나 Edge를 찾지 못했다. 환경 변수 CHROME_PATH에 실행 파일의 경로를 지정한다.');
 }
 
-// 사이트에 포함된 문서 중 대상 아래의 문서를 폴더 번호 순서로 반환한다. 폴더와 이름이 같은 본문이 부록보다 앞에 온다.
-function selectPages(pages, target) {
-  const key = (page) => page.replace(/\.md$/, '').split('/');
-  const compare = (a, b) => {
-    const i = a.findIndex((name, n) => name !== b[n]);
-    return i < 0 || b[i] === undefined ? a.length - b.length : a[i] < b[i] ? -1 : 1;
-  };
-  return pages
-    .filter((page) => target === '' || page === target || page.startsWith(`${target}/`))
-    .sort((a, b) => compare(key(a), key(b)));
+async function checkBrowserVersion(browser) {
+  const version = await browser.version();
+  if (Number(version.match(/\/(\d+)/)?.[1]) < MIN_BROWSER) fail(`Chrome이나 Edge ${MIN_BROWSER} 이상이 필요하다. 현재 버전: ${version}`);
 }
 
-const escapeHtml = (text) => text.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]);
-
-// ① 문서를 사이트와 같은 마크다운 설정으로 변환한다.
-async function renderNotes(config, pages) {
-  const md = await createMarkdownRenderer(config.srcDir, config.markdown, '/', config.logger);
-  const notes = [];
-  for (const page of pages) {
-    const file = path.join(config.srcDir, page);
-    const env = { path: file, relativePath: page, cleanUrls: false };
-    const source = fs.readFileSync(file, 'utf8');
-    const html = await (md.renderAsync ? md.renderAsync(source, env) : md.render(source, env));
-    notes.push({ url: pathToFileURL(file).href.replace(/\.md$/, '.html'), html });
-  }
-  return notes;
+// 인쇄 설정으로 연 통합 HTML의 탭
+async function openTab(browser, html) {
+  const tab = await browser.newPage();
+  await tab.setViewport({ width: PRINT_WIDTH, height: 1000 });
+  await tab.emulateMediaType('print');
+  await tab.goto(pathToFileURL(html).href, { waitUntil: 'load' });
+  return tab;
 }
 
-// ② 문서를 HTML 하나로 통합하고 사이트 테마와 PDF용 CSS를 적용한다.
-function buildHtml(notes) {
-  const vitepress = path.dirname(createRequire(import.meta.url).resolve('vitepress/package.json'));
-  const styles = path.join(vitepress, 'dist/client/theme-default/styles');
-  const css = [
-    ...['fonts', 'vars', 'base', 'utils'].map((name) => path.join(styles, `${name}.css`)),
-    ...['custom-block', 'vp-code', 'vp-code-group', 'vp-doc'].map((name) => path.join(styles, 'components', `${name}.css`)),
-    path.join(import.meta.dirname, 'theme/custom.css'),
-    path.join(import.meta.dirname, 'theme/pdf.css'),
-  ];
-  const missing = css.filter((file) => !fs.existsSync(file));
-  if (missing.length) fail(`VitePress의 테마 파일이 없다: ${missing.join(', ')}`);
-  const links = css.map((file) => `<link rel="stylesheet" href="${pathToFileURL(file)}">`).join('\n');
-  const body = notes.map((note) => `<section class="note">${note.html}</section>`).join('\n');
-  return `<!doctype html><html lang="ko-KR"><head><meta charset="utf-8">\n${links}\n</head><body><main class="vp-doc">${body}</main></body></html>`;
-}
-
-// 브라우저에서 실행한다. 웹 전용 요소를 지우고, 이미지와 링크의 주소를 PDF에 맞게 바꾼 뒤 제목 목록을 반환한다.
-function preparePage({ urls, rootUrl, publicUrl }) {
-  const decode = (text) => {
-    try {
-      return decodeURIComponent(text);
-    } catch {
-      return text;
-    }
-  };
-  const resolve = (ref, base, root) => (/^\/(?!\/)/.test(ref) ? new URL(`.${ref}`, root) : new URL(ref, base));
-  const text = (element) => element.textContent.replace(/​/g, '').trim();
-
-  document.querySelectorAll('.header-anchor, button.copy, span.lang').forEach((e) => e.remove());
-  const sections = [...document.querySelectorAll('.note')];
-  // 문서마다 같은 id가 있고 한글 id는 PDF의 위치 이름으로 쓰기 어려우므로, 모든 id를 번호로 바꾼다.
-  const ids = sections.map((section, n) => {
-    const map = new Map();
-    section.id = `n${n}`;
-    section.querySelectorAll('[id]').forEach((e, i) => {
-      map.set(e.id, `n${n}-${i}`);
-      e.id = `n${n}-${i}`;
-    });
-    return map;
+// PDF용으로 고친 본문. 반환값은 목차의 제목 목록과 표시하지 못한 그림
+async function preparePdf(tab, notes, srcDir, title) {
+  const directory = (dir) => pathToFileURL(dir + path.sep).href;
+  const headings = await tab.evaluate(preparePage, {
+    urls: notes.map((note) => note.url),
+    rootUrl: directory(srcDir),
+    publicUrl: directory(path.join(srcDir, 'public')),
   });
-  const numbers = new Map(urls.map((url, n) => [decode(url), n]));
-  sections.forEach((section, n) => {
-    section.querySelectorAll('img[src]').forEach((img) => {
-      img.src = resolve(img.getAttribute('src'), urls[n], publicUrl).href;
-    });
-    section.querySelectorAll('a[href]').forEach((a) => {
-      const url = resolve(a.getAttribute('href'), urls[n], rootUrl);
-      if (url.protocol !== 'file:') return;
-      const target = numbers.get(decode(url.href.split('#')[0]));
-      if (target === undefined) a.replaceWith(...a.childNodes); // PDF에 없는 문서
-      else a.setAttribute('href', `#${ids[target].get(decode(url.hash.slice(1))) ?? `n${target}`}`);
-    });
-  });
-  const depth = sections.length > 1 ? 'h2' : 'h2, h3';
-  return sections.flatMap((section, n) => [
-    { id: `n${n}`, text: text(section.querySelector('h1') ?? section), level: 1 },
-    ...[...section.querySelectorAll(depth)].filter((h) => h.id).map((h) => ({ id: h.id, text: text(h), level: Number(h.tagName[1]) })),
-  ]);
+  await tab.evaluate((text) => { document.title = text; }, title);
+
+  const broken = await tab.evaluate(findBrokenImages);
+  await tab.evaluate(shrinkTables);
+  return { headings, broken };
 }
 
-// 브라우저에서 실행한다. 종이의 폭을 넘는 표를 축소한다.
-async function shrinkTables() {
-  await document.fonts.ready;
-  for (const table of document.querySelectorAll('.note table')) {
-    if (table.scrollWidth > table.clientWidth + 1) table.style.zoom = Math.floor((table.clientWidth / table.scrollWidth) * 100) / 100;
-  }
-}
-
-function frontMatter(title, info, headings, pageOf) {
-  const rows = headings.map(({ id, text, level }) => {
-    const label = level === 1 ? `<b>${escapeHtml(text)}</b>` : escapeHtml(text);
-    const indent = ['', 'sub', 'sub2'][level - 1];
-    return `<div class="${indent}"><a href="#${id}">${label}</a><span class="dots"></span><span>${pageOf.get(id) ?? '00'}</span></div>`;
-  });
-  return `<div class="cover"><h1>${escapeHtml(title)}</h1>${info.map((line) => `<p>${escapeHtml(line)}</p>`).join('')}</div>
-<div class="toc"><h2>목차</h2>${rows.join('')}</div>`;
-}
-
+// PDF의 제목별 쪽 번호와 전체 쪽 수
 async function readPages(file) {
   const doc = await pdfjs.getDocument({ data: new Uint8Array(fs.readFileSync(file)), verbosity: 0 }).promise;
   const destinations = await doc.getDestinations();
@@ -153,67 +250,50 @@ async function readPages(file) {
   return { pageOf, count: doc.numPages };
 }
 
+// ③ 표지와 목차를 넣은 PDF의 생성과 제목별 쪽 번호
+async function savePdf(tab, out, front) {
+  await tab.evaluate(replaceFrontMatter, front);
+  await tab.pdf({ path: out, preferCSSPageSize: true, printBackground: true, outline: true, tagged: true, timeout: 600_000 });
+  return readPages(out);
+}
+
+// ④ 목차에 쪽 번호를 넣은 PDF의 재생성. 쪽 번호의 자릿수 때문에 목차의 줄 수가 바뀌면 반복
+async function saveWithPageNumbers(tab, out, title, info, headings) {
+  let result = await savePdf(tab, out, frontMatter(title, info, headings, new Map()));
+  for (let stable = false, n = 0; !stable; n++) {
+    if (n === 3) fail('목차와 본문의 쪽 번호가 일치하지 않는다.');
+    const next = await savePdf(tab, out, frontMatter(title, info, headings, result.pageOf));
+    stable = headings.every(({ id }) => next.pageOf.has(id) && next.pageOf.get(id) === result.pageOf.get(id));
+    result = next;
+  }
+  return result;
+}
+
+/* ---------- 실행 ---------- */
+
 async function exportPdf(targetArg, output, title, author) {
   const cwd = process.env.INIT_CWD ?? process.cwd();
-  const given = path.resolve(cwd, targetArg);
-  if (!fs.existsSync(given)) fail(`문서나 폴더가 없다: ${given}`);
-  const target = fs.realpathSync.native(given);
-  const folder = fs.statSync(target).isDirectory() ? target : path.dirname(target);
+  const target = resolveTarget(targetArg, cwd);
   const root = fs.realpathSync.native(path.dirname(import.meta.dirname));
-  // 대상이 이 사이트의 밖에 있으면, config.mjs가 대상의 폴더를 문서 폴더로 사용하게 한다.
-  if (path.relative(root, folder).startsWith('..') || path.isAbsolute(path.relative(root, folder))) process.argv.push('--docs', folder);
+  useDocsFolder(target, root);
 
   const config = await resolveConfig(root, 'build', 'production');
   const pages = selectPages(config.pages, path.relative(config.srcDir, target).replaceAll('\\', '/'));
   if (!pages.length) fail(`사이트에 포함된 문서가 없다: ${target}`);
-  const downloads = path.join(os.homedir(), 'Downloads');
-  const out = output ? path.resolve(cwd, output) : path.join(fs.existsSync(downloads) ? downloads : cwd, `${path.basename(target, '.md')}.pdf`);
+  const out = outputPath(output, target, cwd);
   const info = [author, new Date().toLocaleDateString('sv-SE')];
   const notes = await renderNotes(config, pages);
 
   const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'md-docs-pdf-'));
   const browser = await puppeteer.launch({ executablePath: findBrowser(), headless: true });
   try {
-    const version = await browser.version();
-    if (Number(version.match(/\/(\d+)/)?.[1]) < MIN_BROWSER) fail(`Chrome이나 Edge ${MIN_BROWSER} 이상이 필요하다. 현재 버전: ${version}`);
+    await checkBrowserVersion(browser);
     const html = path.join(temp, 'index.html');
     fs.writeFileSync(html, buildHtml(notes));
-    const tab = await browser.newPage();
-    await tab.setViewport({ width: PRINT_WIDTH, height: 1000 });
-    await tab.emulateMediaType('print');
-    await tab.goto(pathToFileURL(html).href, { waitUntil: 'load' });
-    const directory = (dir) => pathToFileURL(dir + path.sep).href;
-    const headings = await tab.evaluate(preparePage, {
-      urls: notes.map((note) => note.url),
-      rootUrl: directory(config.srcDir),
-      publicUrl: directory(path.join(config.srcDir, 'public')),
-    });
-    await tab.evaluate((text) => { document.title = text; }, title);
-    const broken = await tab.evaluate(async () => {
-      const images = [...document.images];
-      await Promise.all(images.map((img) => img.decode().catch(() => {})));
-      return images.filter((img) => !img.naturalWidth).map((img) => decodeURI(img.src));
-    });
-    await tab.evaluate(shrinkTables);
+    const tab = await openTab(browser, html);
+    const { headings, broken } = await preparePdf(tab, notes, config.srcDir, title);
 
-    // ③ PDF를 생성하고 제목별 쪽 번호를 읽는다.
-    const save = async (pageOf) => {
-      await tab.evaluate((front) => {
-        document.querySelectorAll('.cover, .toc').forEach((e) => e.remove());
-        document.querySelector('main').insertAdjacentHTML('afterbegin', front);
-      }, frontMatter(title, info, headings, pageOf));
-      await tab.pdf({ path: out, preferCSSPageSize: true, printBackground: true, outline: true, tagged: true, timeout: 600_000 });
-      return readPages(out);
-    };
-    let result = await save(new Map());
-
-    // ④ 목차에 쪽 번호를 넣고 다시 생성한다. 쪽 번호의 자릿수 때문에 목차의 줄 수가 바뀌면 반복한다.
-    for (let stable = false, n = 0; !stable; n++) {
-      if (n === 3) fail('목차와 본문의 쪽 번호가 일치하지 않는다.');
-      const next = await save(result.pageOf);
-      stable = headings.every(({ id }) => next.pageOf.has(id) && next.pageOf.get(id) === result.pageOf.get(id));
-      result = next;
-    }
+    const result = await saveWithPageNumbers(tab, out, title, info, headings);
     console.log(`${out}\n문서 ${pages.length}편, ${result.count}쪽, ${(fs.statSync(out).size / 1e6).toFixed(1)}MB`);
     if (broken.length) fail(`표시하지 못한 그림 ${broken.length}개:\n${broken.join('\n')}`);
   } finally {
@@ -222,12 +302,17 @@ async function exportPdf(targetArg, output, title, author) {
   }
 }
 
-const USAGE = '사용법: npm run pdf -- <문서.md 또는 폴더> [출력.pdf] --title "<제목>" --author "<작성자>"';
-try {
+// 명령줄 인자: 대상, 출력 파일, 제목, 작성자
+function readArgs() {
   const { values, positionals } = parseArgs({ allowPositionals: true, options: { title: { type: 'string' }, author: { type: 'string' } } });
   const [target, output, ...rest] = positionals;
   const [title, author] = [values.title?.trim(), values.author?.trim()];
   if (!target || rest.length || !title || !author) fail(USAGE);
+  return { target, output, title, author };
+}
+
+try {
+  const { target, output, title, author } = readArgs();
   await exportPdf(target, output, title, author);
 } catch (error) {
   console.error(`pdf: ${error.code?.startsWith?.('ERR_PARSE_ARGS') ? `${error.message}\n${USAGE}` : error.message}`);
