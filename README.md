@@ -15,7 +15,7 @@
 | `writing` | 한국어 문장, 문서 구조, 마크다운 형식의 작성과 검토 | 번역체 문장, 문서마다 다른 구성과 형식 |
 | `design` | 문서에 넣을 도식과 그래프의 작성 | 문서마다 다른 그림 스타일 |
 | `publishing` | 마크다운 문서의 사이트 실행과 PDF 내보내기 | 여러 문서를 번갈아 읽고 공유하는 부담 |
-| `planning` | 사용자가 정할 결정을 순서대로 질문 | Claude가 임의로 정하거나 한꺼번에 묻는 결정 |
+| `planning` | 사용자가 정할 결정의 질문, 작업의 분배 | Claude가 임의로 정하는 결정, 승인 없이 시작하는 작업 |
 
 *Table 1. 플러그인별 역할*
 
@@ -53,13 +53,20 @@
 
 ### 1.4. planning
 
-`asking-decisions`는 작업에 필요한 결정을 모두 모은 뒤 의존 관계 순서로 질문한다. 질문마다 배경, 선택지, 추천안과 근거를 제시하고, 모두 정해지면 결정 기록을 남긴다.
+계획을 세우고 사용자의 결정을 받은 뒤 작업을 시작하게 한다. 목적별 skill은 Table 4와 같다.
+
+| skill | 용도 |
+| :--- | :--- |
+| `asking-decisions` | 작업에 필요한 결정을 모아 의존 관계 순서로 질문하고 결정 기록 작성 |
+| `delegating-tasks` | 작업을 직접, subagent, 하위 세션으로 나눈 계획표를 승인받고 실행 |
+
+*Table 4. planning의 skill*
 
 ## 2. 설치
 
 ### 2.1. 사전 요구 사항
 
-필요한 프로그램은 Table 4와 같다. `planning`에는 추가로 필요한 프로그램이 없다.
+필요한 프로그램은 Table 5와 같다. `planning`에는 추가로 필요한 프로그램이 없다.
 
 | 프로그램 | 필요한 플러그인 |
 | :--- | :--- |
@@ -67,7 +74,7 @@
 | npm | `design`, `publishing` |
 | Chrome 또는 Edge 131 이상 | `publishing`(PDF 내보내기) |
 
-*Table 4. 사전 요구 사항*
+*Table 5. 사전 요구 사항*
 
 ### 2.2. 플러그인 설치
 
@@ -94,7 +101,7 @@ claude plugin update writing@ai-toolkit-archive
 
 ## 3. 사용 방법
 
-Claude Code는 요청 내용에 맞는 skill을 자동으로 선택한다. 요청의 예는 Table 5와 같다.
+Claude Code는 요청 내용에 맞는 skill을 자동으로 선택한다. 요청의 예는 Table 6과 같다.
 
 | 요청 | 실행하는 skill |
 | :--- | :--- |
@@ -104,8 +111,9 @@ Claude Code는 요청 내용에 맞는 skill을 자동으로 선택한다. 요�
 | "이 폴더 8200 포트로 띄워줘" | `serving-md-docs` |
 | "이 폴더를 PDF 하나로 내보내줘" | `exporting-md-to-pdf` |
 | "결정할 것 있으면 물어봐" | `asking-decisions` |
+| "작업 나눠서 하위 세션에 맡겨줘" | `delegating-tasks` |
 
-*Table 5. 요청과 skill의 예*
+*Table 6. 요청과 skill의 예*
 
 skill을 직접 지정하려면 `/플러그인:skill` 형식으로 입력한다.
 
