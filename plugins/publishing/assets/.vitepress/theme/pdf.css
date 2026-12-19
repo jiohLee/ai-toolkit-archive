@@ -2,10 +2,17 @@
 @page { size: A4; margin: 18mm 16mm; @bottom-center { content: counter(page); font-size: 9pt; } }
 @page cover { @bottom-center { content: none; } }
 
+/* 글자 크기. 줄 간격은 기본 테마의 비율(목록과 표 1.5, 문단 1.75)을 유지함. */
+body { font-size: 10pt; line-height: 1.5; }
+.vp-doc p { line-height: 1.75; }
+.vp-doc :is(th, td, blockquote > p) { font-size: 10pt; }
+.vp-doc h3 { font-size: 14pt; }
+
 /* 쪽 나눔 */
 .note + .note, .toc, .toc + .note { break-before: page; }
 h1, h2, h3, h4 { break-after: avoid; }
-tr, img, pre { break-inside: avoid; }
+table, tr, img, pre { break-inside: avoid; } /* 한 쪽보다 긴 표는 행 사이에서 나뉨. */
+.vp-doc :is(table, p:has(> img:only-child)):has(+ p > em:only-child) { break-after: avoid; } /* 표나 그림과 캡션을 같은 쪽에 배치 */
 
 /* 표지와 목차 */
 .cover { page: cover; height: 240mm; display: flex; flex-direction: column; justify-content: center; }
