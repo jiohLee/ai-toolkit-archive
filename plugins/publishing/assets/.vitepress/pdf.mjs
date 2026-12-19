@@ -1,8 +1,9 @@
-// VitePress 사이트의 문서 1편이나 폴더 전체의 PDF 내보내기. 사이트의 빌드와 개발 서버는 불필요
+// 문서 1편이나 폴더 전체를 VitePress 사이트와 같은 테마의 PDF로 내보내는 스크립트
+// 사이트를 빌드하거나 개발 서버를 실행하지 않아도 사용할 수 있음.
 // 사용법: npm run pdf -- <문서.md 또는 폴더> [출력.pdf] --title "<제목>" --author "<작성자>"
-// - 상대 경로의 기준: npm을 실행한 폴더. 출력 파일을 생략하면 다운로드 폴더에 문서나 폴더의 이름으로 저장
-// - 표지와 목차 포함. 목차의 제목 수준은 여러 문서이면 H2까지, 문서 1편이면 H3까지
-// - --title: 표지와 PDF 속성의 제목, --author: 표지의 작성자. 둘 다 필수이며, 날짜는 생성한 날
+// - 상대 경로는 npm을 실행한 폴더를 기준으로 해석함. 출력 파일을 생략하면 문서나 폴더의 이름으로 다운로드 폴더에 저장함.
+// - PDF에는 표지와 목차를 추가함. 목차에는 문서가 여러 편이면 H2까지, 1편이면 H3까지 넣음.
+// - --title은 표지와 PDF 속성의 제목, --author는 표지의 작성자이며 둘 다 필수임. 표지의 날짜는 PDF를 생성한 날임.
 
 import fs from 'node:fs';
 import { createRequire } from 'node:module';
@@ -26,21 +27,23 @@ const escapeHtml = (text) => text.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<':
 
 /* ---------- 대상 문서 ---------- */
 
-// 실제 경로로 바꾼 대상 문서나 폴더
+// 명령에서 지정한 문서나 폴더의 실제 경로
 function resolveTarget(targetArg, cwd) {
   const given = path.resolve(cwd, targetArg);
   if (!fs.existsSync(given)) fail(`문서나 폴더가 없다: ${given}`);
   return fs.realpathSync.native(given);
 }
 
-// 사이트의 밖에 있는 대상 폴더의 문서 폴더 지정. config.mjs가 --docs로 문서 폴더를 결정
+// 지정한 문서나 폴더가 .vitepress가 있는 폴더의 밖에 있으면 --docs 옵션을 추가하는 함수
+// config.mjs는 --docs의 값을 문서 폴더로 사용함.
 function useDocsFolder(target, root) {
   const folder = fs.statSync(target).isDirectory() ? target : path.dirname(target);
   const relative = path.relative(root, folder);
   if (relative.startsWith('..') || path.isAbsolute(relative)) process.argv.push('--docs', folder);
 }
 
-// 사이트에 포함된 문서 중 대상 아래의 문서. 폴더 번호 순서이며, 폴더와 이름이 같은 본문이 부록보다 앞
+// 사이트에 포함된 문서 중 PDF로 내보낼 문서의 목록
+// 폴더 번호 순서로 정렬하며, 한 폴더에서는 폴더와 이름이 같은 본문을 부록보다 앞에 둠.
 function selectPages(pages, target) {
   const key = (page) => page.replace(/\.md$/, '').split('/');
   const compare = (a, b) => {
@@ -61,7 +64,7 @@ function outputPath(output, target, cwd) {
 
 /* ---------- HTML ---------- */
 
-// ① 사이트와 같은 마크다운 설정의 문서 변환
+// ① 사이트와 같은 마크다운 설정으로 문서를 HTML로 변환하는 함수
 async function renderNotes(config, pages) {
   const md = await createMarkdownRenderer(config.srcDir, config.markdown, '/', config.logger);
   const notes = [];
@@ -91,14 +94,15 @@ function styleSheets() {
   return css;
 }
 
-// ② 사이트 테마와 PDF용 CSS를 적용한 HTML 하나로의 문서 통합
+// ② 변환한 문서를 HTML 하나로 합치고 사이트 테마와 PDF용 CSS를 연결하는 함수
 function buildHtml(notes) {
   const links = styleSheets().map((file) => `<link rel="stylesheet" href="${pathToFileURL(file)}">`).join('\n');
   const body = notes.map((note) => `<section class="note">${note.html}</section>`).join('\n');
   return `<!doctype html><html lang="ko-KR"><head><meta charset="utf-8">\n${links}\n</head><body><main class="vp-doc">${body}</main></body></html>`;
 }
 
-// 표지와 목차의 HTML. pageOf에 없는 제목의 쪽 번호는 00
+// 표지와 목차의 HTML
+// 쪽 번호를 아직 모르는 제목(pageOf에 없는 제목)에는 00을 표시함.
 function frontMatter(title, info, headings, pageOf) {
   const rows = headings.map(({ id, text, level }) => {
     const label = level === 1 ? `<b>${escapeHtml(text)}</b>` : escapeHtml(text);
@@ -112,7 +116,8 @@ function frontMatter(title, info, headings, pageOf) {
 
 /* ---------- 브라우저 안에서 실행하는 함수: 모듈의 다른 함수 참조 불가 ---------- */
 
-// 웹 전용 요소의 제거, 이미지와 링크 주소의 PDF용 변환. 반환값은 목차에 넣을 제목 목록
+// 웹에서만 사용하는 요소를 지우고 이미지와 링크의 주소를 PDF에 맞게 바꾸는 함수
+// 목차에 넣을 제목의 목록을 반환함.
 function preparePage({ urls, rootUrl, publicUrl }) {
   const decode = (text) => {
     try {
@@ -124,7 +129,8 @@ function preparePage({ urls, rootUrl, publicUrl }) {
   const resolve = (ref, base, root) => (/^\/(?!\/)/.test(ref) ? new URL(`.${ref}`, root) : new URL(ref, base));
   const text = (element) => element.textContent.replace(/​/g, '').trim();
 
-  // 모든 id의 번호 변환. 문서마다 같은 id가 있고, 한글 id는 PDF의 위치 이름으로 쓰기 어려움
+  // 모든 id를 번호로 바꾸는 함수
+  // 여러 문서에 같은 id가 있을 수 있고, 한글 id는 PDF의 위치 이름으로 쓰기 어려우므로 바꿈.
   const renumberIds = (sections) => sections.map((section, n) => {
     const map = new Map();
     section.id = `n${n}`;
@@ -135,7 +141,8 @@ function preparePage({ urls, rootUrl, publicUrl }) {
     return map;
   });
 
-  // 링크의 PDF 안 위치 변환. PDF에 없는 문서로 가는 링크는 글자만 유지
+  // 다른 문서로 가는 링크를 PDF 안의 위치로 연결하는 함수
+  // PDF에 포함되지 않은 문서로 가는 링크는 지우고 글자만 남김.
   const relinkAnchors = (section, n, ids, numbers) => {
     section.querySelectorAll('a[href]').forEach((a) => {
       const url = resolve(a.getAttribute('href'), urls[n], rootUrl);
@@ -179,7 +186,7 @@ async function findBrokenImages() {
   return images.filter((img) => !img.naturalWidth).map((img) => decodeURI(img.src));
 }
 
-// 종이의 폭을 넘는 표의 축소
+// 종이의 폭을 넘는 표를 폭에 맞게 축소하는 함수
 async function shrinkTables() {
   await document.fonts.ready;
   for (const table of document.querySelectorAll('.note table')) {
@@ -187,7 +194,7 @@ async function shrinkTables() {
   }
 }
 
-// 기존 표지와 목차의 교체
+// 기존 표지와 목차를 새 표지와 목차로 교체하는 함수
 function replaceFrontMatter(front) {
   document.querySelectorAll('.cover, .toc').forEach((e) => e.remove());
   document.querySelector('main').insertAdjacentHTML('afterbegin', front);
@@ -215,7 +222,7 @@ async function checkBrowserVersion(browser) {
   if (Number(version.match(/\/(\d+)/)?.[1]) < MIN_BROWSER) fail(`Chrome이나 Edge ${MIN_BROWSER} 이상이 필요하다. 현재 버전: ${version}`);
 }
 
-// 인쇄 설정으로 연 통합 HTML의 탭
+// ②에서 합친 HTML을 인쇄용 설정으로 연 브라우저 탭
 async function openTab(browser, html) {
   const tab = await browser.newPage();
   await tab.setViewport({ width: PRINT_WIDTH, height: 1000 });
@@ -224,7 +231,8 @@ async function openTab(browser, html) {
   return tab;
 }
 
-// PDF용으로 고친 본문. 반환값은 목차의 제목 목록과 표시하지 못한 그림
+// 탭에 연 본문을 PDF에 맞게 고치는 함수
+// 목차에 넣을 제목의 목록과 표시하지 못한 그림의 목록을 반환함.
 async function preparePdf(tab, notes, srcDir, title) {
   const directory = (dir) => pathToFileURL(dir + path.sep).href;
   const headings = await tab.evaluate(preparePage, {
@@ -250,14 +258,15 @@ async function readPages(file) {
   return { pageOf, count: doc.numPages };
 }
 
-// ③ 표지와 목차를 넣은 PDF의 생성과 제목별 쪽 번호
+// ③ 표지와 목차를 넣은 PDF를 저장하고 제목별 쪽 번호를 반환하는 함수
 async function savePdf(tab, out, front) {
   await tab.evaluate(replaceFrontMatter, front);
   await tab.pdf({ path: out, preferCSSPageSize: true, printBackground: true, outline: true, tagged: true, timeout: 600_000 });
   return readPages(out);
 }
 
-// ④ 목차에 쪽 번호를 넣은 PDF의 재생성. 쪽 번호의 자릿수 때문에 목차의 줄 수가 바뀌면 반복
+// ④ 목차에 쪽 번호를 넣어 PDF를 다시 저장하는 함수
+// 쪽 번호의 자릿수가 달라져 목차의 줄 수가 바뀌면 본문의 쪽 번호도 바뀌므로, 쪽 번호가 같아질 때까지 반복함.
 async function saveWithPageNumbers(tab, out, title, info, headings) {
   let result = await savePdf(tab, out, frontMatter(title, info, headings, new Map()));
   for (let stable = false, n = 0; !stable; n++) {

@@ -4,7 +4,8 @@ import DefaultTheme from 'vitepress/theme';
 import { nextTick, onMounted, watch } from 'vue';
 import './custom.css';
 
-// 본문 그림의 클릭 확대. 페이지를 옮기면 새 페이지의 그림에 다시 연결
+// 본문의 그림을 클릭하면 확대하는 기능
+// 페이지를 옮기면 그림이 바뀌므로 새 페이지의 그림에 다시 연결함.
 function useImageZoom() {
   const route = useRoute();
   let zoom;

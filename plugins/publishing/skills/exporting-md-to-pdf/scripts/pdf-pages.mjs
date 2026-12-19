@@ -1,8 +1,8 @@
 #!/usr/bin/env node
-// PDF의 쪽 수 출력과 지정한 쪽의 PNG 저장. Windows, Linux, macOS에서 동작
+// PDF의 쪽 수를 출력하고 지정한 쪽을 PNG로 저장하는 스크립트(Windows, Linux, macOS 지원)
 // 사용법: node pdf-pages.mjs --modules <설치 폴더> <pdf 파일> <출력 폴더> [쪽 번호 목록, 예: 1,4,12]
 // - 설치 폴더: pdfjs-dist와 @napi-rs/canvas가 있는 폴더
-// - 쪽 번호가 없으면 쪽 수만 출력
+// - 쪽 번호 목록: 생략하면 쪽 수만 출력
 
 import fs from 'node:fs';
 import path from 'node:path';
@@ -18,7 +18,8 @@ function parseArgs(argv) {
   return opts;
 }
 
-// 설치 폴더의 pdfjs-dist 진입 파일과 @napi-rs/canvas. 없으면 종료 코드 2로 종료
+// 설치 폴더에 있는 pdfjs-dist의 진입 파일과 @napi-rs/canvas 모듈
+// 둘 중 하나라도 없으면 종료 코드 2로 종료함.
 function loadModules(require, modules) {
   try {
     return { pdfjsEntry: require.resolve('pdfjs-dist/legacy/build/pdf.mjs'), canvasModule: require('@napi-rs/canvas') };
@@ -39,12 +40,12 @@ async function openPdf(require, pdfjsEntry, pdfPath) {
   }).promise;
 }
 
-// 쪽 번호 목록 중 PDF에 있는 쪽
+// 요청한 쪽 번호 중 PDF에 실제로 있는 번호
 function selectPages(pageList, count) {
   return pageList ? pageList.split(',').map(Number).filter((n) => n >= 1 && n <= count) : [];
 }
 
-// 쪽 하나의 PNG 저장. 반환값은 저장한 파일
+// 쪽 하나를 PNG로 저장하고 파일 경로를 반환하는 함수
 async function renderPage(doc, n, canvasModule, outDir) {
   const page = await doc.getPage(n);
   const viewport = page.getViewport({ scale: 1.5 });

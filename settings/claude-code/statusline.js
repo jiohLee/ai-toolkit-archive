@@ -7,7 +7,7 @@ const c = (k, t) => `\x1b[${k}m${t}\x1b[0m`; // ANSI 색상 적용
 const sep = c("90", " | ");
 const pad = (n) => String(n).padStart(2, "0");
 
-// 표준 입력의 JSON. 읽지 못하면 빈 객체
+// 표준 입력에서 읽은 JSON(읽지 못하면 빈 객체)
 function readInput() {
   try {
     return JSON.parse(fs.readFileSync(0, "utf8"));
@@ -16,7 +16,7 @@ function readInput() {
   }
 }
 
-// 사용량 초기화 시각의 표시 문구. 시각이 없거나 잘못되면 빈 문자열
+// 사용량 초기화 시각의 표시 문구(시각이 없거나 잘못되면 빈 문자열)
 function resetTime(v, withDate) {
   if (v === null || v === undefined || v === "") return "";
   const d = typeof v === "number" || /^\d+(\.\d+)?$/.test(v) ? new Date(Number(v) * 1000) : new Date(v);
@@ -32,7 +32,7 @@ function modelLabel(i) {
   return i.effort?.level ? `${model} (${i.effort.level})` : model;
 }
 
-// 현재 브랜치. git 저장소가 아니거나 1초 안에 응답이 없으면 빈 문자열
+// 현재 브랜치(git 저장소가 아니거나 1초 안에 응답이 없으면 빈 문자열)
 function gitBranch(dir) {
   try {
     return execFileSync("git", ["-C", dir, "--no-optional-locks", "branch", "--show-current"], {
@@ -45,7 +45,7 @@ function gitBranch(dir) {
   }
 }
 
-// 사용률 구간. 사용률이 없으면 빈 문자열
+// 사용률 구간의 표시 문구(사용률이 없으면 빈 문자열)
 function usage(color, label, limit, withDate) {
   if (limit?.used_percentage == null) return "";
   return sep + c(color, `${label} ${Math.round(limit.used_percentage)}%${resetTime(limit.resets_at, withDate)}`);

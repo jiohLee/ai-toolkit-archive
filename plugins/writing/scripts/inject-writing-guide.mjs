@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-// SessionStart hook 스크립트. 한국어 작문 가이드 본문과 적용 절차의 context 주입
-// startup, resume, clear, compact 모두에서 실행. compact 뒤에도 가이드 본문 유지
+// 한국어 작문 가이드의 본문과 적용 절차를 context에 주입하는 SessionStart hook 스크립트
+// 대화를 압축한 뒤에도 가이드가 남도록 startup, resume, clear, compact에서 모두 실행함.
 
 import fs from 'node:fs';
 import path from 'node:path';
@@ -34,7 +34,8 @@ function readGuide() {
   }
 }
 
-// 문서 제목과 1장 이후의 본문. 규칙 적용에 필요 없는 머리말 항목(적용 대상, 참고 문서 등)과 목차는 제외
+// 가이드의 제목과 1장 이후의 본문
+// 1장 앞의 머리말과 메타 정보는 규칙을 적용하는 데 필요 없으므로 제외함.
 function extractBody(guide) {
   const title = guide.split(/\r?\n/, 1)[0];
   const bodyStart = guide.search(/^## 1\. /m);
