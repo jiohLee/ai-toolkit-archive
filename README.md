@@ -58,7 +58,7 @@
 | skill | 용도 |
 | :--- | :--- |
 | `asking-decisions` | 작업에 필요한 결정을 모아 의존 관계 순서로 질문하고 결정 기록 작성 |
-| `delegating-tasks` | 작업을 직접, subagent, 하위 세션으로 나눈 계획표를 승인받고 실행 |
+| `delegating-tasks` | 작업을 직접, subagent, 자식 세션으로 나눈 계획표를 승인받고 실행 |
 
 *Table 4. planning의 skill*
 
@@ -111,7 +111,7 @@ Claude Code는 요청 내용에 맞는 skill을 자동으로 선택한다. 요�
 | "이 폴더 8200 포트로 띄워줘" | `serving-md-docs` |
 | "이 폴더를 PDF 하나로 내보내줘" | `exporting-md-to-pdf` |
 | "결정할 것 있으면 물어봐" | `asking-decisions` |
-| "작업 나눠서 하위 세션에 맡겨줘" | `delegating-tasks` |
+| "작업 나눠서 자식 세션에 맡겨줘" | `delegating-tasks` |
 
 *Table 6. 요청과 skill의 예*
 
