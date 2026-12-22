@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2080" height="1060" viewBox="-40 0 2080 1060">
+<style>
+  text { font-family: 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif; font-size: 30px; fill: #14171C; }
+  .title { font-size: 34px; font-weight: 700; }
+  .bold { font-weight: 700; }
+  .blue, .orange, .gray { stroke: #4C566A; stroke-width: 3; }
+  .blue { fill: #B9DCE6; }
+  .gray { fill: #ECEFF4; }
+  .orange { fill: #F0CDBF; }
+  .line { fill: none; stroke: #4C566A; stroke-width: 4; }
+</style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4C566A"/></marker>
+  </defs>
+<rect x="-40" y="0" width="2080" height="1060" fill="#FFFFFF"/>
+  <rect x="110" y="30" width="1890" height="120" rx="14" class="gray"/>
+  <text x="1055" y="102" text-anchor="middle" class="title">사용자 코드 (JavaScript)</text>
+  <rect x="110" y="230" width="1890" height="140" rx="10" class="blue"/>
+  <text x="1055" y="290.7" text-anchor="middle" class="title">코어 모듈</text>
+  <text x="1055" y="335.8" text-anchor="middle">node:fs, node:http, node:crypto 등 (JavaScript, 소스의 lib/)</text>
+  <rect x="110" y="450" width="1890" height="140" rx="10" class="orange"/>
+  <text x="1055" y="510.7" text-anchor="middle" class="title">바인딩</text>
+  <text x="1055" y="555.8" text-anchor="middle">JavaScript 함수를 C++ 함수에 연결 (C++, 소스의 src/)</text>
+  <rect x="110" y="670" width="585.9" height="160" rx="10" class="orange"/>
+  <text x="402.9" y="738.7" text-anchor="middle" class="title">V8</text>
+  <text x="402.9" y="785.8" text-anchor="middle">JavaScript 파싱과 실행, 메모리 관리</text>
+  <rect x="762" y="670" width="585.9" height="160" rx="10" class="orange"/>
+  <text x="1055" y="738.7" text-anchor="middle" class="title">libuv</text>
+  <text x="1055" y="785.8" text-anchor="middle">이벤트 루프, 스레드 풀, 비동기 I/O</text>
+  <rect x="1414.1" y="670" width="585.9" height="160" rx="10" class="orange"/>
+  <text x="1707" y="738.7" text-anchor="middle" class="title">기타 C/C++ 라이브러리</text>
+  <text x="1707" y="785.8" text-anchor="middle">OpenSSL, zlib, llhttp 등</text>
+  <rect x="110" y="910" width="1890" height="120" rx="14" class="gray"/>
+  <text x="1055" y="982" text-anchor="middle" class="title">운영체제 (파일 시스템, 네트워크, 스레드)</text>
+  <line x1="1055" y1="150" x2="1055" y2="222" class="line" marker-end="url(#a)"/>
+  <line x1="1055" y1="370" x2="1055" y2="442" class="line" marker-end="url(#a)"/>
+  <line x1="402.9" y1="590" x2="402.9" y2="662" class="line" marker-end="url(#a)"/>
+  <line x1="1055" y1="590" x2="1055" y2="662" class="line" marker-end="url(#a)"/>
+  <line x1="1707" y1="590" x2="1707" y2="662" class="line" marker-end="url(#a)"/>
+  <line x1="1055" y1="830" x2="1055" y2="902" class="line" marker-end="url(#a)"/>
+  <polyline points="80,230 50,230 50,830 80,830" class="line"/>
+  <text x="20" y="530" text-anchor="middle" transform="rotate(-90 20 530)" class="bold">Node.js</text>
+</svg>

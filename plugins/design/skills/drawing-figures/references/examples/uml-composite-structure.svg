@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2080" height="700" viewBox="-40 0 2080 700">
+<style>
+  text { font-family: 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif; font-size: 30px; fill: #14171C; }
+  .title { font-size: 34px; font-weight: 700; }
+  .bold { font-weight: 700; }
+  .white { stroke: #4C566A; stroke-width: 3; }
+  .white { fill: #FFFFFF; }
+  .blue-pale { fill: #E1EFF4; stroke: #5E81AC; stroke-width: 5; }
+  .line { fill: none; stroke: #4C566A; stroke-width: 4; }
+</style><defs>
+<marker id="open" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#4C566A" stroke-width="1.6"/></marker>
+<marker id="solid" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L12,6 L0,12 z" fill="#4C566A"/></marker></defs>
+<rect x="-40" y="0" width="2080" height="700" fill="#FFFFFF"/>
+<rect x="301" y="30" width="1400" height="640" rx="0" class="white"/>
+<text x="1001" y="86" text-anchor="middle" class="title">ReservationService</text>
+<path d="M301 116 L1701 116" class="line"/>
+<path d="M321 270 L421 270" class="line"/>
+<path d="M881 270 L1121 270" class="line"/>
+<path d="M1581 270 L1681 270" class="line"/>
+<path d="M1351 330 L1351 490" class="line"/>
+<path d="M1581 550 L1681 550" class="line"/>
+<rect x="421" y="210" width="460" height="120" rx="0" class="blue-pale"/>
+<text x="651" y="282" text-anchor="middle" class="bold">validator: TimeValidator</text>
+<rect x="1121" y="210" width="460" height="120" rx="0" class="blue-pale"/>
+<text x="1351" y="282" text-anchor="middle" class="bold">repo: Repository</text>
+<rect x="1121" y="490" width="460" height="120" rx="0" class="blue-pale"/>
+<text x="1351" y="562" text-anchor="middle" class="bold">outbox: OutboxWriter</text>
+<rect x="281" y="250" width="40" height="40" rx="0" class="white"/>
+<rect x="1681" y="250" width="40" height="40" rx="0" class="white"/>
+<rect x="1681" y="530" width="40" height="40" rx="0" class="white"/>
+<path d="M281 270 L123 270" class="line"/>
+<circle cx="101" cy="270" r="22" class="white"/>
+<text x="101" y="218" text-anchor="middle">예약 API</text>
+<path d="M1721 270 L1863 270" class="line"/>
+<path d="M1901 232 A38 38 0 0 0 1901 308" class="line"/>
+<text x="1881" y="212" text-anchor="middle">예약 데이터</text>
+<path d="M1721 550 L1863 550" class="line"/>
+<path d="M1901 512 A38 38 0 0 0 1901 588" class="line"/>
+<text x="1881" y="492" text-anchor="middle">연계 작업</text>
+<text x="237" y="322" text-anchor="middle">포트</text>
+<text x="1001" y="250" text-anchor="middle">커넥터</text>
+<text x="651" y="368" text-anchor="middle">파트</text>
+</svg>

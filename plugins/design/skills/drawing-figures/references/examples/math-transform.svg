@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2080" height="1230" viewBox="-40 0 2080 1230">
+<style>
+  text { font-family: 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif; font-size: 30px; fill: #14171C; }
+  .title { font-size: 34px; font-weight: 700; }
+  .math { font-family: 'Times New Roman', Times, serif; font-size: 38px; font-style: italic; }
+  .blue, .orange, .yellow { stroke: #4C566A; stroke-width: 3; }
+  .blue { fill: #B9DCE6; }
+  .orange { fill: #F0CDBF; }
+  .yellow { fill: #F5E3B8; }
+  .light { fill-opacity: 0.45; }
+  .line { fill: none; stroke: #4C566A; stroke-width: 4; }
+  .line-blue { fill: none; stroke: #5E81AC; stroke-width: 6; }
+  .line-red { fill: none; stroke: #BF616A; stroke-width: 5; }
+  .line-gray { fill: none; stroke: #9AA3B2; stroke-width: 3; }
+</style>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="26" markerHeight="26" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#4C566A"/></marker><marker id="h" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="26" markerHeight="26" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#5E81AC"/></marker><marker id="e" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="26" markerHeight="26" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#BF616A"/></marker></defs>
+<rect x="-40" y="0" width="2080" height="1230" fill="#FFFFFF"/>
+<ellipse class="blue light" cx="440" cy="350" rx="200" ry="120"/>
+<ellipse class="blue light" cx="440" cy="350" rx="140" ry="84"/>
+<ellipse class="blue light" cx="440" cy="350" rx="80" ry="48"/>
+<path class="line" d="M140 350 L740 350" marker-end="url(#a)"/>
+<path class="line" d="M440 575 L440 105" marker-end="url(#a)"/>
+<ellipse class="blue light" cx="1520" cy="350" rx="120" ry="200"/>
+<ellipse class="blue light" cx="1520" cy="350" rx="84" ry="140"/>
+<ellipse class="blue light" cx="1520" cy="350" rx="48" ry="80"/>
+<path class="line" d="M1220 350 L1820 350" marker-end="url(#a)"/>
+<path class="line" d="M1520 575 L1520 105" marker-end="url(#a)"/>
+<path class="line-red" d="M289 558 L705 318" marker-end="url(#e)"/>
+<path class="line-red" d="M236 468 L652 228" marker-end="url(#e)"/>
+<path class="line-red" d="M184 377 L600 137" marker-end="url(#e)"/>
+<path class="line-blue" d="M515 480 L312 129" marker-end="url(#h)"/>
+<path class="line-blue" d="M1650 575 L1392 129" marker-end="url(#h)"/>
+<path class="line" d="M535 350 A95 95 0 0 0 522 302"/>
+<text x="562" y="330" class="math" text-anchor="middle">θ</text>
+<text x="682" y="218" class="math" text-anchor="middle">s</text>
+<text x="288" y="117" class="math" text-anchor="middle">t</text>
+<text x="1364" y="117" class="math" text-anchor="middle">ω</text>
+<path class="line-gray" d="M1445 220 L1675 180"/>
+<circle class="yellow" cx="1445" cy="220" r="14"/>
+<text x="1683" y="186" class="math" text-anchor="start">(−ω sin θ, ω cos θ)</text>
+<text x="570" y="550" class="math" text-anchor="start">f(x, y)</text>
+<text x="1705" y="550" class="math" text-anchor="start">F(ξ, η)</text>
+<text x="758" y="362" class="math" text-anchor="start">x</text>
+<text x="470" y="120" class="math" text-anchor="start">y</text>
+<text x="1838" y="362" class="math" text-anchor="start">ξ</text>
+<text x="1550" y="120" class="math" text-anchor="start">η</text>
+<text x="440" y="52" class="title" text-anchor="middle">공간 영역</text>
+<text x="1520" y="52" class="title" text-anchor="middle">주파수 영역</text>
+<path class="orange light" d="M160 979 L168 978 L176 978 L184 977 L192 976 L200 975 L208 974 L216 972 L224 970 L232 968 L240 965 L248 962 L256 958 L264 954 L272 949 L280 943 L288 937 L296 930 L304 922 L312 913 L320 904 L328 895 L336 885 L344 875 L352 864 L360 854 L368 844 L376 834 L384 825 L392 816 L400 808 L408 802 L416 797 L424 793 L432 791 L440 790 L448 791 L456 793 L464 797 L472 802 L480 808 L488 816 L496 825 L504 834 L512 844 L520 854 L528 864 L536 875 L544 885 L552 895 L560 904 L568 913 L576 922 L584 930 L592 937 L600 943 L608 949 L616 954 L624 958 L632 962 L640 965 L648 968 L656 970 L664 972 L672 974 L680 975 L688 976 L696 977 L704 978 L712 978 L720 979 z"/>
+<path class="line-red" d="M160 979 L168 978 L176 978 L184 977 L192 976 L200 975 L208 974 L216 972 L224 970 L232 968 L240 965 L248 962 L256 958 L264 954 L272 949 L280 943 L288 937 L296 930 L304 922 L312 913 L320 904 L328 895 L336 885 L344 875 L352 864 L360 854 L368 844 L376 834 L384 825 L392 816 L400 808 L408 802 L416 797 L424 793 L432 791 L440 790 L448 791 L456 793 L464 797 L472 802 L480 808 L488 816 L496 825 L504 834 L512 844 L520 854 L528 864 L536 875 L544 885 L552 895 L560 904 L568 913 L576 922 L584 930 L592 937 L600 943 L608 949 L616 954 L624 958 L632 962 L640 965 L648 968 L656 970 L664 972 L672 974 L680 975 L688 976 L696 977 L704 978 L712 978 L720 979"/>
+<path class="line" d="M130 980 L750 980" marker-end="url(#a)"/>
+<path class="line" d="M440 980 L440 715" marker-end="url(#a)"/>
+<text x="768" y="992" class="math" text-anchor="start">t</text>
+<text x="468" y="740" class="math" text-anchor="start">p<tspan dy="9" font-size="26">θ</tspan><tspan dy="-9">(t)</tspan></text>
+<text x="440" y="1024" class="math" text-anchor="middle">0</text>
+<path class="blue light" d="M1240 980 L1248 980 L1256 980 L1264 980 L1272 980 L1280 980 L1288 980 L1296 979 L1304 979 L1312 978 L1320 978 L1328 977 L1336 976 L1344 974 L1352 972 L1360 969 L1368 965 L1376 961 L1384 956 L1392 949 L1400 941 L1408 933 L1416 923 L1424 912 L1432 899 L1440 887 L1448 873 L1456 859 L1464 846 L1472 833 L1480 821 L1488 810 L1496 802 L1504 795 L1512 791 L1520 790 L1528 791 L1536 795 L1544 802 L1552 810 L1560 821 L1568 833 L1576 846 L1584 859 L1592 873 L1600 887 L1608 899 L1616 912 L1624 923 L1632 933 L1640 941 L1648 949 L1656 956 L1664 961 L1672 965 L1680 969 L1688 972 L1696 974 L1704 976 L1712 977 L1720 978 L1728 978 L1736 979 L1744 979 L1752 980 L1760 980 L1768 980 L1776 980 L1784 980 L1792 980 L1800 980 z"/>
+<path class="line-blue" d="M1240 980 L1248 980 L1256 980 L1264 980 L1272 980 L1280 980 L1288 980 L1296 979 L1304 979 L1312 978 L1320 978 L1328 977 L1336 976 L1344 974 L1352 972 L1360 969 L1368 965 L1376 961 L1384 956 L1392 949 L1400 941 L1408 933 L1416 923 L1424 912 L1432 899 L1440 887 L1448 873 L1456 859 L1464 846 L1472 833 L1480 821 L1488 810 L1496 802 L1504 795 L1512 791 L1520 790 L1528 791 L1536 795 L1544 802 L1552 810 L1560 821 L1568 833 L1576 846 L1584 859 L1592 873 L1600 887 L1608 899 L1616 912 L1624 923 L1632 933 L1640 941 L1648 949 L1656 956 L1664 961 L1672 965 L1680 969 L1688 972 L1696 974 L1704 976 L1712 977 L1720 978 L1728 978 L1736 979 L1744 979 L1752 980 L1760 980 L1768 980 L1776 980 L1784 980 L1792 980 L1800 980"/>
+<path class="line" d="M1210 980 L1830 980" marker-end="url(#a)"/>
+<path class="line" d="M1520 980 L1520 715" marker-end="url(#a)"/>
+<text x="1848" y="992" class="math" text-anchor="start">ω</text>
+<text x="1548" y="740" class="math" text-anchor="start">P<tspan dy="9" font-size="26">θ</tspan><tspan dy="-9">(ω)</tspan></text>
+<text x="1520" y="1024" class="math" text-anchor="middle">0</text>
+<path class="line" d="M830 350 L1130 350" marker-end="url(#a)"/>
+<text x="980" y="326" text-anchor="middle">2차원 푸리에 변환</text>
+<path class="line" d="M830 900 L1130 900" marker-end="url(#a)"/>
+<text x="980" y="876" text-anchor="middle">1차원 푸리에 변환</text>
+<path class="line" d="M240 600 L240 715" marker-end="url(#a)"/>
+<text x="220" y="668" text-anchor="end">s 방향 선적분</text>
+<path class="line" d="M1330 600 L1330 715" marker-end="url(#a)"/>
+<text x="1310" y="650" text-anchor="end">원점을 지나는</text>
+<text x="1310" y="689" text-anchor="end">t축 방향 단면</text>
+<rect class="yellow" x="640" y="1112" width="680" height="84" rx="10"/>
+<text x="980" y="1167" class="math" text-anchor="middle">P<tspan dy="9" font-size="26">θ</tspan><tspan dy="-9">(ω) = F(−ω sin θ, ω cos θ)</tspan></text>
+</svg>

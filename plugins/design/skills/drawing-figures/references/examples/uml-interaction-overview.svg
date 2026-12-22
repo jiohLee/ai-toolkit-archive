@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2080" height="956" viewBox="-40 0 2080 956">
+<style>
+  text { font-family: 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif; font-size: 30px; fill: #14171C; }
+  .title { font-size: 34px; font-weight: 700; }
+  .bold { font-weight: 700; }
+  .white { stroke: #4C566A; stroke-width: 3; }
+  .white { fill: #FFFFFF; }
+  .blue-pale { fill: #E1EFF4; stroke: #5E81AC; stroke-width: 5; }
+  .dark { fill: #4C566A; }
+  .line { fill: none; stroke: #4C566A; stroke-width: 4; }
+</style><defs>
+<marker id="open" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#4C566A" stroke-width="1.6"/></marker>
+<marker id="solid" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L12,6 L0,12 z" fill="#4C566A"/></marker></defs>
+<rect x="-40" y="0" width="2080" height="956" fill="#FFFFFF"/>
+<circle cx="540" cy="50" r="20" class="dark"/>
+<path d="M540 70 L540 116" marker-end="url(#open)" class="line"/>
+<rect x="260" y="120" width="560" height="140" rx="0" class="blue-pale"/>
+<path d="M260 168 L330 168 L352 146 L352 120" class="white"/>
+<text x="302" y="156" text-anchor="middle" class="bold">ref</text>
+<text x="540" y="218" text-anchor="middle" class="title">로그인 확인</text>
+<path d="M540 260 L540 310" marker-end="url(#open)" class="line"/>
+<rect x="260" y="314" width="560" height="140" rx="0" class="blue-pale"/>
+<path d="M260 362 L330 362 L352 340 L352 314" class="white"/>
+<text x="302" y="350" text-anchor="middle" class="bold">ref</text>
+<text x="540" y="412" text-anchor="middle" class="title">예약 생성</text>
+<path d="M540 454 L540 510" marker-end="url(#open)" class="line"/>
+<path d="M540 514 L576 550 L540 586 L504 550 z" class="white"/>
+<path d="M576 550 L1376 550 L1376 616" marker-end="url(#open)" class="line"/>
+<rect x="684" y="510" width="273" height="38" fill="#FFFFFF"/>
+<text x="820" y="538" text-anchor="middle">[예약 시간이 겹침]</text>
+<rect x="1096" y="620" width="560" height="140" rx="0" class="blue-pale"/>
+<path d="M1096 668 L1166 668 L1188 646 L1188 620" class="white"/>
+<text x="1138" y="656" text-anchor="middle" class="bold">ref</text>
+<text x="1376" y="718" text-anchor="middle" class="title">대체 시간 추천</text>
+<path d="M540 586 L540 666" marker-end="url(#open)" class="line"/>
+<rect x="575" y="604" width="129" height="38" fill="#FFFFFF"/>
+<text x="640" y="632" text-anchor="middle">[저장됨]</text>
+<rect x="260" y="670" width="560" height="140" rx="0" class="blue-pale"/>
+<path d="M260 718 L330 718 L352 696 L352 670" class="white"/>
+<text x="302" y="706" text-anchor="middle" class="bold">ref</text>
+<text x="540" y="768" text-anchor="middle" class="title">메일과 일정 등록</text>
+<path d="M540 810 L540 868" marker-end="url(#open)" class="line"/>
+<path d="M1656 690 L1740 690 L1740 384 L826 384" marker-end="url(#open)" class="line"/>
+<rect x="1173" y="344" width="213" height="38" fill="#FFFFFF"/>
+<text x="1280" y="372" text-anchor="middle">다른 시간 선택</text>
+<circle cx="540" cy="900" r="26" class="white"/><circle cx="540" cy="900" r="14" class="dark"/>
+</svg>

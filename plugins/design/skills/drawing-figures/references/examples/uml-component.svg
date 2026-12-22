@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2080" height="620" viewBox="-40 0 2080 620">
+<style>
+  text { font-family: 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif; font-size: 30px; fill: #14171C; }
+  .title { font-size: 34px; font-weight: 700; }
+  .white { stroke: #4C566A; stroke-width: 3; }
+  .white { fill: #FFFFFF; }
+  .blue-pale { fill: #E1EFF4; stroke: #5E81AC; stroke-width: 5; }
+  .line { fill: none; stroke: #4C566A; stroke-width: 4; }
+</style>
+<defs>
+<marker id="open" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#4C566A" stroke-width="1.6"/></marker>
+</defs>
+<rect x="-40" y="0" width="2080" height="620" fill="#FFFFFF"/>
+<rect x="0" y="30" width="420" height="180" rx="0" class="blue-pale"/>
+<rect x="350" y="54" width="40" height="50" rx="0" class="white"/>
+<rect x="340" y="63" width="20" height="11" rx="0" class="white"/>
+<rect x="340" y="84" width="20" height="11" rx="0" class="white"/>
+<text x="180" y="112" text-anchor="middle">«component»</text>
+<text x="180" y="156" text-anchor="middle" class="title">C-01 예약 웹 화면</text>
+<rect x="760" y="30" width="480" height="180" rx="0" class="blue-pale"/>
+<rect x="1170" y="54" width="40" height="50" rx="0" class="white"/>
+<rect x="1160" y="63" width="20" height="11" rx="0" class="white"/>
+<rect x="1160" y="84" width="20" height="11" rx="0" class="white"/>
+<text x="970" y="112" text-anchor="middle">«component»</text>
+<text x="970" y="156" text-anchor="middle" class="title">C-02 예약 API 서버</text>
+<rect x="760" y="410" width="480" height="180" rx="0" class="blue-pale"/>
+<rect x="1170" y="434" width="40" height="50" rx="0" class="white"/>
+<rect x="1160" y="443" width="20" height="11" rx="0" class="white"/>
+<rect x="1160" y="464" width="20" height="11" rx="0" class="white"/>
+<text x="970" y="492" text-anchor="middle">«component»</text>
+<text x="970" y="536" text-anchor="middle" class="title">C-03 연계 작업자</text>
+<rect x="1580" y="30" width="420" height="560" rx="0" class="blue-pale"/>
+<rect x="1930" y="54" width="40" height="50" rx="0" class="white"/>
+<rect x="1920" y="63" width="20" height="11" rx="0" class="white"/>
+<rect x="1920" y="84" width="20" height="11" rx="0" class="white"/>
+<text x="1760" y="302" text-anchor="middle">«component»</text>
+<text x="1760" y="346" text-anchor="middle" class="title">C-04 예약 DB</text>
+<path d="M760 120 L622 120" class="line"/>
+<circle cx="600" cy="120" r="22" class="white"/>
+<text x="600" y="68" text-anchor="middle">I-01 예약 API</text>
+<path d="M420 120 L562 120" class="line"/>
+<path d="M600 82 A38 38 0 0 0 600 158" class="line"/>
+<path d="M1580 120 L1442 120" class="line"/>
+<circle cx="1420" cy="120" r="22" class="white"/>
+<text x="1420" y="68" text-anchor="middle">I-05 예약 데이터</text>
+<path d="M1240 120 L1382 120" class="line"/>
+<path d="M1420 82 A38 38 0 0 0 1420 158" class="line"/>
+<path d="M1580 500 L1442 500" class="line"/>
+<circle cx="1420" cy="500" r="22" class="white"/>
+<text x="1420" y="448" text-anchor="middle">I-06 연계 작업</text>
+<path d="M1240 500 L1382 500" class="line"/>
+<path d="M1420 462 A38 38 0 0 0 1420 538" class="line"/>
+</svg>

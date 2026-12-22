@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2080" height="980" viewBox="-40 0 2080 980">
+<style>
+  text { font-family: 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif; font-size: 30px; fill: #14171C; }
+  .title { font-size: 34px; font-weight: 700; }
+  .code { font-family: Menlo, Consolas, monospace; }
+  .text-red { fill: #A03F4A; }
+  .gray, .white { stroke: #4C566A; stroke-width: 3; }
+  .gray { fill: #ECEFF4; }
+  .white { fill: #FFFFFF; }
+  .line { fill: none; stroke: #4C566A; stroke-width: 4; }
+  .line-gray { fill: none; stroke: #9AA3B2; stroke-width: 3; }
+  .dashed { stroke-dasharray: 14 9; }
+</style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4C566A"/></marker>
+  </defs>
+<rect x="-40" y="0" width="2080" height="980" fill="#FFFFFF"/>
+  <text x="0" y="61" text-anchor="start" class="title">orders와 order_items를 바로 조인</text>
+  <text x="100" y="123" text-anchor="middle">Alice의 orders</text>
+  <rect x="0" y="141" width="200" height="56" class="gray"/>
+  <text x="100" y="179" text-anchor="middle" class="title">o.id</text>
+  <rect x="0" y="197" width="200" height="56" class="white"/>
+  <text x="182" y="233.9" text-anchor="end" class="code">1</text>
+  <rect x="0" y="253" width="200" height="56" class="white"/>
+  <text x="182" y="289.9" text-anchor="end" class="code">2</text>
+  <text x="900" y="123" text-anchor="middle">order_items</text>
+  <rect x="650" y="141" width="200" height="56" class="gray"/>
+  <text x="750" y="179" text-anchor="middle" class="title">order_id</text>
+  <rect x="850" y="141" width="350" height="56" class="gray"/>
+  <text x="1025" y="179" text-anchor="middle" class="title">quantity × unit_price</text>
+  <rect x="650" y="197" width="200" height="56" class="white"/>
+  <text x="832" y="233.9" text-anchor="end" class="code">1</text>
+  <rect x="850" y="197" width="350" height="56" class="white"/>
+  <text x="1182" y="233.9" text-anchor="end" class="code">1 × 49.00</text>
+  <rect x="650" y="253" width="200" height="56" class="white"/>
+  <text x="832" y="289.9" text-anchor="end" class="code">1</text>
+  <rect x="850" y="253" width="350" height="56" class="white"/>
+  <text x="1182" y="289.9" text-anchor="end" class="code">2 × 19.50</text>
+  <rect x="650" y="309" width="200" height="56" class="white"/>
+  <text x="832" y="345.9" text-anchor="end" class="code">2</text>
+  <rect x="850" y="309" width="350" height="56" class="white"/>
+  <text x="1182" y="345.9" text-anchor="end" class="code">1 × 299.00</text>
+  <line x1="208" y1="225" x2="642" y2="225" class="line"/>
+  <line x1="208" y1="225" x2="642" y2="281" class="line"/>
+  <line x1="208" y1="281" x2="642" y2="337" class="line"/>
+  <text x="1345" y="233" text-anchor="middle">조인</text>
+  <line x1="1220" y1="253" x2="1470" y2="253" class="line" marker-end="url(#a)"/>
+  <text x="1750" y="123" text-anchor="middle">조인 결과</text>
+  <rect x="1500" y="141" width="200" height="56" class="gray"/>
+  <text x="1600" y="179" text-anchor="middle" class="title">o.id</text>
+  <rect x="1700" y="141" width="300" height="56" class="gray"/>
+  <text x="1850" y="179" text-anchor="middle" class="title">금액</text>
+  <rect x="1500" y="197" width="200" height="56" class="white dashed" style="stroke:#BF616A"/>
+  <text x="1682" y="233.9" text-anchor="end" class="code">1</text>
+  <rect x="1700" y="197" width="300" height="56" class="white dashed" style="stroke:#BF616A"/>
+  <text x="1982" y="233.9" text-anchor="end" class="code">49.00</text>
+  <rect x="1500" y="253" width="200" height="56" class="white dashed" style="stroke:#BF616A"/>
+  <text x="1682" y="289.9" text-anchor="end" class="code">1</text>
+  <rect x="1700" y="253" width="300" height="56" class="white dashed" style="stroke:#BF616A"/>
+  <text x="1982" y="289.9" text-anchor="end" class="code">39.00</text>
+  <rect x="1500" y="309" width="200" height="56" class="white"/>
+  <text x="1682" y="345.9" text-anchor="end" class="code">2</text>
+  <rect x="1700" y="309" width="300" height="56" class="white"/>
+  <text x="1982" y="345.9" text-anchor="end" class="code">299.00</text>
+  <text x="1500" y="418" text-anchor="start" class="text-red">count(o.id) = 3: 주문 1을 두 번 셈</text>
+  <text x="1500" y="457" text-anchor="start">sum(금액) = 387.00</text>
+  <line x1="0" y1="521" x2="2000" y2="521" class="line-gray dashed"/>
+  <text x="0" y="601" text-anchor="start" class="title">주문별로 먼저 집계한 t와 조인</text>
+  <text x="100" y="663" text-anchor="middle">Alice의 orders</text>
+  <rect x="0" y="681" width="200" height="56" class="gray"/>
+  <text x="100" y="719" text-anchor="middle" class="title">o.id</text>
+  <rect x="0" y="737" width="200" height="56" class="white"/>
+  <text x="182" y="773.9" text-anchor="end" class="code">1</text>
+  <rect x="0" y="793" width="200" height="56" class="white"/>
+  <text x="182" y="829.9" text-anchor="end" class="code">2</text>
+  <text x="900" y="663" text-anchor="middle">t</text>
+  <rect x="650" y="681" width="200" height="56" class="gray"/>
+  <text x="750" y="719" text-anchor="middle" class="title">order_id</text>
+  <rect x="850" y="681" width="350" height="56" class="gray"/>
+  <text x="1025" y="719" text-anchor="middle" class="title">total</text>
+  <rect x="650" y="737" width="200" height="56" class="white"/>
+  <text x="832" y="773.9" text-anchor="end" class="code">1</text>
+  <rect x="850" y="737" width="350" height="56" class="white"/>
+  <text x="1182" y="773.9" text-anchor="end" class="code">88.00</text>
+  <rect x="650" y="793" width="200" height="56" class="white"/>
+  <text x="832" y="829.9" text-anchor="end" class="code">2</text>
+  <rect x="850" y="793" width="350" height="56" class="white"/>
+  <text x="1182" y="829.9" text-anchor="end" class="code">299.00</text>
+  <line x1="208" y1="765" x2="642" y2="765" class="line"/>
+  <line x1="208" y1="821" x2="642" y2="821" class="line"/>
+  <text x="1345" y="773" text-anchor="middle">조인</text>
+  <line x1="1220" y1="793" x2="1470" y2="793" class="line" marker-end="url(#a)"/>
+  <text x="1750" y="663" text-anchor="middle">조인 결과</text>
+  <rect x="1500" y="681" width="200" height="56" class="gray"/>
+  <text x="1600" y="719" text-anchor="middle" class="title">o.id</text>
+  <rect x="1700" y="681" width="300" height="56" class="gray"/>
+  <text x="1850" y="719" text-anchor="middle" class="title">t.total</text>
+  <rect x="1500" y="737" width="200" height="56" class="white"/>
+  <text x="1682" y="773.9" text-anchor="end" class="code">1</text>
+  <rect x="1700" y="737" width="300" height="56" class="white"/>
+  <text x="1982" y="773.9" text-anchor="end" class="code">88.00</text>
+  <rect x="1500" y="793" width="200" height="56" class="white"/>
+  <text x="1682" y="829.9" text-anchor="end" class="code">2</text>
+  <rect x="1700" y="793" width="300" height="56" class="white"/>
+  <text x="1982" y="829.9" text-anchor="end" class="code">299.00</text>
+  <text x="1500" y="902" text-anchor="start">count(*) = 2</text>
+  <text x="1500" y="941" text-anchor="start">sum(t.total) = 387.00</text>
+</svg>

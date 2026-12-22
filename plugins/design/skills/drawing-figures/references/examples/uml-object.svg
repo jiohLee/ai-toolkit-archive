@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2080" height="598" viewBox="-40 0 2080 598">
+<style>
+  text { font-family: 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif; font-size: 30px; fill: #14171C; }
+  .title { font-size: 34px; font-weight: 700; }
+  .white { stroke: #4C566A; stroke-width: 3; }
+  .white { fill: #FFFFFF; }
+  .blue-pale { fill: #E1EFF4; stroke: #5E81AC; stroke-width: 5; }
+  .line { fill: none; stroke: #4C566A; stroke-width: 4; }
+</style><defs>
+<marker id="open" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#4C566A" stroke-width="1.6"/></marker>
+<marker id="solid" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L12,6 L0,12 z" fill="#4C566A"/></marker></defs>
+<rect x="-40" y="0" width="2080" height="598" fill="#FFFFFF"/>
+<path d="M660 300 L1000 300 L1000 140 L1340 140" class="line"/>
+<path d="M1000 300 L1000 460 L1340 460" class="line"/>
+<rect x="40" y="160" width="620" height="272" rx="0" class="white"/>
+<rect x="40" y="160" width="620" height="76" rx="0" class="blue-pale"/>
+<text x="350" y="210" text-anchor="middle" text-decoration="underline" class="title">r1: Reservation</text>
+<text x="68" y="282" text-anchor="start">roomId = "A-301"</text>
+<text x="68" y="326" text-anchor="start">reserverId = "u-17"</text>
+<text x="68" y="370" text-anchor="start">startAt = 2026-12-21 10:00</text>
+<text x="68" y="414" text-anchor="start">endAt = 2026-12-21 11:00</text>
+<rect x="1340" y="30" width="620" height="228" rx="0" class="white"/>
+<rect x="1340" y="30" width="620" height="76" rx="0" class="blue-pale"/>
+<text x="1650" y="80" text-anchor="middle" text-decoration="underline" class="title">j1: OutboxJob</text>
+<text x="1368" y="152" text-anchor="start">type = MAIL</text>
+<text x="1368" y="196" text-anchor="start">status = DONE</text>
+<text x="1368" y="240" text-anchor="start">retryCount = 0</text>
+<rect x="1340" y="340" width="620" height="228" rx="0" class="white"/>
+<rect x="1340" y="340" width="620" height="76" rx="0" class="blue-pale"/>
+<text x="1650" y="390" text-anchor="middle" text-decoration="underline" class="title">j2: OutboxJob</text>
+<text x="1368" y="462" text-anchor="start">type = CALENDAR</text>
+<text x="1368" y="506" text-anchor="start">status = WAITING</text>
+<text x="1368" y="550" text-anchor="start">retryCount = 1</text>
+<rect x="745" y="258" width="170" height="38" fill="#FFFFFF"/>
+<text x="830" y="286" text-anchor="middle">연관의 링크</text>
+</svg>

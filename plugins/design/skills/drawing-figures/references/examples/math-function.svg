@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2080" height="870" viewBox="-40 0 2080 870">
+<style>
+  text { font-family: 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif; font-size: 30px; fill: #14171C; }
+  .math { font-family: 'Times New Roman', Times, serif; font-size: 38px; font-style: italic; }
+  .text-red { fill: #A03F4A; }
+  .blue, .yellow { stroke: #4C566A; stroke-width: 3; }
+  .blue { fill: #B9DCE6; }
+  .yellow { fill: #F5E3B8; }
+  .light { fill-opacity: 0.45; }
+  .line { fill: none; stroke: #4C566A; stroke-width: 4; }
+  .line-blue { fill: none; stroke: #5E81AC; stroke-width: 6; }
+  .line-red { fill: none; stroke: #BF616A; stroke-width: 5; }
+  .line-gray { fill: none; stroke: #9AA3B2; stroke-width: 3; }
+  .dashed { stroke-dasharray: 14 9; }
+</style>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="26" markerHeight="26" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#4C566A"/></marker><marker id="h" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="26" markerHeight="26" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#5E81AC"/></marker><marker id="e" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="26" markerHeight="26" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#BF616A"/></marker></defs>
+<rect x="-40" y="0" width="2080" height="870" fill="#FFFFFF"/>
+<path class="blue light" d="M400 770 L400 481 L406 476 L411 471 L417 466 L422 461 L428 457 L434 452 L439 448 L445 444 L451 440 L456 436 L462 432 L468 428 L473 424 L479 421 L484 417 L490 414 L496 411 L501 408 L507 405 L512 402 L518 399 L524 396 L529 394 L535 391 L541 389 L546 387 L552 385 L558 383 L563 381 L569 379 L574 377 L580 375 L586 374 L591 372 L597 371 L602 369 L608 368 L614 367 L619 366 L625 365 L631 364 L636 363 L642 363 L648 362 L653 361 L659 361 L664 360 L670 360 L676 360 L681 360 L687 359 L692 359 L698 359 L704 359 L709 360 L715 360 L721 360 L726 360 L732 361 L738 361 L743 362 L749 362 L754 363 L760 363 L766 364 L771 365 L777 366 L782 366 L788 367 L794 368 L799 369 L805 370 L811 371 L816 373 L822 374 L828 375 L833 376 L839 377 L844 379 L850 380 L850 770 z"/>
+<path class="line" d="M140 770 L1900 770" marker-end="url(#a)"/>
+<path class="line" d="M200 830 L200 60" marker-end="url(#a)"/>
+<path class="line-blue" d="M238 691 L256 661 L275 632 L293 605 L312 580 L330 556 L349 534 L368 513 L386 494 L405 477 L423 461 L442 446 L461 433 L479 420 L498 410 L516 400 L535 391 L554 384 L572 378 L591 372 L609 368 L628 365 L647 362 L665 360 L684 359 L702 359 L721 360 L740 361 L758 363 L777 366 L795 369 L814 372 L832 376 L851 380 L870 385 L888 390 L907 395 L925 401 L944 406 L963 412 L981 418 L1000 424 L1018 430 L1037 436 L1056 442 L1074 447 L1093 453 L1111 458 L1130 463 L1149 468 L1167 472 L1186 476 L1204 480 L1223 483 L1242 485 L1260 487 L1279 488 L1297 489 L1316 489 L1335 488 L1353 486 L1372 484 L1390 480 L1409 476 L1428 471 L1446 465 L1465 457 L1483 449 L1502 439 L1520 428 L1539 416 L1558 403 L1576 388 L1595 372 L1613 354 L1632 335 L1651 315 L1669 293 L1688 269 L1706 244 L1725 217"/>
+<path class="line-red" d="M1288 576 L1762 275"/>
+<path class="line-gray dashed" d="M1525 770 L1525 425"/>
+<path class="line-gray dashed" d="M200 425 L1525 425"/>
+<circle class="yellow" cx="1525" cy="425" r="15"/>
+<text x="400" y="816" class="math" text-anchor="middle">a</text>
+<text x="850" y="816" class="math" text-anchor="middle">b</text>
+<text x="1525" y="816" class="math" text-anchor="middle">c</text>
+<text x="1930" y="782" class="math" text-anchor="start">x</text>
+<text x="166" y="80" class="math" text-anchor="middle">y</text>
+<text x="176" y="816" class="math" text-anchor="middle">O</text>
+<text x="178" y="437" class="math" text-anchor="end">f(c)</text>
+<text x="1665" y="227" class="math" text-anchor="end">y = f(x)</text>
+<text x="625" y="612" class="math" text-anchor="middle">∫ f(x) dx</text>
+<text x="625" y="662" text-anchor="middle">구간 [a, b]의 넓이</text>
+<text x="1569" y="461" class="text-red" text-anchor="start">접선의 기울기 f′(c)</text>
+</svg>

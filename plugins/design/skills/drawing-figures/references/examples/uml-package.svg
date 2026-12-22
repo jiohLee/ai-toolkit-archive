@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2080" height="730" viewBox="-40 0 2080 730">
+<style>
+  text { font-family: 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif; font-size: 30px; fill: #14171C; }
+  .title { font-size: 34px; font-weight: 700; }
+  .white { stroke: #4C566A; stroke-width: 3; }
+  .white { fill: #FFFFFF; }
+  .blue-pale { fill: #E1EFF4; stroke: #5E81AC; stroke-width: 5; }
+  .line { fill: none; stroke: #4C566A; stroke-width: 4; }
+  .dashed { stroke-dasharray: 14 9; }
+</style><defs>
+<marker id="open" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#4C566A" stroke-width="1.6"/></marker>
+<marker id="solid" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L12,6 L0,12 z" fill="#4C566A"/></marker></defs>
+<rect x="-40" y="0" width="2080" height="730" fill="#FFFFFF"/>
+<rect x="0" y="30" width="220" height="44" rx="0" class="blue-pale"/>
+<rect x="0" y="74" width="560" height="206" rx="0" class="white"/>
+<text x="280" y="130" text-anchor="middle" class="title">web</text>
+<text x="280" y="190" text-anchor="middle">ReservationPage</text>
+<text x="280" y="232" text-anchor="middle">RoomPage</text>
+<rect x="720" y="30" width="220" height="44" rx="0" class="blue-pale"/>
+<rect x="720" y="74" width="560" height="206" rx="0" class="white"/>
+<text x="1000" y="130" text-anchor="middle" class="title">application</text>
+<text x="1000" y="190" text-anchor="middle">ReservationService</text>
+<text x="1000" y="232" text-anchor="middle">NotificationSender</text>
+<rect x="1440" y="30" width="220" height="44" rx="0" class="blue-pale"/>
+<rect x="1440" y="74" width="560" height="206" rx="0" class="white"/>
+<text x="1720" y="130" text-anchor="middle" class="title">domain</text>
+<text x="1720" y="190" text-anchor="middle">Reservation</text>
+<text x="1720" y="232" text-anchor="middle">OutboxJob</text>
+<rect x="720" y="450" width="220" height="44" rx="0" class="blue-pale"/>
+<rect x="720" y="494" width="560" height="206" rx="0" class="white"/>
+<text x="1000" y="550" text-anchor="middle" class="title">infrastructure</text>
+<text x="1000" y="610" text-anchor="middle">SmtpMailSender</text>
+<text x="1000" y="652" text-anchor="middle">ReservationRepository</text>
+<path d="M560 177 L716 177" marker-end="url(#open)" class="line dashed"/>
+<path d="M1280 177 L1436 177" marker-end="url(#open)" class="line dashed"/>
+<path d="M1280 598 L1720 598 L1720 286" marker-end="url(#open)" class="line dashed"/>
+<rect x="573" y="128" width="130" height="35" fill="#FFFFFF"/>
+<text x="638" y="154" text-anchor="middle">«import»</text>
+<rect x="1293" y="128" width="130" height="35" fill="#FFFFFF"/>
+<text x="1358" y="154" text-anchor="middle">«import»</text>
+<rect x="1650" y="432" width="139" height="38" fill="#FFFFFF"/>
+<text x="1720" y="460" text-anchor="middle">«import»</text>
+<path d="M1000 450 L1000 286" marker-end="url(#open)" class="line dashed"/>
+<rect x="930" y="354" width="139" height="38" fill="#FFFFFF"/>
+<text x="1000" y="382" text-anchor="middle">«access»</text>
+</svg>

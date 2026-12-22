@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2080" height="1190" viewBox="-40 0 2080 1190">
+<style>
+  text { font-family: 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif; font-size: 30px; fill: #14171C; }
+  .math { font-family: 'Times New Roman', Times, serif; font-size: 38px; font-style: italic; }
+  .text-red { fill: #A03F4A; }
+  .blue, .orange, .yellow { stroke: #4C566A; stroke-width: 3; }
+  .blue { fill: #B9DCE6; }
+  .orange { fill: #F0CDBF; }
+  .yellow { fill: #F5E3B8; }
+  .light { fill-opacity: 0.45; }
+  .dark { fill: #4C566A; }
+  .line { fill: none; stroke: #4C566A; stroke-width: 4; }
+  .line-blue { fill: none; stroke: #5E81AC; stroke-width: 6; }
+  .line-red { fill: none; stroke: #BF616A; stroke-width: 5; }
+  .line-gray { fill: none; stroke: #9AA3B2; stroke-width: 3; }
+  .dashed { stroke-dasharray: 14 9; }
+</style>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="26" markerHeight="26" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#4C566A"/></marker><marker id="h" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="26" markerHeight="26" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#5E81AC"/></marker><marker id="e" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="26" markerHeight="26" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#BF616A"/></marker></defs>
+<rect x="-40" y="0" width="2080" height="1190" fill="#FFFFFF"/>
+<polygon class="orange light" points="497,778 1165,117 1418,594"/>
+<ellipse class="blue" cx="850" cy="590" rx="235" ry="108"/>
+<path class="line" d="M330 590 L1290 590" marker-end="url(#a)"/>
+<path class="line" d="M850 950 L850 120" marker-end="url(#a)"/>
+<path class="line-blue dashed" d="M435 811 L1375 311" marker-end="url(#h)"/>
+<path class="line-blue dashed" d="M996 864 L681 272" marker-end="url(#h)"/>
+<path class="dark" d="M1165 117 L1175 111 L1429 588 L1418 594 z"/>
+<path class="line-red" d="M497 778 L1207 196" marker-end="url(#e)"/>
+<path class="line" d="M940 590 A90 90 0 0 0 929 548"/>
+<path class="line" d="M656 693 A180 180 0 0 0 636 664"/>
+<text x="968" y="570" class="math" text-anchor="middle">β</text>
+<text x="705" y="651" class="math" text-anchor="middle">γ</text>
+<circle class="dark" cx="1291" cy="355" r="10"/>
+<circle class="dark" cx="1207" cy="196" r="10"/>
+<circle class="dark" cx="812" cy="519" r="10"/>
+<circle class="yellow" cx="497" cy="778" r="15"/>
+<path class="line-gray dashed" d="M509 800 L706 1171"/>
+<path class="line-gray dashed" d="M998 868 L1024 917"/>
+<path class="line-gray dashed" d="M1423 602 L1500 748"/>
+<path class="line" d="M663 1091 L1017 903" marker-end="url(#a)" marker-start="url(#a)"/>
+<rect x="812" y="971" width="56" height="52" fill="#FFFFFF"/>
+<text x="840" y="1009" class="math" text-anchor="middle">R</text>
+<path class="line" d="M699 1157 L1493 735" marker-end="url(#a)" marker-start="url(#a)"/>
+<rect x="1068" y="920" width="56" height="52" fill="#FFFFFF"/>
+<text x="1096" y="958" class="math" text-anchor="middle">D</text>
+<path class="line" d="M1320 323 L1242 178" marker-end="url(#a)"/>
+<text x="1309" y="256" class="math" text-anchor="middle">u</text>
+<text x="1233" y="161" class="math" text-anchor="start">g<tspan dy="9" font-size="26">β</tspan><tspan dy="-9">(u)</tspan></text>
+<text x="1346" y="395" class="math" text-anchor="start">C (u = 0)</text>
+<text x="1416" y="516" class="" text-anchor="start">검출기</text>
+<text x="455" y="744" class="math" text-anchor="middle">S<tspan dy="9" font-size="26">β</tspan><tspan dy="-9"></tspan></text>
+<text x="485" y="864" class="text-red" text-anchor="middle">X선원</text>
+<text x="1391" y="309" class="math" text-anchor="start">s<tspan dy="9" font-size="26">β</tspan><tspan dy="-9"></tspan></text>
+<text x="665" y="253" class="math" text-anchor="middle">t<tspan dy="9" font-size="26">β</tspan><tspan dy="-9"></tspan></text>
+<text x="980" y="652" class="math" text-anchor="middle">f(x, y)</text>
+<text x="1310" y="602" class="math" text-anchor="start">x</text>
+<text x="814" y="140" class="math" text-anchor="middle">y</text>
+<path class="line-gray" d="M812 519 L712 424"/>
+<text x="704" y="417" class="math" text-anchor="end">P(x, y)</text>
+</svg>

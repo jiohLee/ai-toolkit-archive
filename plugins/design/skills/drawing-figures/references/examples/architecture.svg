@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2080" height="640" viewBox="-40 0 2080 640">
+<style>
+  text { font-family: 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif; font-size: 30px; fill: #14171C; }
+  .title { font-size: 34px; font-weight: 700; }
+  .bold { font-weight: 700; }
+  .code { font-family: Menlo, Consolas, monospace; }
+  .blue, .purple, .yellow, .gray { stroke: #4C566A; stroke-width: 3; }
+  .blue { fill: #B9DCE6; }
+  .gray { fill: #ECEFF4; }
+  .yellow { fill: #F5E3B8; }
+  .purple { fill: #DDCDE0; }
+  .line { fill: none; stroke: #4C566A; stroke-width: 4; }
+  .dashed { stroke-dasharray: 14 9; }
+</style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4C566A"/></marker>
+  </defs>
+<rect x="-40" y="0" width="2080" height="640" fill="#FFFFFF"/>
+  <rect x="710" y="30" width="1290" height="340" rx="14" class="line dashed"/>
+  <text x="735" y="72" class="bold">서버</text>
+  <text x="1975" y="72" text-anchor="end">OS 패키지, 런타임, 의존성을 꾸준히 패치</text>
+  <rect x="0" y="140" width="260" height="190" rx="10" class="gray"/>
+  <text x="130" y="245" text-anchor="middle" class="title">인터넷</text>
+  <rect x="360" y="140" width="280" height="190" rx="10" class="yellow"/>
+  <text x="500" y="220" text-anchor="middle" class="title">방화벽</text>
+  <text x="500" y="265" text-anchor="middle">443 포트만 허용</text>
+  <rect x="740" y="140" width="340" height="190" rx="10" class="blue"/>
+  <text x="910" y="200" text-anchor="middle" class="title">리버스 프록시</text>
+  <text x="910" y="247" text-anchor="middle">TLS 종료</text>
+  <text x="910" y="285" text-anchor="middle">레이트 리밋</text>
+  <rect x="1180" y="140" width="340" height="190" rx="10" class="blue"/>
+  <text x="1350" y="200" text-anchor="middle" class="title">애플리케이션</text>
+  <text x="1350" y="247" text-anchor="middle">일반 사용자로 실행</text>
+  <text x="1350" y="287" text-anchor="middle" class="code">127.0.0.1:3000</text>
+  <rect x="1620" y="140" width="350" height="190" rx="10" class="purple"/>
+  <text x="1795" y="220" text-anchor="middle" class="title">데이터베이스</text>
+  <text x="1795" y="265" text-anchor="middle">외부에 열지 않음</text>
+  <line x1="260" y1="235" x2="352" y2="235" class="line" marker-end="url(#a)"/>
+  <line x1="640" y1="235" x2="732" y2="235" class="line" marker-end="url(#a)"/>
+  <line x1="1080" y1="235" x2="1172" y2="235" class="line" marker-end="url(#a)"/>
+  <line x1="1520" y1="235" x2="1612" y2="235" class="line" marker-end="url(#a)"/>
+  <rect x="740" y="450" width="440" height="160" rx="10" class="gray"/>
+  <text x="960" y="520" text-anchor="middle" class="title">로그 수집과 알림</text>
+  <text x="960" y="565" text-anchor="middle">비밀값은 기록하지 않음</text>
+  <line x1="850" y1="330" x2="850" y2="442" class="line" marker-end="url(#a)"/>
+  <polyline points="1240,330 1240,400 1100,400 1100,442" class="line" marker-end="url(#a)"/>
+  <rect x="1280" y="450" width="300" height="160" rx="10" class="yellow"/>
+  <text x="1430" y="520" text-anchor="middle" class="title">비밀값</text>
+  <text x="1430" y="565" text-anchor="middle">저장소</text>
+  <line x1="1430" y1="450" x2="1430" y2="338" class="line" marker-end="url(#a)"/>
+  <rect x="1680" y="450" width="290" height="160" rx="10" class="purple"/>
+  <text x="1825" y="520" text-anchor="middle" class="title">백업</text>
+  <text x="1825" y="565" text-anchor="middle">오프라인, 암호화</text>
+  <line x1="1795" y1="330" x2="1795" y2="442" class="line" marker-end="url(#a)"/>
+</svg>

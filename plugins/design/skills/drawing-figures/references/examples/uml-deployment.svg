@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2080" height="990" viewBox="-40 0 2080 990">
+<style>
+  text { font-family: 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif; font-size: 30px; fill: #14171C; }
+  .title { font-size: 34px; font-weight: 700; }
+  .gray, .white { stroke: #4C566A; stroke-width: 3; }
+  .gray { fill: #ECEFF4; }
+  .white { fill: #FFFFFF; }
+  .blue-pale { fill: #E1EFF4; stroke: #5E81AC; stroke-width: 5; }
+  .line { fill: none; stroke: #4C566A; stroke-width: 4; }
+</style>
+<defs>
+<marker id="open" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#4C566A" stroke-width="1.6"/></marker>
+</defs>
+<rect x="-40" y="0" width="2080" height="990" fill="#FFFFFF"/>
+<path d="M5 330 L35 300 L475 300 L445 330 z" class="gray"/>
+<path d="M445 330 L475 300 L475 560 L445 590 z" class="gray"/>
+<rect x="5" y="330" width="440" height="260" rx="0" class="white"/>
+<text x="29" y="374" text-anchor="start">«device»</text>
+<text x="29" y="416" text-anchor="start" class="title">사용자 PC</text>
+<rect x="35" y="450" width="380" height="100" rx="0" class="blue-pale"/>
+<text x="225" y="490" text-anchor="middle">«artifact»</text>
+<text x="225" y="530" text-anchor="middle">예약 웹 화면 번들</text>
+<path d="M705 60 L735 30 L1215 30 L1185 60 z" class="gray"/>
+<path d="M1185 60 L1215 30 L1215 270 L1185 300 z" class="gray"/>
+<rect x="705" y="60" width="480" height="240" rx="0" class="white"/>
+<text x="729" y="104" text-anchor="start">«device»</text>
+<text x="729" y="146" text-anchor="start" class="title">API 서버 1</text>
+<rect x="735" y="170" width="420" height="100" rx="0" class="blue-pale"/>
+<text x="945" y="210" text-anchor="middle">«artifact»</text>
+<text x="945" y="250" text-anchor="middle">예약 API 서버</text>
+<path d="M705 390 L735 360 L1215 360 L1185 390 z" class="gray"/>
+<path d="M1185 390 L1215 360 L1215 600 L1185 630 z" class="gray"/>
+<rect x="705" y="390" width="480" height="240" rx="0" class="white"/>
+<text x="729" y="434" text-anchor="start">«device»</text>
+<text x="729" y="476" text-anchor="start" class="title">API 서버 2</text>
+<rect x="735" y="500" width="420" height="100" rx="0" class="blue-pale"/>
+<text x="945" y="540" text-anchor="middle">«artifact»</text>
+<text x="945" y="580" text-anchor="middle">예약 API 서버</text>
+<path d="M705 720 L735 690 L1215 690 L1185 720 z" class="gray"/>
+<path d="M1185 720 L1215 690 L1215 930 L1185 960 z" class="gray"/>
+<rect x="705" y="720" width="480" height="240" rx="0" class="white"/>
+<text x="729" y="764" text-anchor="start">«device»</text>
+<text x="729" y="806" text-anchor="start" class="title">작업 서버</text>
+<rect x="735" y="830" width="420" height="100" rx="0" class="blue-pale"/>
+<text x="945" y="870" text-anchor="middle">«artifact»</text>
+<text x="945" y="910" text-anchor="middle">연계 작업자</text>
+<path d="M1445 300 L1475 270 L1995 270 L1965 300 z" class="gray"/>
+<path d="M1965 300 L1995 270 L1995 700 L1965 730 z" class="gray"/>
+<rect x="1445" y="300" width="520" height="430" rx="0" class="white"/>
+<text x="1469" y="344" text-anchor="start">«device»</text>
+<text x="1469" y="386" text-anchor="start" class="title">DB 서버</text>
+<path d="M1475 450 L1505 420 L1935 420 L1905 450 z" class="gray"/>
+<path d="M1905 450 L1935 420 L1935 670 L1905 700 z" class="gray"/>
+<rect x="1475" y="450" width="430" height="250" rx="0" class="white"/>
+<text x="1499" y="494" text-anchor="start">«executionEnvironment»</text>
+<text x="1499" y="536" text-anchor="start" class="title">PostgreSQL</text>
+<rect x="1495" y="570" width="390" height="100" rx="0" class="blue-pale"/>
+<text x="1690" y="610" text-anchor="middle">«artifact»</text>
+<text x="1690" y="650" text-anchor="middle">예약 DB 스키마</text>
+<path d="M475 410 L705 200" class="line"/>
+<text x="545" y="285" text-anchor="middle">HTTPS</text>
+<path d="M475 500 L705 520" class="line"/>
+<text x="575" y="490" text-anchor="middle">HTTPS</text>
+<path d="M1215 180 L1445 380" class="line"/>
+<text x="1370" y="262" text-anchor="middle">SQL</text>
+<path d="M1215 510 L1445 510" class="line"/>
+<text x="1330" y="495" text-anchor="middle">SQL</text>
+<path d="M1215 820 L1445 640" class="line"/>
+<text x="1370" y="790" text-anchor="middle">SQL</text>
+</svg>

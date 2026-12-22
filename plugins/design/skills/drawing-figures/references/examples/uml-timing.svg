@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2080" height="814" viewBox="-40 0 2080 814">
+<style>
+  text { font-family: 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif; font-size: 30px; fill: #14171C; }
+  .bold { font-weight: 700; }
+  .white { stroke: #4C566A; stroke-width: 3; }
+  .white { fill: #FFFFFF; }
+  .blue-pale { fill: #E1EFF4; stroke: #5E81AC; stroke-width: 5; }
+  .line { fill: none; stroke: #4C566A; stroke-width: 4; }
+  .line-blue { fill: none; stroke: #5E81AC; stroke-width: 6; }
+  .line-gray { fill: none; stroke: #9AA3B2; stroke-width: 3; }
+</style><defs>
+<marker id="open" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#4C566A" stroke-width="1.6"/></marker>
+<marker id="solid" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L12,6 L0,12 z" fill="#4C566A"/></marker></defs>
+<rect x="-40" y="0" width="2080" height="814" fill="#FFFFFF"/>
+<rect x="0" y="31" width="2000" height="300" rx="0" class="white"/>
+<rect x="0" y="31" width="80" height="300" rx="0" class="blue-pale"/>
+<text transform="translate(52 181) rotate(-90)" text-anchor="middle" class="bold">메일 작업</text>
+<text x="410" y="111" text-anchor="end">완료</text>
+<path d="M440 101 L1960 101" class="line-gray"/>
+<text x="410" y="191" text-anchor="end">발송 중</text>
+<path d="M440 181 L1960 181" class="line-gray"/>
+<text x="410" y="271" text-anchor="end">대기</text>
+<path d="M440 261 L1960 261" class="line-gray"/>
+<path d="M440 261 L740 261 L740 181 L1040 181 L1040 261 L1490 261 L1490 181 L1640 181 L1640 101 L1960 101" class="line-blue"/>
+<rect x="0" y="381" width="2000" height="300" rx="0" class="white"/>
+<rect x="0" y="381" width="80" height="300" rx="0" class="blue-pale"/>
+<text transform="translate(52 531) rotate(-90)" text-anchor="middle" class="bold">메일 서버</text>
+<text x="410" y="461" text-anchor="end">정상</text>
+<path d="M440 451 L1960 451" class="line-gray"/>
+<text x="410" y="621" text-anchor="end">장애</text>
+<path d="M440 611 L1960 611" class="line-gray"/>
+<path d="M440 611 L1190 611 L1190 451 L1960 451" class="line-blue"/>
+<path d="M440 731 L1960 731" marker-end="url(#solid)" class="line"/>
+<path d="M440 721 L440 741" class="line"/>
+<text x="440" y="775" text-anchor="middle">0</text>
+<path d="M590 721 L590 741" class="line"/>
+<text x="590" y="775" text-anchor="middle">10</text>
+<path d="M740 721 L740 741" class="line"/>
+<text x="740" y="775" text-anchor="middle">20</text>
+<path d="M890 721 L890 741" class="line"/>
+<text x="890" y="775" text-anchor="middle">30</text>
+<path d="M1040 721 L1040 741" class="line"/>
+<text x="1040" y="775" text-anchor="middle">40</text>
+<path d="M1190 721 L1190 741" class="line"/>
+<text x="1190" y="775" text-anchor="middle">50</text>
+<path d="M1340 721 L1340 741" class="line"/>
+<text x="1340" y="775" text-anchor="middle">60</text>
+<path d="M1490 721 L1490 741" class="line"/>
+<text x="1490" y="775" text-anchor="middle">70</text>
+<path d="M1640 721 L1640 741" class="line"/>
+<text x="1640" y="775" text-anchor="middle">80</text>
+<path d="M1790 721 L1790 741" class="line"/>
+<text x="1790" y="775" text-anchor="middle">90</text>
+<text x="1990" y="775" text-anchor="middle">초</text>
+<path d="M1040 291 L1490 291" marker-end="url(#open)" class="line"/>
+<rect x="1136" y="277" width="257" height="35" fill="#FFFFFF"/>
+<text x="1265" y="303" text-anchor="middle">{재시도 간격 30초}</text>
+</svg>

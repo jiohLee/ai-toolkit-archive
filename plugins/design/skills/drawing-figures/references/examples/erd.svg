@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2080" height="808" viewBox="-40 0 2080 808">
+<style>
+  text { font-family: 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif; font-size: 30px; fill: #14171C; }
+  .title { font-size: 34px; font-weight: 700; }
+  .bold { font-weight: 700; }
+  .code { font-family: Menlo, Consolas, monospace; }
+  .text-blue { fill: #3F6491; }
+  .blue, .white { stroke: #4C566A; stroke-width: 3; }
+  .blue { fill: #B9DCE6; }
+  .white { fill: #FFFFFF; }
+  .line { fill: none; stroke: #4C566A; stroke-width: 4; }
+</style>
+  <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4C566A"/></marker></defs>
+<rect x="-40" y="0" width="2080" height="808" fill="#FFFFFF"/>
+  <rect x="0" y="30" width="580" height="220" rx="12" class="white"/>
+  <path d="M2 94 V42 Q2 32 12 32 H568 Q578 32 578 42 V94 Z" class="blue"/>
+  <text x="290" y="75" text-anchor="middle" class="title code">room</text>
+  <text x="22" y="130" text-anchor="start" class="bold text-blue">PK</text>
+  <text x="80" y="130" text-anchor="start" class="code">id</text>
+  <text x="558" y="130" text-anchor="end" class="code">bigint</text>
+  <text x="80" y="178" text-anchor="start" class="code">name</text>
+  <text x="558" y="178" text-anchor="end" class="code">text</text>
+  <text x="80" y="226" text-anchor="start" class="code">capacity</text>
+  <text x="558" y="226" text-anchor="end" class="code">integer</text>
+  <rect x="710" y="30" width="580" height="412" rx="12" class="white"/>
+  <path d="M712 94 V42 Q712 32 722 32 H1278 Q1288 32 1288 42 V94 Z" class="blue"/>
+  <text x="1000" y="75" text-anchor="middle" class="title code">reservation</text>
+  <text x="732" y="130" text-anchor="start" class="bold text-blue">PK</text>
+  <text x="790" y="130" text-anchor="start" class="code">id</text>
+  <text x="1268" y="130" text-anchor="end" class="code">bigint</text>
+  <text x="732" y="178" text-anchor="start" class="bold text-blue">FK</text>
+  <text x="790" y="178" text-anchor="start" class="code">room_id</text>
+  <text x="1268" y="178" text-anchor="end" class="code">bigint</text>
+  <text x="790" y="226" text-anchor="start" class="code">reserver_id</text>
+  <text x="1268" y="226" text-anchor="end" class="code">text</text>
+  <text x="790" y="274" text-anchor="start" class="code">start_at</text>
+  <text x="1268" y="274" text-anchor="end" class="code">timestamptz</text>
+  <text x="790" y="322" text-anchor="start" class="code">end_at</text>
+  <text x="1268" y="322" text-anchor="end" class="code">timestamptz</text>
+  <text x="790" y="370" text-anchor="start" class="code">status</text>
+  <text x="1268" y="370" text-anchor="end" class="code">text</text>
+  <text x="790" y="418" text-anchor="start" class="code">created_at</text>
+  <text x="1268" y="418" text-anchor="end" class="code">timestamptz</text>
+  <rect x="1420" y="30" width="580" height="364" rx="12" class="white"/>
+  <path d="M1422 94 V42 Q1422 32 1432 32 H1988 Q1998 32 1998 42 V94 Z" class="blue"/>
+  <text x="1710" y="75" text-anchor="middle" class="title code">outbox_job</text>
+  <text x="1442" y="130" text-anchor="start" class="bold text-blue">PK</text>
+  <text x="1500" y="130" text-anchor="start" class="code">id</text>
+  <text x="1978" y="130" text-anchor="end" class="code">bigint</text>
+  <text x="1442" y="178" text-anchor="start" class="bold text-blue">FK</text>
+  <text x="1500" y="178" text-anchor="start" class="code">reservation_id</text>
+  <text x="1978" y="178" text-anchor="end" class="code">bigint</text>
+  <text x="1500" y="226" text-anchor="start" class="code">type</text>
+  <text x="1978" y="226" text-anchor="end" class="code">text</text>
+  <text x="1500" y="274" text-anchor="start" class="code">status</text>
+  <text x="1978" y="274" text-anchor="end" class="code">text</text>
+  <text x="1500" y="322" text-anchor="start" class="code">retry_count</text>
+  <text x="1978" y="322" text-anchor="end" class="code">integer</text>
+  <text x="1500" y="370" text-anchor="start" class="code">created_at</text>
+  <text x="1978" y="370" text-anchor="end" class="code">timestamptz</text>
+  <rect x="0" y="510" width="580" height="268" rx="12" class="white"/>
+  <path d="M2 574 V522 Q2 512 12 512 H568 Q578 512 578 522 V574 Z" class="blue"/>
+  <text x="290" y="555" text-anchor="middle" class="title code">maintenance</text>
+  <text x="22" y="610" text-anchor="start" class="bold text-blue">PK</text>
+  <text x="80" y="610" text-anchor="start" class="code">id</text>
+  <text x="558" y="610" text-anchor="end" class="code">bigint</text>
+  <text x="22" y="658" text-anchor="start" class="bold text-blue">FK</text>
+  <text x="80" y="658" text-anchor="start" class="code">room_id</text>
+  <text x="558" y="658" text-anchor="end" class="code">bigint</text>
+  <text x="80" y="706" text-anchor="start" class="code">start_at</text>
+  <text x="558" y="706" text-anchor="end" class="code">timestamptz</text>
+  <text x="80" y="754" text-anchor="start" class="code">end_at</text>
+  <text x="558" y="754" text-anchor="end" class="code">timestamptz</text>
+  <path d="M580 120 H645 V168 H710" class="line"/>
+  <text x="598" y="106" text-anchor="start" class="title text-blue">1</text>
+  <text x="692" y="154" text-anchor="end" class="title text-blue">N</text>
+  <path d="M1290 120 H1355 V168 H1420" class="line"/>
+  <text x="1308" y="106" text-anchor="start" class="title text-blue">1</text>
+  <text x="1402" y="154" text-anchor="end" class="title text-blue">N</text>
+  <path d="M290 250 V510" class="line"/>
+  <text x="310" y="295" text-anchor="start" class="title text-blue">1</text>
+  <text x="310" y="495" text-anchor="start" class="title text-blue">N</text>
+</svg>
