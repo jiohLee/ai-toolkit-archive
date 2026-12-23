@@ -11,11 +11,11 @@
   .dark { fill: #4C566A; }
   .line { fill: none; stroke: #4C566A; stroke-width: 4; }
   .line-blue { fill: none; stroke: #5E81AC; stroke-width: 6; }
-  .line-red { fill: none; stroke: #BF616A; stroke-width: 5; }
+  .line-red { fill: none; stroke: #BF616A; stroke-width: 6; }
   .line-gray { fill: none; stroke: #9AA3B2; stroke-width: 3; }
   .dashed { stroke-dasharray: 14 9; }
 </style>
-<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="26" markerHeight="26" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#4C566A"/></marker><marker id="h" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="26" markerHeight="26" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#5E81AC"/></marker><marker id="e" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="26" markerHeight="26" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#BF616A"/></marker></defs>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="28" markerHeight="28" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4C566A"/></marker><marker id="h" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="28" markerHeight="28" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5E81AC"/></marker><marker id="e" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="28" markerHeight="28" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#BF616A"/></marker></defs>
 <rect x="-40" y="0" width="2080" height="1190" fill="#FFFFFF"/>
 <polygon class="orange light" points="497,778 1165,117 1418,594"/>
 <ellipse class="blue" cx="850" cy="590" rx="235" ry="108"/>
@@ -44,13 +44,13 @@
 <text x="1096" y="958" class="math" text-anchor="middle">D</text>
 <path class="line" d="M1320 323 L1242 178" marker-end="url(#a)"/>
 <text x="1309" y="256" class="math" text-anchor="middle">u</text>
-<text x="1233" y="161" class="math" text-anchor="start">g<tspan dy="9" font-size="26">β</tspan><tspan dy="-9">(u)</tspan></text>
+<text x="1233" y="161" class="math" text-anchor="start">g<tspan dy="9" font-size="30">β</tspan><tspan dy="-9">(u)</tspan></text>
 <text x="1346" y="395" class="math" text-anchor="start">C (u = 0)</text>
 <text x="1416" y="516" class="" text-anchor="start">검출기</text>
-<text x="455" y="744" class="math" text-anchor="middle">S<tspan dy="9" font-size="26">β</tspan><tspan dy="-9"></tspan></text>
+<text x="455" y="744" class="math" text-anchor="middle">S<tspan dy="9" font-size="30">β</tspan><tspan dy="-9"></tspan></text>
 <text x="485" y="864" class="text-red" text-anchor="middle">X선원</text>
-<text x="1391" y="309" class="math" text-anchor="start">s<tspan dy="9" font-size="26">β</tspan><tspan dy="-9"></tspan></text>
-<text x="665" y="253" class="math" text-anchor="middle">t<tspan dy="9" font-size="26">β</tspan><tspan dy="-9"></tspan></text>
+<text x="1391" y="309" class="math" text-anchor="start">s<tspan dy="9" font-size="30">β</tspan><tspan dy="-9"></tspan></text>
+<text x="665" y="253" class="math" text-anchor="middle">t<tspan dy="9" font-size="30">β</tspan><tspan dy="-9"></tspan></text>
 <text x="980" y="652" class="math" text-anchor="middle">f(x, y)</text>
 <text x="1310" y="602" class="math" text-anchor="start">x</text>
 <text x="814" y="140" class="math" text-anchor="middle">y</text>

@@ -9,11 +9,11 @@
   .light { fill-opacity: 0.45; }
   .line { fill: none; stroke: #4C566A; stroke-width: 4; }
   .line-blue { fill: none; stroke: #5E81AC; stroke-width: 6; }
-  .line-red { fill: none; stroke: #BF616A; stroke-width: 5; }
+  .line-red { fill: none; stroke: #BF616A; stroke-width: 6; }
   .line-gray { fill: none; stroke: #9AA3B2; stroke-width: 3; }
   .dashed { stroke-dasharray: 14 9; }
 </style>
-<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="26" markerHeight="26" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#4C566A"/></marker><marker id="h" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="26" markerHeight="26" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#5E81AC"/></marker><marker id="e" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="26" markerHeight="26" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#BF616A"/></marker></defs>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="28" markerHeight="28" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4C566A"/></marker><marker id="h" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="28" markerHeight="28" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5E81AC"/></marker><marker id="e" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="28" markerHeight="28" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#BF616A"/></marker></defs>
 <rect x="-40" y="0" width="2080" height="870" fill="#FFFFFF"/>
 <path class="blue light" d="M400 770 L400 481 L406 476 L411 471 L417 466 L422 461 L428 457 L434 452 L439 448 L445 444 L451 440 L456 436 L462 432 L468 428 L473 424 L479 421 L484 417 L490 414 L496 411 L501 408 L507 405 L512 402 L518 399 L524 396 L529 394 L535 391 L541 389 L546 387 L552 385 L558 383 L563 381 L569 379 L574 377 L580 375 L586 374 L591 372 L597 371 L602 369 L608 368 L614 367 L619 366 L625 365 L631 364 L636 363 L642 363 L648 362 L653 361 L659 361 L664 360 L670 360 L676 360 L681 360 L687 359 L692 359 L698 359 L704 359 L709 360 L715 360 L721 360 L726 360 L732 361 L738 361 L743 362 L749 362 L754 363 L760 363 L766 364 L771 365 L777 366 L782 366 L788 367 L794 368 L799 369 L805 370 L811 371 L816 373 L822 374 L828 375 L833 376 L839 377 L844 379 L850 380 L850 770 z"/>
 <path class="line" d="M140 770 L1900 770" marker-end="url(#a)"/>

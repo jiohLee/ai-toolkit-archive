@@ -10,10 +10,10 @@
   .line { fill: none; stroke: #4C566A; stroke-width: 4; }
 </style>
   <defs>
-    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4C566A"/></marker>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4C566A"/></marker>
   </defs>
 <rect x="-40" y="0" width="2080" height="1060" fill="#FFFFFF"/>
-  <rect x="110" y="30" width="1890" height="120" rx="14" class="gray"/>
+  <rect x="110" y="30" width="1890" height="120" rx="10" class="gray"/>
   <text x="1055" y="102" text-anchor="middle" class="title">사용자 코드 (JavaScript)</text>
   <rect x="110" y="230" width="1890" height="140" rx="10" class="blue"/>
   <text x="1055" y="290.7" text-anchor="middle" class="title">코어 모듈</text>
@@ -30,7 +30,7 @@
   <rect x="1414.1" y="670" width="585.9" height="160" rx="10" class="orange"/>
   <text x="1707" y="738.7" text-anchor="middle" class="title">기타 C/C++ 라이브러리</text>
   <text x="1707" y="785.8" text-anchor="middle">OpenSSL, zlib, llhttp 등</text>
-  <rect x="110" y="910" width="1890" height="120" rx="14" class="gray"/>
+  <rect x="110" y="910" width="1890" height="120" rx="10" class="gray"/>
   <text x="1055" y="982" text-anchor="middle" class="title">운영체제 (파일 시스템, 네트워크, 스레드)</text>
   <line x1="1055" y1="150" x2="1055" y2="222" class="line" marker-end="url(#a)"/>
   <line x1="1055" y1="370" x2="1055" y2="442" class="line" marker-end="url(#a)"/>

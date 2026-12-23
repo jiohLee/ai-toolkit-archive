@@ -10,7 +10,7 @@
   .line { fill: none; stroke: #4C566A; stroke-width: 4; }
 </style><defs>
 <marker id="open" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#4C566A" stroke-width="1.6"/></marker>
-<marker id="solid" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L12,6 L0,12 z" fill="#4C566A"/></marker></defs>
+<marker id="solid" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L12,6 L0,12 z" fill="#4C566A"/></marker></defs>
 <rect x="-40" y="0" width="2080" height="956" fill="#FFFFFF"/>
 <circle cx="540" cy="50" r="20" class="dark"/>
 <path d="M540 70 L540 116" marker-end="url(#open)" class="line"/>

@@ -17,13 +17,13 @@
 </defs>
 <rect x="-40" y="0" width="2080" height="561" fill="#FFFFFF"/>
 <circle cx="152" cy="260" r="24" class="dark"/>
-<rect x="452" y="200" width="360" height="120" rx="34" class="blue-pale"/>
+<rect x="452" y="200" width="360" height="120" rx="30" class="blue-pale"/>
 <text x="632" y="272" text-anchor="middle" class="title">대기</text>
 <path d="M176 260 L452 260" marker-end="url(#open)" class="line"/>
 <text x="202" y="230" text-anchor="start">초기 의사 상태</text>
-<rect x="1512" y="30" width="360" height="120" rx="34" class="green"/>
+<rect x="1512" y="30" width="360" height="120" rx="30" class="green"/>
 <text x="1692" y="102" text-anchor="middle" class="title">완료</text>
-<rect x="1512" y="380" width="360" height="120" rx="34" class="red"/>
+<rect x="1512" y="380" width="360" height="120" rx="30" class="red"/>
 <text x="1692" y="452" text-anchor="middle" class="title">실패</text>
 <path d="M812 230 L1512 90" marker-end="url(#open)" class="line"/>
 <rect x="1082" y="93" width="139" height="38" fill="#FFFFFF"/>

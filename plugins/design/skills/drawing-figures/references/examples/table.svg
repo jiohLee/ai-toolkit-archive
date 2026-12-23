@@ -12,7 +12,7 @@
   .dashed { stroke-dasharray: 14 9; }
 </style>
   <defs>
-    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4C566A"/></marker>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4C566A"/></marker>
   </defs>
 <rect x="-40" y="0" width="2080" height="980" fill="#FFFFFF"/>
   <text x="0" y="61" text-anchor="start" class="title">orders와 order_items를 바로 조인</text>
@@ -23,26 +23,26 @@
   <text x="182" y="233.9" text-anchor="end" class="code">1</text>
   <rect x="0" y="253" width="200" height="56" class="white"/>
   <text x="182" y="289.9" text-anchor="end" class="code">2</text>
-  <text x="900" y="123" text-anchor="middle">order_items</text>
-  <rect x="650" y="141" width="200" height="56" class="gray"/>
-  <text x="750" y="179" text-anchor="middle" class="title">order_id</text>
-  <rect x="850" y="141" width="350" height="56" class="gray"/>
-  <text x="1025" y="179" text-anchor="middle" class="title">quantity × unit_price</text>
-  <rect x="650" y="197" width="200" height="56" class="white"/>
-  <text x="832" y="233.9" text-anchor="end" class="code">1</text>
-  <rect x="850" y="197" width="350" height="56" class="white"/>
+  <text x="895" y="123" text-anchor="middle">order_items</text>
+  <rect x="590" y="141" width="200" height="56" class="gray"/>
+  <text x="690" y="179" text-anchor="middle" class="title">order_id</text>
+  <rect x="790" y="141" width="410" height="56" class="gray"/>
+  <text x="995" y="179" text-anchor="middle" class="title">quantity × unit_price</text>
+  <rect x="590" y="197" width="200" height="56" class="white"/>
+  <text x="772" y="233.9" text-anchor="end" class="code">1</text>
+  <rect x="790" y="197" width="410" height="56" class="white"/>
   <text x="1182" y="233.9" text-anchor="end" class="code">1 × 49.00</text>
-  <rect x="650" y="253" width="200" height="56" class="white"/>
-  <text x="832" y="289.9" text-anchor="end" class="code">1</text>
-  <rect x="850" y="253" width="350" height="56" class="white"/>
+  <rect x="590" y="253" width="200" height="56" class="white"/>
+  <text x="772" y="289.9" text-anchor="end" class="code">1</text>
+  <rect x="790" y="253" width="410" height="56" class="white"/>
   <text x="1182" y="289.9" text-anchor="end" class="code">2 × 19.50</text>
-  <rect x="650" y="309" width="200" height="56" class="white"/>
-  <text x="832" y="345.9" text-anchor="end" class="code">2</text>
-  <rect x="850" y="309" width="350" height="56" class="white"/>
+  <rect x="590" y="309" width="200" height="56" class="white"/>
+  <text x="772" y="345.9" text-anchor="end" class="code">2</text>
+  <rect x="790" y="309" width="410" height="56" class="white"/>
   <text x="1182" y="345.9" text-anchor="end" class="code">1 × 299.00</text>
-  <line x1="208" y1="225" x2="642" y2="225" class="line"/>
-  <line x1="208" y1="225" x2="642" y2="281" class="line"/>
-  <line x1="208" y1="281" x2="642" y2="337" class="line"/>
+  <line x1="208" y1="225" x2="582" y2="225" class="line"/>
+  <line x1="208" y1="225" x2="582" y2="281" class="line"/>
+  <line x1="208" y1="281" x2="582" y2="337" class="line"/>
   <text x="1345" y="233" text-anchor="middle">조인</text>
   <line x1="1220" y1="253" x2="1470" y2="253" class="line" marker-end="url(#a)"/>
   <text x="1750" y="123" text-anchor="middle">조인 결과</text>
@@ -73,21 +73,21 @@
   <text x="182" y="773.9" text-anchor="end" class="code">1</text>
   <rect x="0" y="793" width="200" height="56" class="white"/>
   <text x="182" y="829.9" text-anchor="end" class="code">2</text>
-  <text x="900" y="663" text-anchor="middle">t</text>
-  <rect x="650" y="681" width="200" height="56" class="gray"/>
-  <text x="750" y="719" text-anchor="middle" class="title">order_id</text>
-  <rect x="850" y="681" width="350" height="56" class="gray"/>
-  <text x="1025" y="719" text-anchor="middle" class="title">total</text>
-  <rect x="650" y="737" width="200" height="56" class="white"/>
-  <text x="832" y="773.9" text-anchor="end" class="code">1</text>
-  <rect x="850" y="737" width="350" height="56" class="white"/>
+  <text x="895" y="663" text-anchor="middle">t</text>
+  <rect x="590" y="681" width="200" height="56" class="gray"/>
+  <text x="690" y="719" text-anchor="middle" class="title">order_id</text>
+  <rect x="790" y="681" width="410" height="56" class="gray"/>
+  <text x="995" y="719" text-anchor="middle" class="title">total</text>
+  <rect x="590" y="737" width="200" height="56" class="white"/>
+  <text x="772" y="773.9" text-anchor="end" class="code">1</text>
+  <rect x="790" y="737" width="410" height="56" class="white"/>
   <text x="1182" y="773.9" text-anchor="end" class="code">88.00</text>
-  <rect x="650" y="793" width="200" height="56" class="white"/>
-  <text x="832" y="829.9" text-anchor="end" class="code">2</text>
-  <rect x="850" y="793" width="350" height="56" class="white"/>
+  <rect x="590" y="793" width="200" height="56" class="white"/>
+  <text x="772" y="829.9" text-anchor="end" class="code">2</text>
+  <rect x="790" y="793" width="410" height="56" class="white"/>
   <text x="1182" y="829.9" text-anchor="end" class="code">299.00</text>
-  <line x1="208" y1="765" x2="642" y2="765" class="line"/>
-  <line x1="208" y1="821" x2="642" y2="821" class="line"/>
+  <line x1="208" y1="765" x2="582" y2="765" class="line"/>
+  <line x1="208" y1="821" x2="582" y2="821" class="line"/>
   <text x="1345" y="773" text-anchor="middle">조인</text>
   <line x1="1220" y1="793" x2="1470" y2="793" class="line" marker-end="url(#a)"/>
   <text x="1750" y="663" text-anchor="middle">조인 결과</text>

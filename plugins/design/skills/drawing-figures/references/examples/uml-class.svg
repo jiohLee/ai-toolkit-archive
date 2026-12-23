@@ -13,9 +13,9 @@
 </defs>
 <rect x="-40" y="0" width="2080" height="816" fill="#FFFFFF"/>
 <rect x="0" y="30" width="560" height="84" class="blue-pale"/>
-<rect x="0" y="30" width="560" height="352" class="line" style="stroke:#5E81AC"/>
-<path d="M0 114 L560 114" class="line" style="stroke:#5E81AC"/>
-<path d="M0 314 L560 314" class="line" style="stroke:#5E81AC"/>
+<rect x="0" y="30" width="560" height="352" class="line" style="stroke:#5E81AC;stroke-width:5"/>
+<path d="M0 114 L560 114" class="line" style="stroke:#5E81AC;stroke-width:5"/>
+<path d="M0 314 L560 314" class="line" style="stroke:#5E81AC;stroke-width:5"/>
 <text x="280" y="85" text-anchor="middle" class="title">Reservation</text>
 <text x="28" y="160" text-anchor="start">- roomId: string</text>
 <text x="28" y="204" text-anchor="start">- reserverId: string</text>
@@ -23,9 +23,9 @@
 <text x="28" y="292" text-anchor="start">- endAt: Date</text>
 <text x="28" y="360" text-anchor="start">+ cancel(userId: string): void</text>
 <rect x="720" y="30" width="560" height="84" class="blue-pale"/>
-<rect x="720" y="30" width="560" height="352" class="line" style="stroke:#5E81AC"/>
-<path d="M720 114 L1280 114" class="line" style="stroke:#5E81AC"/>
-<path d="M720 270 L1280 270" class="line" style="stroke:#5E81AC"/>
+<rect x="720" y="30" width="560" height="352" class="line" style="stroke:#5E81AC;stroke-width:5"/>
+<path d="M720 114 L1280 114" class="line" style="stroke:#5E81AC;stroke-width:5"/>
+<path d="M720 270 L1280 270" class="line" style="stroke:#5E81AC;stroke-width:5"/>
 <text x="1000" y="85" text-anchor="middle" class="title">OutboxJob</text>
 <text x="748" y="160" text-anchor="start">- type: JobType</text>
 <text x="748" y="204" text-anchor="start">- status: JobStatus</text>
@@ -33,30 +33,30 @@
 <text x="748" y="316" text-anchor="start">+ markDone(): void</text>
 <text x="748" y="360" text-anchor="start">+ markFailed(): void</text>
 <rect x="1440" y="30" width="560" height="120" class="blue-pale"/>
-<rect x="1440" y="30" width="560" height="188" class="line" style="stroke:#5E81AC"/>
-<path d="M1440 150 L2000 150" class="line" style="stroke:#5E81AC"/>
+<rect x="1440" y="30" width="560" height="188" class="line" style="stroke:#5E81AC;stroke-width:5"/>
+<path d="M1440 150 L2000 150" class="line" style="stroke:#5E81AC;stroke-width:5"/>
 <text x="1720" y="78" text-anchor="middle">«interface»</text>
 <text x="1720" y="126" text-anchor="middle" class="title">MailSender</text>
 <text x="1468" y="196" text-anchor="start">+ send(to: string, body: string)</text>
 <rect x="0" y="510" width="560" height="120" class="blue-pale"/>
-<rect x="0" y="510" width="560" height="276" class="line" style="stroke:#5E81AC"/>
-<path d="M0 630 L560 630" class="line" style="stroke:#5E81AC"/>
+<rect x="0" y="510" width="560" height="276" class="line" style="stroke:#5E81AC;stroke-width:5"/>
+<path d="M0 630 L560 630" class="line" style="stroke:#5E81AC;stroke-width:5"/>
 <text x="280" y="558" text-anchor="middle">«enumeration»</text>
 <text x="280" y="606" text-anchor="middle" class="title">JobStatus</text>
 <text x="28" y="676" text-anchor="start">WAITING</text>
 <text x="28" y="720" text-anchor="start">DONE</text>
 <text x="28" y="764" text-anchor="start">FAILED</text>
 <rect x="720" y="510" width="560" height="84" class="blue-pale"/>
-<rect x="720" y="510" width="560" height="220" class="line" style="stroke:#5E81AC"/>
-<path d="M720 594 L1280 594" class="line" style="stroke:#5E81AC"/>
-<path d="M720 662 L1280 662" class="line" style="stroke:#5E81AC"/>
+<rect x="720" y="510" width="560" height="220" class="line" style="stroke:#5E81AC;stroke-width:5"/>
+<path d="M720 594 L1280 594" class="line" style="stroke:#5E81AC;stroke-width:5"/>
+<path d="M720 662 L1280 662" class="line" style="stroke:#5E81AC;stroke-width:5"/>
 <text x="1000" y="565" text-anchor="middle" class="title">NotificationSender</text>
 <text x="748" y="640" text-anchor="start">- maxRetry: number = 3</text>
 <text x="748" y="708" text-anchor="start">+ sendPending(): void</text>
 <rect x="1440" y="510" width="560" height="84" class="blue-pale"/>
-<rect x="1440" y="510" width="560" height="220" class="line" style="stroke:#5E81AC"/>
-<path d="M1440 594 L2000 594" class="line" style="stroke:#5E81AC"/>
-<path d="M1440 662 L2000 662" class="line" style="stroke:#5E81AC"/>
+<rect x="1440" y="510" width="560" height="220" class="line" style="stroke:#5E81AC;stroke-width:5"/>
+<path d="M1440 594 L2000 594" class="line" style="stroke:#5E81AC;stroke-width:5"/>
+<path d="M1440 662 L2000 662" class="line" style="stroke:#5E81AC;stroke-width:5"/>
 <text x="1720" y="565" text-anchor="middle" class="title">SmtpMailSender</text>
 <text x="1468" y="640" text-anchor="start">- host: string</text>
 <text x="1468" y="708" text-anchor="start">+ send(to: string, body: string)</text>

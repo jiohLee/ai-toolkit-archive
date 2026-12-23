@@ -18,24 +18,24 @@
     <polyline points="1505,780 1725,780 1725,830" class="line"/>
   </g>
   <g text-anchor="middle">
-    <rect x="725" y="30" width="460" height="160" rx="16" class="gray"/>
+    <rect x="725" y="30" width="460" height="160" rx="10" class="gray"/>
     <text x="955" y="120.7" class="title" text-anchor="middle">소프트웨어 요구사항</text>
-    <rect x="55" y="290" width="400" height="170" rx="16" class="gray"/>
+    <rect x="55" y="290" width="400" height="170" rx="10" class="gray"/>
     <text x="255" y="366.3" class="title" text-anchor="middle">프로젝트 요구사항</text>
     <text x="255" y="411.5" text-anchor="middle">비용, 일정, 인력</text>
-    <rect x="1005" y="290" width="400" height="170" rx="16" class="blue"/>
+    <rect x="1005" y="290" width="400" height="170" rx="10" class="blue"/>
     <text x="1205" y="366.3" class="title" text-anchor="middle">제품 요구사항</text>
     <text x="1205" y="411.5" text-anchor="middle">형태, 적합성, 기능</text>
-    <rect x="505" y="560" width="400" height="170" rx="16" class="blue"/>
+    <rect x="505" y="560" width="400" height="170" rx="10" class="blue"/>
     <text x="705" y="636.3" class="title" text-anchor="middle">기능 요구사항</text>
     <text x="705" y="681.5" text-anchor="middle">정책과 처리 과정</text>
-    <rect x="1305" y="560" width="400" height="170" rx="16" class="orange"/>
+    <rect x="1305" y="560" width="400" height="170" rx="10" class="orange"/>
     <text x="1505" y="636.3" class="title" text-anchor="middle">비기능 요구사항</text>
     <text x="1505" y="681.5" text-anchor="middle">자동화 기술의 제약</text>
-    <rect x="1005" y="830" width="400" height="170" rx="16" class="orange"/>
+    <rect x="1005" y="830" width="400" height="170" rx="10" class="orange"/>
     <text x="1205" y="906.3" class="title" text-anchor="middle">기술 제약</text>
     <text x="1205" y="951.5" text-anchor="middle">플랫폼, 언어, 브라우저</text>
-    <rect x="1505" y="830" width="440" height="170" rx="16" class="orange"/>
+    <rect x="1505" y="830" width="440" height="170" rx="10" class="orange"/>
     <text x="1725" y="906.3" class="title" text-anchor="middle">서비스 품질 제약</text>
     <text x="1725" y="951.5" text-anchor="middle">응답 시간, 처리량, 신뢰성</text>
   </g>

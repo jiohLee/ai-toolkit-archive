@@ -13,10 +13,10 @@
   .dashed { stroke-dasharray: 14 9; }
 </style>
   <defs>
-    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4C566A"/></marker>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4C566A"/></marker>
   </defs>
 <rect x="-40" y="0" width="2080" height="640" fill="#FFFFFF"/>
-  <rect x="710" y="30" width="1290" height="340" rx="14" class="line dashed"/>
+  <rect x="710" y="30" width="1290" height="340" rx="14" class="line dashed" style="stroke-width:3"/>
   <text x="735" y="72" class="bold">서버</text>
   <text x="1975" y="72" text-anchor="end">OS 패키지, 런타임, 의존성을 꾸준히 패치</text>
   <rect x="0" y="140" width="260" height="190" rx="10" class="gray"/>

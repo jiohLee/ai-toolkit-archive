@@ -10,10 +10,10 @@
   .light { fill-opacity: 0.45; }
   .line { fill: none; stroke: #4C566A; stroke-width: 4; }
   .line-blue { fill: none; stroke: #5E81AC; stroke-width: 6; }
-  .line-red { fill: none; stroke: #BF616A; stroke-width: 5; }
+  .line-red { fill: none; stroke: #BF616A; stroke-width: 6; }
   .line-gray { fill: none; stroke: #9AA3B2; stroke-width: 3; }
 </style>
-<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="26" markerHeight="26" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#4C566A"/></marker><marker id="h" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="26" markerHeight="26" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#5E81AC"/></marker><marker id="e" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="26" markerHeight="26" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#BF616A"/></marker></defs>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="28" markerHeight="28" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4C566A"/></marker><marker id="h" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="28" markerHeight="28" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5E81AC"/></marker><marker id="e" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="28" markerHeight="28" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#BF616A"/></marker></defs>
 <rect x="-40" y="0" width="2080" height="1230" fill="#FFFFFF"/>
 <ellipse class="blue light" cx="440" cy="350" rx="200" ry="120"/>
 <ellipse class="blue light" cx="440" cy="350" rx="140" ry="84"/>
@@ -51,14 +51,14 @@
 <path class="line" d="M130 980 L750 980" marker-end="url(#a)"/>
 <path class="line" d="M440 980 L440 715" marker-end="url(#a)"/>
 <text x="768" y="992" class="math" text-anchor="start">t</text>
-<text x="468" y="740" class="math" text-anchor="start">p<tspan dy="9" font-size="26">θ</tspan><tspan dy="-9">(t)</tspan></text>
+<text x="468" y="740" class="math" text-anchor="start">p<tspan dy="9" font-size="30">θ</tspan><tspan dy="-9">(t)</tspan></text>
 <text x="440" y="1024" class="math" text-anchor="middle">0</text>
 <path class="blue light" d="M1240 980 L1248 980 L1256 980 L1264 980 L1272 980 L1280 980 L1288 980 L1296 979 L1304 979 L1312 978 L1320 978 L1328 977 L1336 976 L1344 974 L1352 972 L1360 969 L1368 965 L1376 961 L1384 956 L1392 949 L1400 941 L1408 933 L1416 923 L1424 912 L1432 899 L1440 887 L1448 873 L1456 859 L1464 846 L1472 833 L1480 821 L1488 810 L1496 802 L1504 795 L1512 791 L1520 790 L1528 791 L1536 795 L1544 802 L1552 810 L1560 821 L1568 833 L1576 846 L1584 859 L1592 873 L1600 887 L1608 899 L1616 912 L1624 923 L1632 933 L1640 941 L1648 949 L1656 956 L1664 961 L1672 965 L1680 969 L1688 972 L1696 974 L1704 976 L1712 977 L1720 978 L1728 978 L1736 979 L1744 979 L1752 980 L1760 980 L1768 980 L1776 980 L1784 980 L1792 980 L1800 980 z"/>
 <path class="line-blue" d="M1240 980 L1248 980 L1256 980 L1264 980 L1272 980 L1280 980 L1288 980 L1296 979 L1304 979 L1312 978 L1320 978 L1328 977 L1336 976 L1344 974 L1352 972 L1360 969 L1368 965 L1376 961 L1384 956 L1392 949 L1400 941 L1408 933 L1416 923 L1424 912 L1432 899 L1440 887 L1448 873 L1456 859 L1464 846 L1472 833 L1480 821 L1488 810 L1496 802 L1504 795 L1512 791 L1520 790 L1528 791 L1536 795 L1544 802 L1552 810 L1560 821 L1568 833 L1576 846 L1584 859 L1592 873 L1600 887 L1608 899 L1616 912 L1624 923 L1632 933 L1640 941 L1648 949 L1656 956 L1664 961 L1672 965 L1680 969 L1688 972 L1696 974 L1704 976 L1712 977 L1720 978 L1728 978 L1736 979 L1744 979 L1752 980 L1760 980 L1768 980 L1776 980 L1784 980 L1792 980 L1800 980"/>
 <path class="line" d="M1210 980 L1830 980" marker-end="url(#a)"/>
 <path class="line" d="M1520 980 L1520 715" marker-end="url(#a)"/>
 <text x="1848" y="992" class="math" text-anchor="start">ω</text>
-<text x="1548" y="740" class="math" text-anchor="start">P<tspan dy="9" font-size="26">θ</tspan><tspan dy="-9">(ω)</tspan></text>
+<text x="1548" y="740" class="math" text-anchor="start">P<tspan dy="9" font-size="30">θ</tspan><tspan dy="-9">(ω)</tspan></text>
 <text x="1520" y="1024" class="math" text-anchor="middle">0</text>
 <path class="line" d="M830 350 L1130 350" marker-end="url(#a)"/>
 <text x="980" y="326" text-anchor="middle">2차원 푸리에 변환</text>
@@ -70,5 +70,5 @@
 <text x="1310" y="650" text-anchor="end">원점을 지나는</text>
 <text x="1310" y="689" text-anchor="end">t축 방향 단면</text>
 <rect class="yellow" x="640" y="1112" width="680" height="84" rx="10"/>
-<text x="980" y="1167" class="math" text-anchor="middle">P<tspan dy="9" font-size="26">θ</tspan><tspan dy="-9">(ω) = F(−ω sin θ, ω cos θ)</tspan></text>
+<text x="980" y="1167" class="math" text-anchor="middle">P<tspan dy="9" font-size="30">θ</tspan><tspan dy="-9">(ω) = F(−ω sin θ, ω cos θ)</tspan></text>
 </svg>
