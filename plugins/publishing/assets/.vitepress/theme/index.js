@@ -1,13 +1,12 @@
 import mediumZoom from 'medium-zoom';
-import { useRoute } from 'vitepress';
+import { onContentUpdated } from 'vitepress';
 import DefaultTheme from 'vitepress/theme';
-import { nextTick, onMounted, watch } from 'vue';
+import { onMounted } from 'vue';
 import './custom.css';
 
 // 본문의 그림을 클릭하면 확대하는 기능
-// 페이지를 옮기면 그림이 바뀌므로 새 페이지의 그림에 다시 연결함.
+// 페이지를 옮기거나 개발 서버가 고친 문서를 다시 표시하면 그림 요소가 새로 만들어지므로, 본문이 바뀔 때마다 다시 연결함.
 function useImageZoom() {
-  const route = useRoute();
   let zoom;
   const attach = () => {
     zoom?.detach();
@@ -15,7 +14,7 @@ function useImageZoom() {
   };
 
   onMounted(attach);
-  watch(() => route.path, () => nextTick(attach));
+  onContentUpdated(attach);
 }
 
 // 기본 테마에 그림 확대를 더한 사이트 테마
