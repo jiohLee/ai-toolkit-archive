@@ -1,4 +1,4 @@
-// 명령줄, 환경 변수, docs.config.ts의 값을 읽어 옵션으로 합치는 모듈
+// 명령줄과 환경 변수의 값을 읽어 옵션으로 만드는 모듈
 // process.argv와 process.env는 이 파일에서만 읽음. 다른 파일의 함수는 필요한 값을 인자로 받음.
 
 import { createHash } from 'node:crypto';
@@ -6,14 +6,6 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { parseArgs } from 'node:util';
-import docsConfig from '../docs.config.ts';
-
-// 사용자가 docs.config.ts에 적는 값
-export interface DocsConfig {
-  title?: string;
-  port?: number;
-  exclude: string[];
-}
 
 export interface SiteOptions {
   docs: string; // 문서 폴더의 실제 경로
@@ -33,6 +25,9 @@ export interface PdfOptions {
   author: string;
   browsers: string[]; // 실행 파일을 찾을 경로. 앞에 있는 경로를 먼저 사용함.
 }
+
+// 사이트와 PDF에서 제외하는 문서. writing의 check-docs.mjs의 isExcluded와 동일
+const EXCLUDE = ['**/CLAUDE.md', '**/references/**'];
 
 const PDF_USAGE = '사용법: npm run pdf -- <문서.md 또는 폴더> [출력.pdf] --title "<제목>" --author "<작성자>"';
 
@@ -70,13 +65,13 @@ function docsFolder(folder: string) {
 // --docs를 지정하지 않으면 .vitepress가 있는 폴더를 문서 폴더로 사용함.
 export function readSiteOptions(): SiteOptions {
   const docs = optionValues('docs')?.[0];
-  const port = optionValues('port')?.[0] ?? docsConfig.port;
+  const port = optionValues('port')?.[0];
   return {
     ...docsFolder(docs ? path.resolve(workingDir(), docs) : root),
-    title: optionValues('title')?.[0] ?? docsConfig.title,
+    title: optionValues('title')?.[0],
     port: port === undefined ? undefined : Number(port),
     hosts: optionValues('host'),
-    exclude: docsConfig.exclude,
+    exclude: EXCLUDE,
   };
 }
 
@@ -88,7 +83,7 @@ export function siteOptionsFor(target: string): SiteOptions {
   const folder = fs.statSync(target).isDirectory() ? target : path.dirname(target);
   const relative = path.relative(root, folder);
   const outside = relative.startsWith('..') || path.isAbsolute(relative);
-  return { ...docsFolder(outside ? folder : root), exclude: docsConfig.exclude };
+  return { ...docsFolder(outside ? folder : root), exclude: EXCLUDE };
 }
 
 // PDF 명령의 옵션

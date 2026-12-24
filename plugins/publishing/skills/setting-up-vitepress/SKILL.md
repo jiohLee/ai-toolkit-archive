@@ -9,7 +9,7 @@ argument-hint: "[저장소 경로] [--port 8100]"
 | 인자 | 기본값 | 설명 |
 | :--- | :--- | :--- |
 | 저장소 경로 | 현재 저장소의 루트 | 설치할 위치 |
-| `--port` | 지정하지 않음 | `npm run dev`와 `npm run preview`가 사용할 고정 포트. `docs.config.ts`에 저장 |
+| `--port` | 지정하지 않음 | `npm run dev`와 `npm run preview`가 사용할 고정 포트 |
 
 # 절차
 
@@ -20,25 +20,24 @@ argument-hint: "[저장소 경로] [--port 8100]"
    - `.vitepress/`나 `package.json`에 커밋하지 않은 변경이 있으면 진행하기 전에 사용자에게 묻는다.
    - `.vitepress/`가 있는데 `.vitepress/pdf.ts`가 없으면 다른 방식으로 만든 설정이다. 교체할지 사용자에게 묻고, 교체하면 기존 `config.*`와 `theme/`를 삭제한다.
 
-2. 설정 파일을 복사한다. 이미 설치한 저장소에서는 덮어쓰되, 사용자가 고치는 `docs.config.ts`는 없을 때만 복사한다.
+2. 설정 파일을 복사한다. 이미 설치한 저장소에서는 덮어쓴다.
 
    ```bash
    mkdir -p "<저장소>/.vitepress"
    cp -r "${CLAUDE_PLUGIN_ROOT}/assets/.vitepress/"{config.ts,pdf.ts,package.json,engine,theme} "<저장소>/.vitepress/"
-   [ -e "<저장소>/.vitepress/docs.config.ts" ] || cp "${CLAUDE_PLUGIN_ROOT}/assets/.vitepress/docs.config.ts" "<저장소>/.vitepress/"
    ```
 
 3. `package.json`을 준비한다.
    - 없으면 원본의 `package.json`과 `package-lock.json`을 복사하고, `name`을 저장소의 이름으로 바꾼다.
    - 있으면 원본의 `scripts`, `devDependencies`, `overrides`에서 없는 항목을 추가하고, 이미 설치한 항목은 원본의 버전으로 바꾼다. 나머지 내용은 바꾸지 않는다.
    - 저장소에 같은 이름의 다른 명령이 하나라도 있으면, 네 명령 모두 `docs:dev`처럼 앞에 `docs:`를 붙인다.
-   - 사용자가 포트를 지정하면 `docs.config.ts`의 `port`에 적는다.
+   - 포트를 지정하면 `dev`와 `preview` 명령의 끝에 `--port <포트>`를 추가한다. 업데이트할 때는 기존 포트를 유지한다.
 4. 원본의 `.gitignore`에 있는 항목을 저장소의 `.gitignore`에 추가한다.
 5. 저장소의 루트에서 `npm install`을 실행한다.
 6. 설치한 결과를 확인한다.
    - `npm run build`가 성공한다. 실패하면 원인과 위치를 알리고, 문서를 고칠지 사용자에게 묻는다. 흔한 원인은 깨진 링크와 `<T>`처럼 태그 모양의 글자이다.
    - `npm audit`의 결과가 0건이다. 취약점이 있으면 사용자에게 알린다.
-7. 추가하거나 변경한 파일과 아래 명령을 사용자에게 알린다. 사이트 제목, 포트, 제외할 문서는 `.vitepress/docs.config.ts`에서 고칠 수 있다는 점도 알린다.
+7. 추가하거나 변경한 파일과 아래 명령을 사용자에게 알린다.
 
    ```bash
    npm run dev                          # 개발 서버. 옵션은 -- --port 8200 --host example.com

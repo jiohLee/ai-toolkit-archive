@@ -17,8 +17,7 @@
 
 ## publishing의 코드
 
-- 명령줄, 환경 변수, `docs.config.ts`의 값은 `engine/options.ts`에서만 읽고, 기능 함수는 필요한 값을 인자로 받는다.
-- 사용자가 고치는 값은 `docs.config.ts`에 둔다. 나머지 파일은 업데이트할 때 교체된다.
+- 명령줄과 환경 변수의 값은 `engine/options.ts`에서만 읽고, 기능 함수는 필요한 값을 인자로 받는다.
 - Vite 플러그인을 만드는 함수의 이름은 `Plugin`, 마크다운 규칙을 추가하는 함수의 이름은 `Rule`로 끝낸다.
 - Node.js가 빌드 없이 TypeScript를 실행하므로 `enum`처럼 JavaScript로 변환해야 하는 문법은 쓰지 않고, import 경로에 `.ts`를 적는다.
 
