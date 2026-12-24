@@ -1,7 +1,7 @@
 ---
 name: serving-md-docs
 description: 마크다운 문서 폴더를 VitePress 사이트로 띄우거나 빌드할 때, 실행 중인 문서 서버의 목록을 확인하거나 종료할 때 사용한다. "이 폴더 8200 포트로 띄워줘", "문서 사이트 빌드해줘", "8200 포트 서버 꺼줘", "떠 있는 문서 서버 알려줘" 같은 요청에 적용한다. 문서 저장소에 설정 파일이 없어도 된다.
-argument-hint: "[문서 폴더] [dev|build|preview] [--port 8200] [--host example.com ...]"
+argument-hint: "[문서 폴더] [dev|build|preview] [--port 8200] [--title 제목] [--host example.com ...]"
 ---
 
 # 인자
@@ -11,6 +11,7 @@ argument-hint: "[문서 폴더] [dev|build|preview] [--port 8200] [--host exampl
 | 문서 폴더 | 현재 저장소의 루트 | 사이트로 볼 폴더 |
 | 모드 | `dev` | `dev`: 원문 수정을 바로 반영하는 서버, `build`: HTML 파일 생성, `preview`: 빌드한 파일을 보여 주는 서버 |
 | `--port` | 8100부터 비어 있는 첫 포트 | 지정한 포트가 사용 중이면 바꾸지 않고 사용자에게 알림 |
+| `--title` | 문서 폴더의 이름 | 사이트 제목. 지정하면 브라우저 탭에 "사이트 제목 \| 문서 제목"으로 표시 |
 | `--host` | 없음(`localhost`로만 접속) | 접속을 허용할 도메인을 공백으로 구분하여 나열. `dev`에만 적용 |
 
 # 실행
@@ -26,8 +27,8 @@ argument-hint: "[문서 폴더] [dev|build|preview] [--port 8200] [--host exampl
 2. 모드에 맞는 명령을 실행한다. `dev`와 `preview`는 도구의 백그라운드 실행 옵션으로 실행하고, 새 터미널 창은 열지 않는다. `preview`는 `build`를 먼저 실행한다.
 
    ```bash
-   npm run dev     --prefix "${CLAUDE_PLUGIN_ROOT}/assets" -- --docs "<문서 폴더>" --port <포트> [--host <도메인> <도메인>]
-   npm run build   --prefix "${CLAUDE_PLUGIN_ROOT}/assets" -- --docs "<문서 폴더>"
+   npm run dev     --prefix "${CLAUDE_PLUGIN_ROOT}/assets" -- --docs "<문서 폴더>" --port <포트> [--title "<제목>"] [--host <도메인> <도메인>]
+   npm run build   --prefix "${CLAUDE_PLUGIN_ROOT}/assets" -- --docs "<문서 폴더>" [--title "<제목>"]
    npm run preview --prefix "${CLAUDE_PLUGIN_ROOT}/assets" -- --docs "<문서 폴더>" --port <포트>
    ```
 

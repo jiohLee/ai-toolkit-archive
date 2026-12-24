@@ -33,6 +33,7 @@ const docs = fs.realpathSync.native(option('docs') ? path.resolve(process.env.IN
 const external = docs !== fs.realpathSync.native(root);
 const id = external ? `${path.basename(docs)}-${createHash('sha256').update(docs).digest('hex').slice(0, 8)}` : '';
 const port = option('port');
+const title = option('title'); // 사이트 제목. 지정하지 않으면 문서 폴더의 이름을 사용함.
 const hosts = allowedHosts();
 
 // 사이트에서 제외하는 문서. writing의 check-docs.mjs의 isExcluded와 동일
@@ -115,7 +116,8 @@ function copyLinkedFiles(outDir) {
 
 const config = defineConfig({
   lang: 'ko-KR',
-  title: path.basename(docs),
+  title: title ?? path.basename(docs),
+  titleTemplate: title && `${title} | :title`, // --title을 지정하면 브라우저 탭에 사이트 제목을 문서 제목보다 먼저 표시함.
   appearance: false,
   srcDir: docs,
   srcExclude: exclude,
