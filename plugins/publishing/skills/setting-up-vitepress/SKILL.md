@@ -38,6 +38,7 @@ argument-hint: "[저장소 경로] [--port 8100]"
    - 있으면 원본의 `scripts`, `devDependencies`, `overrides`에서 없는 항목을 추가하고, 이미 설치한 항목은 원본의 버전으로 바꾼다. 나머지 내용은 바꾸지 않는다.
    - 저장소에 같은 이름의 다른 명령이 하나라도 있으면, 네 명령 모두 `docs:dev`처럼 앞에 `docs:`를 붙인다.
    - 이전 버전이 설치한 `pdf` 명령(`node .vitepress/pdf.mjs`)은 `node .vitepress/pdf.ts`로 바꾼다.
+   - 이전 버전이 설치한 `devDependencies`의 `markdown-it-mathjax3`와 `overrides`의 `css-what`은 삭제한다. 원본에서 더 이상 사용하지 않으며, 남아 있으면 취약점이 있는 패키지가 함께 설치된다.
    - 이전 버전의 `dev`와 `preview` 명령에 `--port <포트>`가 있으면 명령에서 삭제하고, 그 포트를 `docs.config.ts`의 `port`에 적는다.
    - 사용자가 포트를 지정하면 `docs.config.ts`의 `port`에 적는다.
 4. 원본의 `.gitignore`에 있는 항목을 저장소의 `.gitignore`에 추가한다.

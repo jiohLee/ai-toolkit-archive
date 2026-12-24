@@ -1,0 +1,33 @@
+/* MathJax 3의 SVG 출력에 필요한 규칙. MathJax가 만드는 스타일시트 중 문서에서 사용하는 규칙만 둔다. 사이트와 PDF에 함께 적용한다. */
+mjx-container[jax="SVG"] { position: relative; direction: ltr; }
+mjx-container[jax="SVG"] > svg { overflow: visible; min-height: 1px; min-width: 1px; }
+mjx-container[jax="SVG"] > svg a { fill: blue; stroke: blue; }
+mjx-container[jax="SVG"] path[data-c] { stroke-width: 3; }
+mjx-container[jax="SVG"][display="true"] { display: block; text-align: center; margin: 1em 0; }
+mjx-container[jax="SVG"][display="true"][width="full"] { display: flex; }
+mjx-container[jax="SVG"][justify="left"] { text-align: left; }
+mjx-container[jax="SVG"][justify="right"] { text-align: right; }
+
+/* 화면 낭독기만 읽는 MathML */
+mjx-assistive-mml {
+  position: absolute !important;
+  top: 0;
+  left: 0;
+  clip: rect(1px, 1px, 1px, 1px);
+  padding: 1px 0 0 !important;
+  border: 0 !important;
+  display: block !important;
+  width: auto !important;
+  overflow: hidden !important;
+  user-select: none;
+}
+mjx-assistive-mml[display="block"] { width: 100% !important; }
+
+/* 오류, 표의 선, 외부 글꼴 */
+g[data-mml-node="merror"] > g { fill: red; stroke: red; }
+g[data-mml-node="merror"] > rect[data-background] { fill: yellow; stroke: none; }
+:is(g[data-mml-node="mtable"], svg[data-table] > g) > :is(line[data-line], rect[data-frame]) { stroke-width: 70px; fill: none; }
+:is(g[data-mml-node="mtable"], svg[data-table] > g) > .mjx-dashed { stroke-dasharray: 140; }
+:is(g[data-mml-node="mtable"], svg[data-table] > g) > .mjx-dotted { stroke-linecap: round; stroke-dasharray: 0, 140; }
+g[data-mml-node="mtable"] > g > svg { overflow: visible; }
+foreignObject[data-mjx-xml] { font-family: initial; line-height: normal; overflow: visible; }

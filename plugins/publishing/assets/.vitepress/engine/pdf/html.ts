@@ -38,6 +38,7 @@ function styleSheets(): string[] {
     ...['fonts', 'vars', 'base', 'utils'].map((name) => path.join(styles, `${name}.css`)),
     ...['custom-block', 'vp-code', 'vp-code-group', 'vp-doc'].map((name) => path.join(styles, 'components', `${name}.css`)),
     path.join(THEME, 'custom.css'),
+    path.join(THEME, 'math.css'),
     path.join(THEME, 'pdf.css'),
   ];
 
