@@ -4,7 +4,7 @@
 
 | 항목 | 내용 |
 | :---: | :--- |
-| **최종 수정일** | 2026-12-19 |
+| **최종 수정일** | 2026-12-24 |
 
 ## 1. 플러그인의 역할
 
@@ -70,7 +70,7 @@
 
 | 프로그램 | 필요한 플러그인 |
 | :--- | :--- |
-| Node.js 22.13 이상 | `writing`, `design`, `publishing` |
+| Node.js 22.18 이상 | `writing`, `design`, `publishing` |
 | npm | `design`, `publishing` |
 | Chrome 또는 Edge 131 이상 | `publishing`(PDF 내보내기) |
 

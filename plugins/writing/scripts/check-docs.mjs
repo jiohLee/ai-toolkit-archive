@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // 마크다운 문서의 형식을 검사하는 스크립트(Node 표준 라이브러리만 사용)
 //   node check-docs.mjs <문서.md 또는 폴더> [...]
-// - 폴더를 지정하면 하위 문서를 모두 검사함. CLAUDE.md와 references/는 publishing의 config.mjs와 같이 제외함.
+// - 폴더를 지정하면 하위 문서를 모두 검사함. CLAUDE.md와 references/는 publishing의 docs.config.ts와 같이 제외함.
 // - 오류는 올바른 답이 하나로 정해지는 위반임. 하나라도 있으면 종료 코드 1로 끝남.
 // - 후보는 고칠지 사람이 판단해야 하는 위치임. 종료 코드에는 영향을 주지 않음.
 // 규칙을 바꾸면 check-docs.test.mjs에 위반 예문과 올바른 예문을 추가하고 node --test로 확인해야 함.
@@ -471,7 +471,7 @@ function runChecks(checks, doc) {
 }
 
 // 검사에서 제외하는 파일과 폴더의 이름인지 여부
-// publishing의 config.mjs에 있는 exclude와 같은 목록을 유지해야 함.
+// publishing의 docs.config.ts에 있는 exclude와 같은 목록을 유지해야 함.
 const isExcluded = (name) => name === 'CLAUDE.md' || name === 'references';
 
 function findDocuments(folder) {

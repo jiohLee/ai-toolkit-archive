@@ -1,0 +1,12 @@
+{
+  "name": "ai-toolkit-archive",
+  "private": true,
+  "scripts": {
+    "typecheck": "tsc"
+  },
+  "devDependencies": {
+    "@types/markdown-it-footnote": "^3.0.4",
+    "@types/node": "^22.18.0",
+    "typescript": "^7.1.2"
+  }
+}

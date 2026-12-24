@@ -1,0 +1,18 @@
+{
+  "compilerOptions": {
+    "target": "ES2024",
+    "lib": ["ES2024", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "types": ["node"],
+    "strict": true,
+    "noEmit": true,
+    "allowImportingTsExtensions": true,
+    "erasableSyntaxOnly": true,
+    "verbatimModuleSyntax": true,
+    "noUncheckedSideEffectImports": false,
+    "skipLibCheck": true
+  },
+  "include": ["plugins/publishing/assets/.vitepress/**/*.ts"],
+  "exclude": ["**/node_modules", "**/.vitepress/cache", "**/.vitepress/dist", "**/.vitepress/.temp"]
+}
