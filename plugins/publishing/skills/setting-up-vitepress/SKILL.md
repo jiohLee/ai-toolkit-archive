@@ -18,28 +18,20 @@ argument-hint: "[저장소 경로] [--port 8100]"
 1. 저장소의 상태를 확인한다.
    - Node.js가 22.18 이상인지 확인한다.
    - `.vitepress/`나 `package.json`에 커밋하지 않은 변경이 있으면 진행하기 전에 사용자에게 묻는다.
-   - `.vitepress/`가 있는데 `.vitepress/pdf.ts`와 `.vitepress/pdf.mjs`가 모두 없으면 다른 방식으로 만든 설정이다. 교체할지 사용자에게 묻고, 교체하면 기존 `config.*`와 `theme/`를 삭제한다.
+   - `.vitepress/`가 있는데 `.vitepress/pdf.ts`가 없으면 다른 방식으로 만든 설정이다. 교체할지 사용자에게 묻고, 교체하면 기존 `config.*`와 `theme/`를 삭제한다.
 
-   - `.vitepress/pdf.mjs`가 있으면 JavaScript로 만든 이전 버전이다. `config.mjs`에 사용자가 고친 내용이 있는지 저장소의 커밋 기록으로 확인하고, 있으면 사용자에게 알린 뒤 진행한다.
-
-2. 설정 파일을 복사한다. `docs.config.ts`는 사용자가 고치는 파일이므로 없을 때만 복사하고, 나머지는 새 파일로 교체한다. 이전 버전의 파일이 남으면 새 파일과 함께 실행될 수 있으므로 먼저 삭제한다.
+2. 설정 파일을 복사한다. 이미 설치한 저장소에서는 덮어쓰되, 사용자가 고치는 `docs.config.ts`는 없을 때만 복사한다.
 
    ```bash
    mkdir -p "<저장소>/.vitepress"
-   rm -rf "<저장소>/.vitepress/"{config.mjs,pdf.mjs,engine,theme}
    cp -r "${CLAUDE_PLUGIN_ROOT}/assets/.vitepress/"{config.ts,pdf.ts,package.json,engine,theme} "<저장소>/.vitepress/"
    [ -e "<저장소>/.vitepress/docs.config.ts" ] || cp "${CLAUDE_PLUGIN_ROOT}/assets/.vitepress/docs.config.ts" "<저장소>/.vitepress/"
    ```
-
-   `theme/`에 사용자가 추가하거나 고친 파일이 있으면 삭제하기 전에 사용자에게 묻는다.
 
 3. `package.json`을 준비한다.
    - 없으면 원본의 `package.json`과 `package-lock.json`을 복사하고, `name`을 저장소의 이름으로 바꾼다.
    - 있으면 원본의 `scripts`, `devDependencies`, `overrides`에서 없는 항목을 추가하고, 이미 설치한 항목은 원본의 버전으로 바꾼다. 나머지 내용은 바꾸지 않는다.
    - 저장소에 같은 이름의 다른 명령이 하나라도 있으면, 네 명령 모두 `docs:dev`처럼 앞에 `docs:`를 붙인다.
-   - 이전 버전이 설치한 `pdf` 명령(`node .vitepress/pdf.mjs`)은 `node .vitepress/pdf.ts`로 바꾼다.
-   - 이전 버전이 설치한 `devDependencies`의 `markdown-it-mathjax3`와 `overrides`의 `css-what`은 삭제한다. 원본에서 더 이상 사용하지 않으며, 남아 있으면 취약점이 있는 패키지가 함께 설치된다.
-   - 이전 버전의 `dev`와 `preview` 명령에 `--port <포트>`가 있으면 명령에서 삭제하고, 그 포트를 `docs.config.ts`의 `port`에 적는다.
    - 사용자가 포트를 지정하면 `docs.config.ts`의 `port`에 적는다.
 4. 원본의 `.gitignore`에 있는 항목을 저장소의 `.gitignore`에 추가한다.
 5. 저장소의 루트에서 `npm install`을 실행한다.

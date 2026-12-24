@@ -2,8 +2,8 @@ import mediumZoom, { type Zoom } from 'medium-zoom';
 import { onContentUpdated } from 'vitepress';
 import DefaultTheme from 'vitepress/theme';
 import { onMounted } from 'vue';
+import 'katex/dist/katex.min.css';
 import './custom.css';
-import './math.css';
 
 // 본문의 그림을 클릭하면 확대하는 기능
 // 페이지를 옮기거나 개발 서버가 고친 문서를 다시 표시하면 그림 요소가 새로 만들어지므로, 본문이 바뀔 때마다 다시 연결함.

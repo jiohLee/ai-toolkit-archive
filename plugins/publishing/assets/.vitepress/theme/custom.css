@@ -13,6 +13,9 @@
 
 .vp-doc table { word-break: keep-all; } /* 좁은 칸의 한글을 단어 단위로 줄바꿈 */
 
+/* 본문보다 넓은 수식은 가로로 스크롤함. 스크롤 영역 밖으로 나온 글자의 위아래가 잘리지 않도록 안쪽 여백을 둠. */
+.vp-doc .katex-display { overflow: auto hidden; margin: calc(1em - 8px) 0; padding: 8px 0; }
+
 .medium-zoom-overlay,
 .medium-zoom-image--opened {
   z-index: 100;

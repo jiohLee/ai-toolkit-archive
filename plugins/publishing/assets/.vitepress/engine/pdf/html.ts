@@ -32,13 +32,14 @@ export async function renderNotes(docs: string, markdown: MarkdownOptions | unde
 
 // 사이트 테마와 PDF용 CSS 파일의 목록
 function styleSheets(): string[] {
-  const vitepress = path.dirname(createRequire(import.meta.url).resolve('vitepress/package.json'));
+  const require = createRequire(import.meta.url);
+  const vitepress = path.dirname(require.resolve('vitepress/package.json'));
   const styles = path.join(vitepress, 'dist/client/theme-default/styles');
   const css = [
     ...['fonts', 'vars', 'base', 'utils'].map((name) => path.join(styles, `${name}.css`)),
     ...['custom-block', 'vp-code', 'vp-code-group', 'vp-doc'].map((name) => path.join(styles, 'components', `${name}.css`)),
+    require.resolve('katex/dist/katex.min.css'),
     path.join(THEME, 'custom.css'),
-    path.join(THEME, 'math.css'),
     path.join(THEME, 'pdf.css'),
   ];
 

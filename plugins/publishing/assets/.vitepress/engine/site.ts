@@ -60,7 +60,6 @@ export function createSiteConfig(options: SiteOptions): UserConfig<DefaultTheme.
         interpolationRule(md);
       },
     },
-    vue: { template: { compilerOptions: { isCustomElement: (tag) => tag.startsWith('mjx-') } } }, // 수식의 요소를 Vue 컴포넌트로 찾지 않게 함.
     vite: {
       // --docs로 다른 폴더를 지정하면 SSR에 필요한 패키지를 모두 번들에 포함함.
       // Vite는 문서 폴더에서 찾은 패키지를 번들에 넣지 않지만, 번들은 .vitepress와 함께 설치한 node_modules에서 패키지를 읽음.
