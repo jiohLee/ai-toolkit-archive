@@ -54,10 +54,10 @@ description: 여러 단계의 작업을 나누어 직접 하거나 subagent, 자
 | 순서 | 담당 | 방식 | 모델, effort | 하는 일 | 작업 폴더 |
 | :---: | :--- | :--- | :--- | :--- | :--- |
 | 1 | coordinator | 직접 | 현재 세션 | ⬜ 설정 변경 커밋 | `repo-a` |
-| 1 | writer | 자식 세션 | Opus 5.5, `high` | ⬜ 설계 문서 작성 | `repo-b` |
-| 2 | reviewer | subagent | Sonnet 5.5, `high` | ⬜ 설계 문서 검토 | `repo-b` |
+| 1 | writer | 자식 세션 | Opus 5.6, `high` | ⬜ 설계 문서 작성 | `repo-b` |
+| 2 | reviewer | subagent | Sonnet 5.6, `high` | ⬜ 설계 문서 검토 | `repo-b` |
 | 3 | **사용자** | | | ⬜ 고칠 범위 결정 | |
-| 4 | writer | 자식 세션(이어서) | Opus 5.5, `high` | ⬜ 정한 범위 수정, 커밋, 푸시 | `repo-b` |
+| 4 | writer | 자식 세션(이어서) | Opus 5.6, `high` | ⬜ 정한 범위 수정, 커밋, 푸시 | `repo-b` |
 
 **승인이 필요한 일**: `repo-a`, `repo-b`의 main에 커밋과 푸시
 ```
