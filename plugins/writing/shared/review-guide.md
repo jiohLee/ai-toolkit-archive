@@ -5,9 +5,9 @@
 - 제외: 검토 절차(`reviewing-docs-in-korean` skill에서 규정), 수정 절차(`writing-docs-in-korean` skill에서 규정)
 - 1~5장의 첫머리: 속성의 정의
 - 1~5장의 첫 표: 검토 질문과 판단 기준의 위치. 다른 가이드의 기준은 아래 이름으로 참조하고, 다른 가이드에 없는 기준만 이 가이드에서 기술
-  - 구조 가이드: `korean-doc-structure-guide.md`
-  - 작문 가이드: `korean-writing-guide.md`
-  - 형식 가이드: `md-doc-format-guide.md`
+  - 구조 가이드: `structure-guide.md`
+  - 작문 가이드: `sentence-guide.md`
+  - 형식 가이드: `format-guide.md`
 - 예시의 `-` 줄은 Bad, `+` 줄은 Good, 기호가 없는 줄은 앞뒤 맥락
 
 #### 목차

@@ -8,10 +8,10 @@ argument-hint: "{대상 문서 또는 폴더} [검토 관점]"
 
 아래 파일의 원문이 context에 없으면 먼저 읽는다. 요약만 있으면 없는 것으로 본다.
 
-- 검토 가이드: `${CLAUDE_PLUGIN_ROOT}/shared/korean-doc-review-guide.md`. 문서가 갖춰야 할 속성 5개와 위반의 판단 기준, 등급과 수정안의 기준
-- 구조 가이드: `${CLAUDE_PLUGIN_ROOT}/shared/korean-doc-structure-guide.md`
-- 작문 가이드: `${CLAUDE_PLUGIN_ROOT}/shared/korean-writing-guide.md`. SessionStart hook이 원문을 주입하므로 보통 이미 context에 있음
-- 형식 가이드: `${CLAUDE_PLUGIN_ROOT}/shared/md-doc-format-guide.md`. 대상이 마크다운 문서일 때만 사용
+- 검토 가이드: `${CLAUDE_PLUGIN_ROOT}/shared/review-guide.md`. 문서가 갖춰야 할 속성 5개와 위반의 판단 기준, 등급과 수정안의 기준
+- 구조 가이드: `${CLAUDE_PLUGIN_ROOT}/shared/structure-guide.md`
+- 작문 가이드: `${CLAUDE_PLUGIN_ROOT}/shared/sentence-guide.md`. SessionStart hook이 원문을 주입하므로 보통 이미 context에 있음
+- 형식 가이드: `${CLAUDE_PLUGIN_ROOT}/shared/format-guide.md`. 대상이 마크다운 문서일 때만 사용
 
 # 요청 인자
 

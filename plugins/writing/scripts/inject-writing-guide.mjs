@@ -7,7 +7,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const PLUGIN_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const GUIDE = path.join(PLUGIN_ROOT, 'shared', 'korean-writing-guide.md');
+const GUIDE = path.join(PLUGIN_ROOT, 'shared', 'sentence-guide.md');
 
 const header = `[writing 플러그인] 한국어 문장 작성 규칙
 
@@ -30,7 +30,7 @@ function readGuide() {
   try {
     return fs.readFileSync(GUIDE, 'utf8');
   } catch (err) {
-    fail(`korean-writing-guide.md를 읽지 못했다: ${err.message}`);
+    fail(`sentence-guide.md를 읽지 못했다: ${err.message}`);
   }
 }
 
@@ -39,7 +39,7 @@ function readGuide() {
 function extractBody(guide) {
   const title = guide.split(/\r?\n/, 1)[0];
   const bodyStart = guide.search(/^## 1\. /m);
-  if (bodyStart < 0) fail('korean-writing-guide.md에서 「## 1.」 절을 찾지 못했다.');
+  if (bodyStart < 0) fail('sentence-guide.md에서 「## 1.」 절을 찾지 못했다.');
   return `${title}\n\n${guide.slice(bodyStart)}`;
 }
 
