@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-// 한국어 작문 가이드의 본문과 적용 절차를 context에 주입하는 SessionStart hook 스크립트
-// 대화를 압축한 뒤에도 가이드가 남도록 startup, resume, clear, compact에서 모두 실행함.
+// 한국어 작문 가이드의 본문과 적용 절차를 context에 주입하는 SessionStart, SubagentStart hook 스크립트
+// 대화를 압축한 뒤에도 가이드가 남도록 SessionStart는 startup, resume, clear, compact에서 모두 실행함.
 
 import fs from 'node:fs';
 import path from 'node:path';
@@ -43,4 +43,7 @@ function extractBody(guide) {
   return `${title}\n\n${guide.slice(bodyStart)}`;
 }
 
-process.stdout.write(header + extractBody(readGuide()));
+// Claude Code는 실행한 hook의 이름을 표준 입력의 JSON으로 전달함.
+const { hook_event_name: hookEventName } = JSON.parse(fs.readFileSync(0, 'utf8'));
+const additionalContext = header + extractBody(readGuide());
+process.stdout.write(JSON.stringify({ hookSpecificOutput: { hookEventName, additionalContext } }));
