@@ -24,12 +24,12 @@ argument-hint: "[저장소 경로] [--port 8100]"
 
    ```bash
    mkdir -p "<저장소>/.vitepress"
-   cp -r "${CLAUDE_PLUGIN_ROOT}/assets/.vitepress/"{config.ts,pdf.ts,package.json,engine,theme} "<저장소>/.vitepress/"
+   cp -r "${CLAUDE_PLUGIN_ROOT}/assets/.vitepress/"{config.ts,pdf.ts,preview.ts,package.json,engine,theme} "<저장소>/.vitepress/"
    ```
 
 3. `package.json`을 준비한다.
    - 없으면 원본의 `package.json`과 `package-lock.json`을 복사하고, `name`을 저장소의 이름으로 바꾼다.
-   - 있으면 원본의 `scripts`, `devDependencies`, `overrides`에서 없는 항목을 추가하고, 이미 설치한 항목은 원본의 버전으로 바꾼다. 나머지 내용은 바꾸지 않는다.
+   - 있으면 원본의 `scripts`, `devDependencies`, `overrides`에서 없는 항목을 추가하고, 이미 설치한 항목은 원본과 같게 바꾼다. 나머지 내용은 바꾸지 않는다.
    - 저장소에 같은 이름의 다른 명령이 하나라도 있으면, 네 명령 모두 `docs:dev`처럼 앞에 `docs:`를 붙인다.
    - 포트를 지정하면 `dev`와 `preview` 명령의 끝에 `--port <포트>`를 추가한다. 업데이트할 때는 기존 포트를 유지한다.
 4. 원본의 `.gitignore`에 있는 항목을 저장소의 `.gitignore`에 추가한다.

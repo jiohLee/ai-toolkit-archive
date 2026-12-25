@@ -4,7 +4,7 @@
   "scripts": {
     "dev": "vitepress dev .",
     "build": "vitepress build",
-    "preview": "vitepress preview",
+    "preview": "node .vitepress/preview.ts",
     "pdf": "node .vitepress/pdf.ts"
   },
   "devDependencies": {
