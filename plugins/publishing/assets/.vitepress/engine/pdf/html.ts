@@ -10,6 +10,7 @@ import type { Heading } from './page-scripts.ts';
 export interface Note {
   url: string;
   html: string;
+  title: string;
 }
 
 const THEME = path.resolve(import.meta.dirname, '../../theme');
@@ -22,10 +23,10 @@ export async function renderNotes(docs: string, markdown: MarkdownOptions | unde
   const notes: Note[] = [];
   for (const page of pages) {
     const file = path.join(docs, page);
-    const env = { path: file, relativePath: page, cleanUrls: false };
+    const env = { path: file, relativePath: page, cleanUrls: false, title: '' };
     const source = fs.readFileSync(file, 'utf8');
     const html = md.render(source, env);
-    notes.push({ url: pathToFileURL(file).href.replace(/\.md$/, '.html'), html });
+    notes.push({ url: pathToFileURL(file).href.replace(/\.md$/, '.html'), html, title: env.title });
   }
   return notes;
 }
@@ -51,8 +52,10 @@ function styleSheets(): string[] {
 // ② 변환한 문서를 HTML 하나로 합치고 사이트 테마와 PDF용 CSS를 연결하는 함수
 export function buildHtml(notes: Note[]): string {
   const links = styleSheets().map((file) => `<link rel="stylesheet" href="${pathToFileURL(file)}">`).join('\n');
-  const body = notes.map((note) => `<section class="note">${note.html}</section>`).join('\n');
-  return `<!doctype html><html lang="ko-KR"><head><meta charset="utf-8">\n${links}\n</head><body><main class="vp-doc">${body}</main></body></html>`;
+  const body = notes.map((note, i) => `<section class="note" style="page: note${i}">${note.html}</section>`).join('\n');
+  // 문서마다 Figure와 Table의 번호가 1부터 시작하므로, 쪽마다 위쪽 여백에 문서 제목을 표시함.
+  const headers = notes.map(({ title }, i) => `@page note${i} { @top-right { content: ${JSON.stringify(title).replaceAll('<', '\\3c ')}; font-size: 9pt; } }`).join('\n');
+  return `<!doctype html><html lang="ko-KR"><head><meta charset="utf-8">\n${links}\n<style>${headers}</style>\n</head><body><main class="vp-doc">${body}</main></body></html>`;
 }
 
 // 표지와 목차의 HTML
